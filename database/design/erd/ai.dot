@@ -1,0 +1,22 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_ai { label="ai"; color="#B9C8D7";
+ai_conversations [label="ai_conversations\nPK: id"];
+ai_messages [label="ai_messages\nPK: id"];
+ai_citations [label="ai_citations\nPK: id"];
+ai_tool_logs [label="ai_tool_logs\nPK: id"];
+ai_checkpoints [label="ai_checkpoints\nPK: id"];
+}
+content_sources [fillcolor="#F3F3F3",label="content_sources (external)"];
+rag_chunks [fillcolor="#F3F3F3",label="rag_chunks (external)"];
+users [fillcolor="#F3F3F3",label="users (external)"];
+ai_conversations -> users [label="user_id"];
+ai_messages -> ai_conversations [label="conversation_id"];
+ai_citations -> ai_messages [label="message_id"];
+ai_citations -> rag_chunks [label="chunk_id"];
+ai_citations -> content_sources [label="source_id"];
+ai_tool_logs -> ai_conversations [label="conversation_id"];
+ai_checkpoints -> ai_conversations [label="conversation_id"];
+}

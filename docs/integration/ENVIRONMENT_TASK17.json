@@ -1,0 +1,40 @@
+{
+  "executables": {
+    "docker": false,
+    "psql": false,
+    "postgres": false,
+    "redis-server": false,
+    "ollama": false,
+    "gradle": false,
+    "sdkmanager": false,
+    "adb": false,
+    "apksigner": false,
+    "aapt2": false,
+    "nginx": true,
+    "java": true,
+    "kotlinc": true,
+    "pip-audit": false,
+    "trivy": false,
+    "bandit": false
+  },
+  "modules": {
+    "psycopg": false,
+    "pgvector": false,
+    "redis": false,
+    "celery": false,
+    "apscheduler": false,
+    "langgraph": false,
+    "pypdf": true,
+    "defusedxml": true
+  },
+  "static_files": {
+    "python_ast": 123,
+    "yaml": 13,
+    "json": 35,
+    "xml": 3,
+    "shell": 12
+  },
+  "static_errors": [],
+  "original_zip_files": 342,
+  "original_zip_sha256": "4b2a942ace38138db0891a88ce991f0feb5591ea4215148340d9f083ba09fc3d"
+}

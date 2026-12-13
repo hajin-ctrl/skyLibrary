@@ -1,0 +1,73 @@
+{
+  "scope": "development code verification; no real official corpus, model, PostgreSQL or public release",
+  "python": "3.13.5",
+  "actual": {
+    "backend_pytest": {
+      "passed": 69,
+      "failed": 0,
+      "new_task10": 23,
+      "method": "local pytest; synthetic and mocked HTTP plus prior tests"
+    },
+    "api_contract_static": {
+      "passed": 18,
+      "total": 18
+    },
+    "task09_candidate_validation": {
+      "source_metadata": 26,
+      "draft_items": 22,
+      "emergency_candidates": 15,
+      "publications": 0,
+      "database_written": false
+    },
+    "alembic_head": "0004_learning_runtime",
+    "python_compileall": "PASS",
+    "yaml_parse": "PASS",
+    "testclient_http": {
+      "GET /api/v1/health": 200,
+      "GET /api/v1/ready": 503,
+      "GET /api/v1/education/videos": 403,
+      "POST /api/v1/ai/chat": 404
+    },
+    "original_files": 207,
+    "unchanged_files": 198,
+    "modified_files": 9,
+    "added_files": 18,
+    "total_files": 225
+  },
+  "not_tested": [
+    "real PostgreSQL schema/application/pgvector integration probe",
+    "actual Ollama BGE-M3 /api/embed inference and digest",
+    "official extraction/permission and taxonomy",
+    "actual education corpus Hit@5/Recall/MRR",
+    "learned reranker/HNSW",
+    "Docker/CI/Windows execution",
+    "concurrent publication revocation and load",
+    "operational privacy and safety approval"
+  ],
+  "blockers": [
+    "official raw source files and rights cleared: 0",
+    "postgres/docker/ollama executables unavailable",
+    "psycopg/pgvector packages unavailable",
+    "approved education or emergency data: 0"
+  ],
+  "packaged_real_data": {
+    "official_raw_documents": 0,
+    "rag_chunks": 0,
+    "rag_embeddings": 0,
+    "public_index_members": 0,
+    "reviewed_eval_cases": 0
+  },
+  "requirements": {
+    "total": 119,
+    "MISSING": 57,
+    "PARTIAL": 58,
+    "IMPLEMENTED": 4,
+    "VERIFIED": 0,
+    "NOT_TESTED": 119
+  },
+  "education_hit_at_5": {
+    "target": 0.9,
+    "measured": null,
+    "status": "NOT_TESTED"
+  }
+}

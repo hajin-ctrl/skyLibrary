@@ -1,0 +1,41 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_catalog { label="catalog"; color="#B9C8D7";
+education_grades [label="education_grades\nPK: code"];
+education_categories [label="education_categories\nPK: id"];
+user_settings [label="user_settings\nPK: user_id"];
+content_sources [label="content_sources\nPK: id"];
+contents [label="contents\nPK: id"];
+content_versions [label="content_versions\nPK: id"];
+content_version_sources [label="content_version_sources\nPK: id"];
+content_grade_mappings [label="content_grade_mappings\nPK: version_id, grade_code"];
+content_category_mappings [label="content_category_mappings\nPK: version_id, category_id"];
+content_reviews [label="content_reviews\nPK: id"];
+content_publications [label="content_publications\nPK: id"];
+content_reports [label="content_reports\nPK: id"];
+}
+users [fillcolor="#F3F3F3",label="users (external)"];
+education_categories -> education_grades [label="grade_code"];
+education_categories -> education_categories [label="parent_id, grade_code"];
+user_settings -> users [label="user_id"];
+user_settings -> education_grades [label="grade_code"];
+contents -> users [label="created_by"];
+content_versions -> users [label="created_by"];
+content_versions -> contents [label="content_id, kind"];
+content_version_sources -> content_versions [label="version_id"];
+content_version_sources -> content_sources [label="source_id"];
+content_grade_mappings -> content_versions [label="version_id"];
+content_grade_mappings -> education_grades [label="grade_code"];
+content_category_mappings -> content_versions [label="version_id"];
+content_category_mappings -> content_grade_mappings [label="version_id, grade_code"];
+content_category_mappings -> education_categories [label="category_id, grade_code"];
+content_reviews -> content_versions [label="version_id"];
+content_reviews -> users [label="reviewer_id"];
+content_publications -> users [label="published_by"];
+content_publications -> content_versions [label="version_id, content_id"];
+content_publications -> content_reviews [label="review_id, version_id, review_decision"];
+content_reports -> content_versions [label="version_id"];
+content_reports -> users [label="user_id"];
+}

@@ -1,0 +1,29 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_emergency { label="emergency"; color="#B9C8D7";
+emergency_protocol_versions [label="emergency_protocol_versions\nPK: id"];
+emergency_steps [label="emergency_steps\nPK: id"];
+emergency_questions [label="emergency_questions\nPK: id"];
+emergency_question_options [label="emergency_question_options\nPK: id"];
+emergency_branches [label="emergency_branches\nPK: id"];
+emergency_prohibitions [label="emergency_prohibitions\nPK: id"];
+offline_bundles [label="offline_bundles\nPK: id"];
+offline_bundle_members [label="offline_bundle_members\nPK: bundle_id, protocol_id"];
+}
+content_versions [fillcolor="#F3F3F3",label="content_versions (external)"];
+emergency_protocol_versions -> content_versions [label="id, kind"];
+emergency_steps -> emergency_protocol_versions [label="protocol_id"];
+emergency_questions -> emergency_protocol_versions [label="protocol_id"];
+emergency_questions -> emergency_steps [label="step_id, protocol_id"];
+emergency_question_options -> emergency_questions [label="question_id"];
+emergency_branches -> emergency_protocol_versions [label="protocol_id"];
+emergency_branches -> emergency_questions [label="question_id, protocol_id, from_step_id"];
+emergency_branches -> emergency_question_options [label="option_id, question_id"];
+emergency_branches -> emergency_steps [label="to_step_id, protocol_id"];
+emergency_prohibitions -> emergency_protocol_versions [label="protocol_id"];
+emergency_prohibitions -> emergency_steps [label="step_id, protocol_id"];
+offline_bundle_members -> offline_bundles [label="bundle_id"];
+offline_bundle_members -> emergency_protocol_versions [label="protocol_id"];
+}

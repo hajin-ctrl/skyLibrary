@@ -1,0 +1,26 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_operations { label="operations"; color="#B9C8D7";
+idempotency_keys [label="idempotency_keys\nPK: id"];
+jobs [label="jobs\nPK: id"];
+outbox_events [label="outbox_events\nPK: id"];
+scheduled_jobs [label="scheduled_jobs\nPK: id"];
+integration_status [label="integration_status\nPK: provider"];
+system_events [label="system_events\nPK: id"];
+audit_logs [label="audit_logs\nPK: id"];
+app_versions [label="app_versions\nPK: id"];
+notification_tokens [label="notification_tokens\nPK: id"];
+notification_history [label="notification_history\nPK: id"];
+deletion_requests [label="deletion_requests\nPK: id"];
+}
+users [fillcolor="#F3F3F3",label="users (external)"];
+idempotency_keys -> users [label="user_id"];
+jobs -> users [label="user_id"];
+outbox_events -> jobs [label="job_id"];
+audit_logs -> users [label="actor_id"];
+notification_tokens -> users [label="user_id"];
+notification_history -> notification_tokens [label="token_id"];
+deletion_requests -> users [label="user_id"];
+}

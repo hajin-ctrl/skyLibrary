@@ -1,0 +1,130 @@
+{
+  "task": "TASK-16",
+  "status": "PARTIAL",
+  "source_zip": "SkyLibrary_New_TASK15.zip",
+  "source_sha256": "f100e370feef4d947560e208f6f6a85f65b4b441384dee438889a58ac9e05a58",
+  "pytest": {
+    "passed": 181,
+    "failed": 0,
+    "skipped": 1,
+    "scope": "Python unit/SQLite synthetic and test doubles; no actual PostgreSQL or Redis"
+  },
+  "api_contract_static_checks": 18,
+  "runtime_routes_registered": 129,
+  "designed_operations": 135,
+  "db_tables_code": 87,
+  "alembic_head": "0005_admin_runtime",
+  "offline_sql_generated": true,
+  "tls_loopback": {
+    "tester_health": 200,
+    "tester_admin_denied": 403,
+    "tester_ready_denied": 403,
+    "admin_ready_db_unavailable": 503,
+    "admin_app_gate": 403,
+    "untrusted_denied": 403,
+    "outside_api": 404,
+    "encoded_path": 400,
+    "double_slash": 400,
+    "guest_emergency": 200,
+    "wrong_sni": "rejected",
+    "tls_1_1": "rejected"
+  },
+  "tls_scope": "actual Nginx 1.26.3 + Uvicorn + ephemeral synthetic self-signed TLS certificate, local loopback only",
+  "gpg_synthetic": {
+    "gpg_encrypt_decrypt": true,
+    "archive_sha256_verified": true,
+    "safe_file_extraction": true,
+    "postgres_dump_restore_tested": false
+  },
+  "kotlin_jvm": {
+    "task13": 20,
+    "task15": 27,
+    "syntax_files": 18,
+    "syntax_errors": 0,
+    "android_sdk_compile": false
+  },
+  "static_checks": [
+    "YAML parse",
+    "shell syntax",
+    "Python AST",
+    "contract and requirement preservation",
+    "DB grant table names"
+  ],
+  "requirements": {
+    "PARTIAL": 105,
+    "IMPLEMENTED": 4,
+    "MISSING": 10
+  },
+  "changed_requirements": [
+    "EDU-12",
+    "SEC-07",
+    "OPS-01",
+    "OPS-06",
+    "OPS-07",
+    "REL-06"
+  ],
+  "full_requirements_verified": 0,
+  "approved_content_count": 0,
+  "public_release_enabled": false,
+  "public_host_provisioned": false,
+  "apk_generated": false,
+  "actual_external_api_or_smtp": false,
+  "not_verified": [
+    "Docker Compose runtime",
+    "PostgreSQL 16 + pgvector migration and role ACL",
+    "Redis and Celery and APScheduler",
+    "Ollama and LangGraph",
+    "actual remote Ubuntu DNS TLS firewall",
+    "actual database backup restore rollback",
+    "actual load or alerts",
+    "Android Gradle SDK and real device",
+    "public API keys and SMTP",
+    "official corpus rights and expert review",
+    "minors legal approval",
+    "remote CI",
+    "image and dependency immutable locks and vulnerability review"
+  ],
+  "files": {
+    "total": 342,
+    "original_unchanged": 310,
+    "modified": 7,
+    "added": 25,
+    "modified_paths": [
+      ".dockerignore",
+      ".gitignore",
+      "README.md",
+      "backend/app/agent/state.py",
+      "backend/app/services/admin_jobs.py",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_paths": [
+      ".github/workflows/staging.yml",
+      "backend/tests/test_task16_stage.py",
+      "docs/NEXT_TASK17_PROMPT.md",
+      "docs/TASK16_REPORT.md",
+      "docs/deployment/TASK16_DEPLOY_GUIDE.md",
+      "docs/deployment/TASK16_OFFLINE_MIGRATION.sql",
+      "docs/deployment/TASK16_RUNTIME_ROUTES.csv",
+      "docs/deployment/VALIDATION_TASK16.json",
+      "infrastructure/staging/backup.sh",
+      "infrastructure/staging/compose.egress.yml",
+      "infrastructure/staging/compose.gpu.yml",
+      "infrastructure/staging/compose.yml",
+      "infrastructure/staging/firewall.md",
+      "infrastructure/staging/grants.sql",
+      "infrastructure/staging/monitor.sh",
+      "infrastructure/staging/restore_drill.sh",
+      "infrastructure/staging/roles.sql",
+      "infrastructure/staging/skylibrary-stage-monitor.service.example",
+      "infrastructure/staging/skylibrary-stage-monitor.timer.example",
+      "infrastructure/staging/stage.sh",
+      "infrastructure/staging/verify_db.sh",
+      "scripts/task16_restore_files.py",
+      "scripts/task16_stage.py",
+      "scripts/verify_task16_backup.py",
+      "scripts/verify_task16_tls.py"
+    ]
+  },
+  "zip_integrity": "testzip passed after packaging (see packaging log)"
+}

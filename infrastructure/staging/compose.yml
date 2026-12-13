@@ -1,0 +1,129 @@
+# Separate, private staging project. Never combine with development compose.
+x-runtime: &runtime
+  image: skylibrary-stage:${STAGE_RELEASE:?required}
+  build:
+    context: ../..
+    dockerfile: backend/Dockerfile
+  init: true
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  networks: [internal]
+  logging: &logs
+    driver: json-file
+    options: {max-size: '10m', max-file: '3'}
+  depends_on:
+    grants: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+services:
+  postgres:
+    image: ${PG_IMAGE:?required}
+    env_file: ${STAGE_DIR:?required}/postgres.env
+    command: [postgres, -c, log_statement=none, -c, log_min_error_statement=panic, -c, log_parameter_max_length_on_error=0]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logs
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  bootstrap:
+    image: ${PG_IMAGE:?required}
+    env_file: ${STAGE_DIR:?required}/bootstrap.env
+    volumes: ['./roles.sql:/ops/roles.sql:ro']
+    command: [psql, -X, -v, ON_ERROR_STOP=1, -f, /ops/roles.sql]
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [internal]
+    restart: 'no'
+    logging: *logs
+  migrate:
+    <<: *runtime
+    env_file: ${STAGE_DIR:?required}/migrate.env
+    command: [python, -m, alembic, -c, backend/alembic.ini, upgrade, head]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    restart: 'no'
+  grants:
+    image: ${PG_IMAGE:?required}
+    env_file: ${STAGE_DIR:?required}/grants.env
+    volumes: ['./grants.sql:/ops/grants.sql:ro']
+    command: [psql, -X, -v, ON_ERROR_STOP=1, -f, /ops/grants.sql]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [internal]
+    restart: 'no'
+    logging: *logs
+  redis:
+    image: ${REDIS_IMAGE:?required}
+    volumes: ['${STAGE_DIR:?required}/redis.conf:/usr/local/etc/redis/redis.conf:ro']
+    command: [redis-server, /usr/local/etc/redis/redis.conf]
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logs
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$(awk ''/^requirepass / {print $$2}'' /usr/local/etc/redis/redis.conf)" redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *runtime
+    env_file: ['${STAGE_DIR:?required}/features.env','${STAGE_DIR:?required}/api.env']
+    ports: ['127.0.0.1:${STAGE_PORT:-18000}:8000']
+    volumes: ['${STAGE_DIR:?required}/raw:/app/data/raw','${STAGE_DIR:?required}/mapping:/app/data/integrations/private:ro','../../data/candidates:/app/data/candidates:ro','${STAGE_DIR:?required}/processed:/app/data/processed']
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  ollama:
+    image: ${OLLAMA_IMAGE:?required}
+    volumes: [ollama_models:/root/.ollama]
+    networks: [internal, model_download]
+    restart: unless-stopped
+    logging: *logs
+    profiles: [ai]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+  ai-worker:
+    <<: *runtime
+    env_file: ['${STAGE_DIR:?required}/features.env','${STAGE_DIR:?required}/ai.env']
+    command: [celery, -A, backend.app.workers.celery_app:app, worker, -Q, ai, --concurrency=1, --loglevel=WARNING, --hostname=ai@%h]
+    volumes: ['${STAGE_DIR:?required}/raw:/app/data/raw:ro','${STAGE_DIR:?required}/mapping:/app/data/integrations/private:ro']
+    profiles: [ai]
+    depends_on:
+      grants: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      ollama: {condition: service_healthy}
+  content-worker:
+    <<: *runtime
+    env_file: ['${STAGE_DIR:?required}/features.env','${STAGE_DIR:?required}/content.env']
+    command: [celery, -A, backend.app.workers.celery_app:app, worker, -Q, content, --concurrency=1, --loglevel=WARNING, --hostname=content@%h]
+    volumes: ['${STAGE_DIR:?required}/raw:/app/data/raw']
+    profiles: [workers]
+  live-worker:
+    <<: *runtime
+    env_file: ['${STAGE_DIR:?required}/features.env','${STAGE_DIR:?required}/live.env']
+    command: [celery, -A, backend.app.workers.celery_app:app, worker, -Q, live, --concurrency=1, --loglevel=WARNING, --hostname=live@%h]
+    networks: [internal, live_egress]
+    volumes: ['${STAGE_DIR:?required}/mapping:/app/data/integrations/private:ro']
+    profiles: [live]
+  scheduler:
+    <<: *runtime
+    env_file: ['${STAGE_DIR:?required}/features.env','${STAGE_DIR:?required}/scheduler.env']
+    command: [python, -m, backend.app.workers.scheduler]
+    profiles: [workers]
+networks:
+  internal: {internal: true}
+  model_download: {}
+  live_egress: {}
+volumes:
+  pgdata: {}
+  ollama_models: {}

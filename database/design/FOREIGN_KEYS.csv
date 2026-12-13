@@ -1,0 +1,112 @@
+﻿table,columns,target_table,target_columns,on_delete
+user_roles,user_id,users,id,CASCADE
+user_roles,role_code,roles,code,RESTRICT
+user_roles,granted_by,users,id,SET NULL
+admin_invites,role_code,roles,code,NO ACTION
+admin_invites,created_by,users,id,SET NULL
+admin_invites,used_by,users,id,SET NULL
+refresh_tokens,user_id,users,id,CASCADE
+refresh_tokens,"parent_id, user_id, family_id",refresh_tokens,"id, user_id, family_id",CASCADE
+password_reset_tokens,user_id,users,id,CASCADE
+user_consents,user_id,users,id,CASCADE
+user_consents,policy_version_id,policy_versions,id,RESTRICT
+admin_mfa_credentials,user_id,users,id,CASCADE
+education_categories,grade_code,education_grades,code,NO ACTION
+education_categories,"parent_id, grade_code",education_categories,"id, grade_code",RESTRICT
+user_settings,user_id,users,id,CASCADE
+user_settings,grade_code,education_grades,code,NO ACTION
+contents,created_by,users,id,SET NULL
+content_versions,created_by,users,id,SET NULL
+content_versions,"content_id, kind",contents,"id, kind",RESTRICT
+content_version_sources,version_id,content_versions,id,RESTRICT
+content_version_sources,source_id,content_sources,id,RESTRICT
+content_grade_mappings,version_id,content_versions,id,RESTRICT
+content_grade_mappings,grade_code,education_grades,code,NO ACTION
+content_category_mappings,version_id,content_versions,id,RESTRICT
+content_category_mappings,"version_id, grade_code",content_grade_mappings,"version_id, grade_code",RESTRICT
+content_category_mappings,"category_id, grade_code",education_categories,"id, grade_code",RESTRICT
+content_reviews,version_id,content_versions,id,RESTRICT
+content_reviews,reviewer_id,users,id,SET NULL
+content_publications,published_by,users,id,SET NULL
+content_publications,"version_id, content_id",content_versions,"id, content_id",RESTRICT
+content_publications,"review_id, version_id, review_decision",content_reviews,"id, version_id, decision",RESTRICT
+content_reports,version_id,content_versions,id,RESTRICT
+content_reports,user_id,users,id,SET NULL
+education_videos,"id, kind",content_versions,"id, kind",RESTRICT
+video_validation_logs,video_version_id,education_videos,id,RESTRICT
+video_validation_logs,validator_id,users,id,SET NULL
+learning_progress,user_id,users,id,CASCADE
+learning_progress,video_version_id,education_videos,id,RESTRICT
+learning_history,user_id,users,id,CASCADE
+learning_history,video_version_id,education_videos,id,RESTRICT
+quizzes,video_version_id,education_videos,id,RESTRICT
+quizzes,"id, kind",content_versions,"id, kind",RESTRICT
+quiz_questions,quiz_version_id,quizzes,id,RESTRICT
+quiz_choices,question_id,quiz_questions,id,RESTRICT
+quiz_results,user_id,users,id,CASCADE
+quiz_results,quiz_version_id,quizzes,id,RESTRICT
+quiz_answers,"result_id, quiz_version_id",quiz_results,"id, quiz_version_id",CASCADE
+quiz_answers,"question_id, quiz_version_id",quiz_questions,"id, quiz_version_id",RESTRICT
+quiz_answers,"choice_id, question_id",quiz_choices,"id, question_id",RESTRICT
+rag_documents,"id, kind",content_versions,"id, kind",RESTRICT
+rag_chunks,document_version_id,rag_documents,id,RESTRICT
+rag_embeddings,chunk_id,rag_chunks,id,RESTRICT
+rag_embeddings,"model_id, dimension",embedding_models,"id, dimension",RESTRICT
+rag_index_versions,model_id,embedding_models,id,RESTRICT
+rag_index_versions,approved_by,users,id,SET NULL
+rag_index_members,"index_id, model_id",rag_index_versions,"id, model_id",CASCADE
+rag_index_members,"embedding_id, chunk_id, model_id",rag_embeddings,"id, chunk_id, model_id",RESTRICT
+rag_evaluation_runs,index_id,rag_index_versions,id,RESTRICT
+emergency_protocol_versions,"id, kind",content_versions,"id, kind",RESTRICT
+emergency_steps,protocol_id,emergency_protocol_versions,id,RESTRICT
+emergency_questions,protocol_id,emergency_protocol_versions,id,RESTRICT
+emergency_questions,"step_id, protocol_id",emergency_steps,"id, protocol_id",RESTRICT
+emergency_question_options,question_id,emergency_questions,id,RESTRICT
+emergency_branches,protocol_id,emergency_protocol_versions,id,RESTRICT
+emergency_branches,"question_id, protocol_id, from_step_id",emergency_questions,"id, protocol_id, step_id",RESTRICT
+emergency_branches,"option_id, question_id",emergency_question_options,"id, question_id",RESTRICT
+emergency_branches,"to_step_id, protocol_id",emergency_steps,"id, protocol_id",RESTRICT
+emergency_prohibitions,protocol_id,emergency_protocol_versions,id,RESTRICT
+emergency_prohibitions,"step_id, protocol_id",emergency_steps,"id, protocol_id",RESTRICT
+offline_bundle_members,bundle_id,offline_bundles,id,RESTRICT
+offline_bundle_members,protocol_id,emergency_protocol_versions,id,RESTRICT
+simulation_scenarios,"id, kind",content_versions,"id, kind",RESTRICT
+simulation_steps,scenario_version_id,simulation_scenarios,id,RESTRICT
+simulation_choices,scenario_version_id,simulation_scenarios,id,RESTRICT
+simulation_choices,"step_id, scenario_version_id",simulation_steps,"id, scenario_version_id",RESTRICT
+simulation_choices,"next_step_id, scenario_version_id",simulation_steps,"id, scenario_version_id",RESTRICT
+simulation_sessions,user_id,users,id,CASCADE
+simulation_sessions,scenario_version_id,simulation_scenarios,id,RESTRICT
+simulation_sessions,"current_step_id, scenario_version_id",simulation_steps,"id, scenario_version_id",RESTRICT
+simulation_answers,"session_id, scenario_version_id",simulation_sessions,"id, scenario_version_id",CASCADE
+simulation_answers,"choice_id, step_id, scenario_version_id",simulation_choices,"id, step_id, scenario_version_id",RESTRICT
+simulation_results,session_id,simulation_sessions,id,CASCADE
+ai_conversations,user_id,users,id,CASCADE
+ai_messages,conversation_id,ai_conversations,id,CASCADE
+ai_citations,message_id,ai_messages,id,CASCADE
+ai_citations,chunk_id,rag_chunks,id,RESTRICT
+ai_citations,source_id,content_sources,id,RESTRICT
+ai_tool_logs,conversation_id,ai_conversations,id,CASCADE
+ai_checkpoints,conversation_id,ai_conversations,id,CASCADE
+regions,parent_code,regions,code,NO ACTION
+aed_locations,source_id,content_sources,id,RESTRICT
+aed_locations,region_code,regions,code,NO ACTION
+shelter_locations,source_id,content_sources,id,RESTRICT
+shelter_locations,region_code,regions,code,NO ACTION
+disaster_alerts,source_id,content_sources,id,RESTRICT
+disaster_alerts,region_code,regions,code,NO ACTION
+air_quality_stations,source_id,content_sources,id,RESTRICT
+air_quality_stations,region_code,regions,code,NO ACTION
+air_quality_records,station_id,air_quality_stations,id,RESTRICT
+air_quality_alerts,source_id,content_sources,id,RESTRICT
+air_quality_alerts,region_code,regions,code,NO ACTION
+infection_news,source_id,content_sources,id,RESTRICT
+card_news,"id, kind",content_versions,"id, kind",RESTRICT
+daily_card_slots,content_id,contents,id,RESTRICT
+idempotency_keys,user_id,users,id,CASCADE
+jobs,user_id,users,id,CASCADE
+outbox_events,job_id,jobs,id,CASCADE
+audit_logs,actor_id,users,id,SET NULL
+notification_tokens,user_id,users,id,CASCADE
+notification_history,token_id,notification_tokens,id,CASCADE
+deletion_requests,user_id,users,id,SET NULL

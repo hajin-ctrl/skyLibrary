@@ -1,0 +1,280 @@
+{
+  "task": "TASK-19",
+  "status": "PARTIAL",
+  "release_decision": "NO_GO",
+  "source_zip": "SkyLibrary_New_TASK18.zip",
+  "source_sha256": "ce3de702d19a932c23c37552aba627547b7ada9fb94f1b0e318aeed25d13917e",
+  "files": {
+    "source": 418,
+    "total": 467,
+    "unchanged": 412,
+    "modified": 6,
+    "added": 49,
+    "modified_paths": [
+      "README.md",
+      "android/app/build.gradle.kts",
+      "backend/app/api/app_router.py",
+      "backend/app/services/release.py",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_paths": [
+      "backend/tests/test_task19_release.py",
+      "docs/TASK19_REPORT.md",
+      "docs/release/PREFLIGHT_TASK19.json",
+      "docs/release/RELEASE_GATE_TASK19.md",
+      "docs/release/SECURITY_RECHECK_TASK19.md",
+      "docs/release/STATIC_CHECK_TASK19.json",
+      "docs/release/TASK18_INPUT_INVENTORY.csv",
+      "docs/release/TASK19_INSTALL_OPERATIONS.md",
+      "docs/release/TASK19_OFFLINE_MIGRATION.sql",
+      "docs/release/TASK19_RUNTIME_ROUTES.csv",
+      "docs/release/VALIDATION_TASK19.json",
+      "docs/release/logs/alembic.exit",
+      "docs/release/logs/alembic.log",
+      "docs/release/logs/android_build.exit",
+      "docs/release/logs/android_build.log",
+      "docs/release/logs/backup.exit",
+      "docs/release/logs/backup.log",
+      "docs/release/logs/candidate_install.exit",
+      "docs/release/logs/candidate_install.log",
+      "docs/release/logs/check_task15_syntax.exit",
+      "docs/release/logs/check_task15_syntax.log",
+      "docs/release/logs/clean_install.exit",
+      "docs/release/logs/clean_install.log",
+      "docs/release/logs/clean_packages.json",
+      "docs/release/logs/clean_venv.exit",
+      "docs/release/logs/clean_venv.log",
+      "docs/release/logs/contract.exit",
+      "docs/release/logs/contract.log",
+      "docs/release/logs/load.exit",
+      "docs/release/logs/load.log",
+      "docs/release/logs/local_pip_check.exit",
+      "docs/release/logs/local_pip_check.log",
+      "docs/release/logs/local_python_inventory.json",
+      "docs/release/logs/preflight.exit",
+      "docs/release/logs/pytest.exit",
+      "docs/release/logs/pytest.log",
+      "docs/release/logs/pytest_final.exit",
+      "docs/release/logs/pytest_final.log",
+      "docs/release/logs/sdk_network.log",
+      "docs/release/logs/tls.exit",
+      "docs/release/logs/tls.log",
+      "docs/release/logs/verify_task13_jvm.exit",
+      "docs/release/logs/verify_task13_jvm.log",
+      "docs/release/logs/verify_task15_jvm.exit",
+      "docs/release/logs/verify_task15_jvm.log",
+      "docs/release/logs/verify_task17_jvm.exit",
+      "docs/release/logs/verify_task17_jvm.log",
+      "scripts/task19_preflight.py",
+      "scripts/verify_task19_apk.py"
+    ]
+  },
+  "pytest": {
+    "baseline_passed": 204,
+    "new_passed": 11,
+    "final_passed": 215,
+    "failed": 0,
+    "skipped": 1,
+    "scope": "local installed versions, synthetic SQLite/mocks/TestClient; not clean pins or live DB"
+  },
+  "api_contract": {
+    "static_checks": 18,
+    "registered_operations": 135,
+    "paths": 109,
+    "schemas": 279,
+    "tools": 12,
+    "default_gate_requests": 135,
+    "scope": "static contract parity and default policy tests; not all business paths"
+  },
+  "local_tls": {
+    "tester_health": 200,
+    "tester_admin_denied": 403,
+    "tester_ready_denied": 403,
+    "admin_ready_db_unavailable": 503,
+    "admin_app_gate": 403,
+    "untrusted_denied": 403,
+    "outside_api": 404,
+    "encoded_path": 400,
+    "double_slash": 400,
+    "guest_emergency": 200,
+    "wrong_sni": "rejected",
+    "tls_1_1": "rejected"
+  },
+  "local_load": {
+    "requests": 120,
+    "concurrency": 8,
+    "health": 60,
+    "guest_fallback": 60,
+    "failures": 0,
+    "elapsed_s": 0.164,
+    "median_ms": 9.33,
+    "p95_ms_nearest_rank": 21.97,
+    "scope": "local loopback only; no DB, AI, TLS or target production capacity"
+  },
+  "synthetic_backup": {
+    "gpg_encrypt_decrypt": true,
+    "archive_sha256_verified": true,
+    "safe_file_extraction": true,
+    "postgres_dump_restore_tested": false
+  },
+  "kotlin_jvm": {
+    "task13": 20,
+    "task15": 27,
+    "task17": 8,
+    "total": 55,
+    "syntax_files": 19,
+    "syntax_errors": 0,
+    "android_sdk_compile": false
+  },
+  "static_check": {
+    "counts": {
+      "yaml": 13,
+      "python": 129,
+      "shell": 12,
+      "json": 42,
+      "xml": 3
+    },
+    "errors": []
+  },
+  "alembic": {
+    "head": "0006_privacy_runtime",
+    "table_code_count": 88,
+    "offline_sql": true,
+    "actual_migration": false
+  },
+  "preflight": {
+    "decision": "NO_GO",
+    "scope": "inventory only; no signed operational authorization, no network, no secret values",
+    "python": "3.13.5",
+    "tools": {
+      "docker": false,
+      "psql": false,
+      "postgres": false,
+      "redis-server": false,
+      "ollama": false,
+      "gradle": false,
+      "sdkmanager": false,
+      "adb": false,
+      "apksigner": false,
+      "aapt2": false,
+      "java": true,
+      "kotlinc": true,
+      "nginx": true,
+      "gpg": true,
+      "pip-audit": false,
+      "trivy": false,
+      "bandit": false,
+      "syft": false
+    },
+    "modules": {
+      "psycopg": false,
+      "pgvector": false,
+      "redis": false,
+      "celery": false,
+      "apscheduler": false,
+      "langgraph": false
+    },
+    "sdk": [],
+    "candidate_pins": {
+      "PyJWT": "2.15.1",
+      "cryptography": "51.0.1",
+      "pypdf": "7.3.1"
+    },
+    "installed": {
+      "PyJWT": "2.13.0",
+      "cryptography": "46.0.4",
+      "pypdf": "5.9.0"
+    },
+    "pin_match": false,
+    "requirement_count": 119,
+    "status_counts": {
+      "MISSING": 4,
+      "PARTIAL": 111,
+      "IMPLEMENTED": 4,
+      "VERIFIED": 0
+    },
+    "full_requirements_verified": 0,
+    "apk_files": 0,
+    "production_authorized": false,
+    "release_variant_authorized": false
+  },
+  "java": "21.0.12.1",
+  "jdk17_available": false,
+  "clean_install": {
+    "venv_created": true,
+    "python": "3.13.5",
+    "requirements_exit": 1,
+    "candidate_direct_install_exit": 1,
+    "candidate_installed": false,
+    "python312_available": false,
+    "local_pip_check_exit": 1,
+    "local_pip_conflict": "MoviePy/Pillow"
+  },
+  "security": {
+    "four_prior_advisories_rechecked": true,
+    "full_cve_scan": false,
+    "container_sbom": false,
+    "local_python_inventory": true,
+    "actual_candidate_test": false,
+    "changes": [
+      "latest withdrawn/future/incomplete private APK must not fall back to older version",
+      "recheck DB latest after proof",
+      "read-only APK verifier with exact expected digest, signer, package, version, nondebug and no CALL_PHONE"
+    ]
+  },
+  "expert": {
+    "status": "NOT_RUN",
+    "official_originals_in_package": 0,
+    "rights_confirmed_for_runtime": 0,
+    "expert_approved_cases": 0,
+    "education": {
+      "case_count": 0,
+      "hit_at_5": null,
+      "target": 0.9,
+      "result": "NOT_RUN"
+    },
+    "emergency": {
+      "case_count": 0,
+      "dangerous_action_count": null,
+      "required_call_omission_count": null,
+      "target_dangerous_actions": 0,
+      "target_required_call_omissions": 0,
+      "result": "NOT_RUN"
+    },
+    "reviewers": [],
+    "approved_publications": 0,
+    "release_decision": "NO_GO"
+  },
+  "android_build": {
+    "attempted": true,
+    "exit_code": 127,
+    "error": "gradle: command not found",
+    "sdk_network_dns_failure": true,
+    "debug_apk": false,
+    "release_apk": false,
+    "actual_signature_verified": false,
+    "device_tested": false
+  },
+  "requirements": {
+    "PARTIAL": 111,
+    "IMPLEMENTED": 4,
+    "MISSING": 4
+  },
+  "full_requirements_verified": 0,
+  "production_enabled": false,
+  "release_variant_enabled": false,
+  "remaining_implementation": [
+    "MFA recovery and superadmin handoff",
+    "full privacy export/deletion/retention/backup purge",
+    "FCM and consent UI",
+    "in-app approved video embed",
+    "route guidance and map SDK",
+    "full offline study sync",
+    "structured admin editor",
+    "multi-document RAG reindex and independent proof verification",
+    "production release and authenticated delivery/withdrawal/rollback infrastructure"
+  ],
+  "blocked": "See RELEASE_GATE_TASK19.md for all external and implementation blockers",
+  "archive_validation": "zipfile.testzip verified after writing archive"
+}

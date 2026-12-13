@@ -1,0 +1,7 @@
+# Operator-only overlay; never use for public deployment. Raw and processed data read-only.
+services:
+  api:
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/processed:/app/data/processed:ro
+      - ./data/candidates:/app/data/candidates:ro

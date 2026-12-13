@@ -1,0 +1,43 @@
+# secrets / local data
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+local.properties
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Android
+.gradle/
+**/build/
+.idea/
+*.apk
+# private data and backups
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/database/backups/
+*.sql.gz
+*.dump
+*.log
+# TASK-05
+android/.kotlin/
+.coverage
+htmlcov/
+*.sqlite3
+*.db
+
+/data/integrations/private/*
+!/data/integrations/private/.gitkeep
+
+/stage-private/
+*.gpg
+*.tar
+
+.venv-task21/

@@ -1,0 +1,36 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_public_data { label="public_data"; color="#B9C8D7";
+regions [label="regions\nPK: code"];
+aed_locations [label="aed_locations\nPK: id"];
+shelter_locations [label="shelter_locations\nPK: id"];
+disaster_alerts [label="disaster_alerts\nPK: id"];
+air_quality_stations [label="air_quality_stations\nPK: id"];
+air_quality_records [label="air_quality_records\nPK: id"];
+air_quality_alerts [label="air_quality_alerts\nPK: id"];
+infection_news [label="infection_news\nPK: id"];
+api_cache [label="api_cache\nPK: cache_key"];
+card_news [label="card_news\nPK: id"];
+daily_card_slots [label="daily_card_slots\nPK: publish_date, slot"];
+}
+content_sources [fillcolor="#F3F3F3",label="content_sources (external)"];
+content_versions [fillcolor="#F3F3F3",label="content_versions (external)"];
+contents [fillcolor="#F3F3F3",label="contents (external)"];
+regions -> regions [label="parent_code"];
+aed_locations -> content_sources [label="source_id"];
+aed_locations -> regions [label="region_code"];
+shelter_locations -> content_sources [label="source_id"];
+shelter_locations -> regions [label="region_code"];
+disaster_alerts -> content_sources [label="source_id"];
+disaster_alerts -> regions [label="region_code"];
+air_quality_stations -> content_sources [label="source_id"];
+air_quality_stations -> regions [label="region_code"];
+air_quality_records -> air_quality_stations [label="station_id"];
+air_quality_alerts -> content_sources [label="source_id"];
+air_quality_alerts -> regions [label="region_code"];
+infection_news -> content_sources [label="source_id"];
+card_news -> content_versions [label="id, kind"];
+daily_card_slots -> contents [label="content_id"];
+}

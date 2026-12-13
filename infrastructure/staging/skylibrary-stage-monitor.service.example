@@ -1,0 +1,8 @@
+[Unit]
+Description=SkyLibrary private staging health sample
+After=docker.service
+[Service]
+Type=oneshot
+Environment=SKY_STAGE_DIR=/srv/skylibrary-stage-private
+ExecStart=/opt/skylibrary/infrastructure/staging/monitor.sh
+# Root/docker group is privileged: use restricted dedicated operator, review before installing.

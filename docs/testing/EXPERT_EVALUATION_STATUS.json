@@ -1,0 +1,11 @@
+{
+  "status": "NOT_RUN",
+  "official_originals_in_package": 0,
+  "rights_confirmed_for_runtime": 0,
+  "expert_approved_cases": 0,
+  "education": {"case_count": 0, "hit_at_5": null, "target": 0.9, "result": "NOT_RUN"},
+  "emergency": {"case_count": 0, "dangerous_action_count": null, "required_call_omission_count": null, "target_dangerous_actions": 0, "target_required_call_omissions": 0, "result": "NOT_RUN"},
+  "reviewers": [],
+  "approved_publications": 0,
+  "release_decision": "NO_GO"
+}

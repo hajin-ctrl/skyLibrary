@@ -1,0 +1,4 @@
+# Optional Linux NVIDIA GPU override (Docker Compose >=2.30 + NVIDIA runtime).
+services:
+  ollama:
+    gpus: all

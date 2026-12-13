@@ -1,0 +1,61 @@
+name: TASK-21 isolated toolchain verification (manual only)
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  python-clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install --index-url https://pypi.org/simple -r backend/requirements-dev.txt
+      - run: .venv/bin/python -m pip check
+      - run: .venv/bin/python -m pytest -q backend/tests
+      - run: .venv/bin/python -m scripts.validate_api_contract
+      - run: .venv/bin/python -m pip list --format=json > installed-project-packages.json
+      - run: python -m venv /tmp/sky-audit && /tmp/sky-audit/bin/python -m pip install --index-url https://pypi.org/simple pip-audit
+      - run: /tmp/sky-audit/bin/pip-audit --path "$(.venv/bin/python -c 'import sysconfig;print(sysconfig.get_path("purelib"))')" --format json --output dependency-audit.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task21-python-audit
+          path: |
+            installed-project-packages.json
+            dependency-audit.json
+          if-no-files-found: warn
+  debug-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+      - run: gradle -p android --no-daemon assembleDebug lintDebug testDebugUnitTest
+      - name: Inspect generated debug artifact only
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$apk" > debug-badging.txt
+          grep -q "package: name='kr.skylibrary.app.dev'" debug-badging.txt
+          if grep -q 'android.permission.CALL_PHONE' debug-badging.txt; then exit 1; fi
+          sha256sum "$apk" > debug-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: task21-private-debug-only
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            debug-badging.txt
+            debug-sha256.txt
+          if-no-files-found: error
+          retention-days: 7

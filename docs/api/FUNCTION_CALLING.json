@@ -1,0 +1,2542 @@
+[
+  {
+    "name": "search_education_documents",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "grade_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "E12",
+                "E34",
+                "E56",
+                "M",
+                "H"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade Code"
+        },
+        "category_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category Id"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "EducationSearch",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            },
+            "chunk_id": {
+              "format": "uuid",
+              "title": "Chunk Id",
+              "type": "string"
+            },
+            "document_version_id": {
+              "format": "uuid",
+              "title": "Document Version Id",
+              "type": "string"
+            },
+            "excerpt": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "title": "Excerpt",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at",
+            "chunk_id",
+            "document_version_id",
+            "excerpt"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 5,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "EvidenceList",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "education"
+    ],
+    "timeout_seconds": 5,
+    "policy": "approved active index only; server citation IDs",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "search_emergency_guidelines",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "format": "uuid",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "protocol_version_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protocol Version Id"
+        }
+      },
+      "required": [
+        "scenario_id"
+      ],
+      "title": "EmergencyProtocolQuery",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "format": "uuid",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "protocol_version_id": {
+          "format": "uuid",
+          "title": "Protocol Version Id",
+          "type": "string"
+        },
+        "entry_step_id": {
+          "format": "uuid",
+          "title": "Entry Step Id",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "protocol_version_id",
+        "entry_step_id",
+        "source_ids"
+      ],
+      "title": "ProtocolReference",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "emergency"
+    ],
+    "timeout_seconds": 1,
+    "policy": "internal deterministic selector only; never return raw protocol to model",
+    "execution": "deterministic_dispatch_only"
+  },
+  {
+    "name": "get_current_location",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "request_location",
+          "default": "request_location",
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "title": "LocationAction",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "live",
+      "emergency"
+    ],
+    "timeout_seconds": 1,
+    "policy": "user-mediated UI only; no sensor access; no queue/log raw coordinates",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "find_nearby_aed",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "region_code": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Code"
+        },
+        "use_consented_location": {
+          "default": false,
+          "title": "Use Consented Location",
+          "type": "boolean"
+        },
+        "radius_m": {
+          "default": 3000,
+          "maximum": 50000,
+          "minimum": 100,
+          "title": "Radius M",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "ToolLocationSearch",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "AED": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Name",
+              "type": "string"
+            },
+            "address": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Address"
+            },
+            "coordinates": {
+              "$ref": "#/$defs/Coordinates"
+            },
+            "distance_m": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Distance M"
+            },
+            "availability": {
+              "enum": [
+                "available",
+                "unavailable",
+                "unknown"
+              ],
+              "title": "Availability",
+              "type": "string"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "expires_at": {
+              "format": "date-time",
+              "title": "Expires At",
+              "type": "string"
+            },
+            "source": {
+              "$ref": "#/$defs/Source"
+            },
+            "opening_hours": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Opening Hours"
+            },
+            "manager_name": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Manager Name"
+            },
+            "access_note": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Note"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "address",
+            "coordinates",
+            "distance_m",
+            "availability",
+            "observed_at",
+            "fetched_at",
+            "expires_at",
+            "source",
+            "opening_hours",
+            "manager_name",
+            "access_note"
+          ],
+          "title": "AED",
+          "type": "object"
+        },
+        "Coordinates": {
+          "additionalProperties": false,
+          "properties": {
+            "latitude": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "title": "Coordinates",
+          "type": "object"
+        },
+        "LiveMeta": {
+          "additionalProperties": false,
+          "properties": {
+            "freshness": {
+              "enum": [
+                "fresh",
+                "stale",
+                "unavailable"
+              ],
+              "title": "Freshness",
+              "type": "string"
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fetched At"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expires At"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "freshness",
+            "fetched_at",
+            "expires_at",
+            "observed_at",
+            "source"
+          ],
+          "title": "LiveMeta",
+          "type": "object"
+        },
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/AED"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Items"
+        },
+        "status": {
+          "$ref": "#/$defs/LiveMeta"
+        }
+      },
+      "required": [
+        "items",
+        "status"
+      ],
+      "title": "LiveAED",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "live",
+      "emergency"
+    ],
+    "timeout_seconds": 3,
+    "policy": "coordinates injected by trusted app context after consent; emergency UI not blocked",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "find_nearby_shelters",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "region_code": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Code"
+        },
+        "use_consented_location": {
+          "default": false,
+          "title": "Use Consented Location",
+          "type": "boolean"
+        },
+        "radius_m": {
+          "default": 3000,
+          "maximum": 50000,
+          "minimum": 100,
+          "title": "Radius M",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "disaster_type": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disaster Type"
+        }
+      },
+      "title": "ToolShelterSearch",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Coordinates": {
+          "additionalProperties": false,
+          "properties": {
+            "latitude": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "title": "Coordinates",
+          "type": "object"
+        },
+        "LiveMeta": {
+          "additionalProperties": false,
+          "properties": {
+            "freshness": {
+              "enum": [
+                "fresh",
+                "stale",
+                "unavailable"
+              ],
+              "title": "Freshness",
+              "type": "string"
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fetched At"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expires At"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "freshness",
+            "fetched_at",
+            "expires_at",
+            "observed_at",
+            "source"
+          ],
+          "title": "LiveMeta",
+          "type": "object"
+        },
+        "Shelter": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Name",
+              "type": "string"
+            },
+            "address": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Address"
+            },
+            "coordinates": {
+              "$ref": "#/$defs/Coordinates"
+            },
+            "distance_m": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Distance M"
+            },
+            "availability": {
+              "enum": [
+                "available",
+                "unavailable",
+                "unknown"
+              ],
+              "title": "Availability",
+              "type": "string"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "expires_at": {
+              "format": "date-time",
+              "title": "Expires At",
+              "type": "string"
+            },
+            "source": {
+              "$ref": "#/$defs/Source"
+            },
+            "shelter_type": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Shelter Type",
+              "type": "string"
+            },
+            "disaster_types": {
+              "items": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": "Disaster Types",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "address",
+            "coordinates",
+            "distance_m",
+            "availability",
+            "observed_at",
+            "fetched_at",
+            "expires_at",
+            "source",
+            "shelter_type",
+            "disaster_types"
+          ],
+          "title": "Shelter",
+          "type": "object"
+        },
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Shelter"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Items"
+        },
+        "status": {
+          "$ref": "#/$defs/LiveMeta"
+        }
+      },
+      "required": [
+        "items",
+        "status"
+      ],
+      "title": "LiveShelter",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "live",
+      "emergency"
+    ],
+    "timeout_seconds": 3,
+    "policy": "consented app context; facility suitability/availability unknown explicitly",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "get_disaster_alerts",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "region_code": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Region Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "region_code"
+      ],
+      "title": "ToolRegion",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Disaster": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            },
+            "region_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Region Code",
+              "type": "string"
+            },
+            "disaster_type": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Disaster Type",
+              "type": "string"
+            },
+            "body": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "title": "Body",
+              "type": "string"
+            },
+            "issued_at": {
+              "format": "date-time",
+              "title": "Issued At",
+              "type": "string"
+            },
+            "source": {
+              "$ref": "#/$defs/Source"
+            }
+          },
+          "required": [
+            "id",
+            "region_code",
+            "disaster_type",
+            "body",
+            "issued_at",
+            "source"
+          ],
+          "title": "Disaster",
+          "type": "object"
+        },
+        "LiveMeta": {
+          "additionalProperties": false,
+          "properties": {
+            "freshness": {
+              "enum": [
+                "fresh",
+                "stale",
+                "unavailable"
+              ],
+              "title": "Freshness",
+              "type": "string"
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fetched At"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expires At"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "freshness",
+            "fetched_at",
+            "expires_at",
+            "observed_at",
+            "source"
+          ],
+          "title": "LiveMeta",
+          "type": "object"
+        },
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Disaster"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Items"
+        },
+        "status": {
+          "$ref": "#/$defs/LiveMeta"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "items",
+        "status"
+      ],
+      "title": "LiveDisaster",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "live",
+      "emergency"
+    ],
+    "timeout_seconds": 3,
+    "policy": "region only; stale/unavailable distinct",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "get_air_quality",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "region_code": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Code"
+        },
+        "station_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Station Id"
+        }
+      },
+      "title": "AirQuery",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "AirAlert": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            },
+            "region_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Region Code",
+              "type": "string"
+            },
+            "pollutant": {
+              "enum": [
+                "PM10",
+                "PM25"
+              ],
+              "title": "Pollutant",
+              "type": "string"
+            },
+            "alert_level": {
+              "enum": [
+                "advisory",
+                "warning"
+              ],
+              "title": "Alert Level",
+              "type": "string"
+            },
+            "issued_at": {
+              "format": "date-time",
+              "title": "Issued At",
+              "type": "string"
+            },
+            "ended_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ended At"
+            },
+            "source": {
+              "$ref": "#/$defs/Source"
+            }
+          },
+          "required": [
+            "id",
+            "region_code",
+            "pollutant",
+            "alert_level",
+            "issued_at",
+            "ended_at",
+            "source"
+          ],
+          "title": "AirAlert",
+          "type": "object"
+        },
+        "AirMeasurement": {
+          "additionalProperties": false,
+          "properties": {
+            "station_id": {
+              "format": "uuid",
+              "title": "Station Id",
+              "type": "string"
+            },
+            "station_name": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Station Name",
+              "type": "string"
+            },
+            "measured_at": {
+              "format": "date-time",
+              "title": "Measured At",
+              "type": "string"
+            },
+            "pm10": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pm10"
+            },
+            "pm25": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pm25"
+            },
+            "pm10_grade": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pm10 Grade"
+            },
+            "pm25_grade": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pm25 Grade"
+            }
+          },
+          "required": [
+            "station_id",
+            "station_name",
+            "measured_at",
+            "pm10",
+            "pm25",
+            "pm10_grade",
+            "pm25_grade"
+          ],
+          "title": "AirMeasurement",
+          "type": "object"
+        },
+        "LiveMeta": {
+          "additionalProperties": false,
+          "properties": {
+            "freshness": {
+              "enum": [
+                "fresh",
+                "stale",
+                "unavailable"
+              ],
+              "title": "Freshness",
+              "type": "string"
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fetched At"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expires At"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "freshness",
+            "fetched_at",
+            "expires_at",
+            "observed_at",
+            "source"
+          ],
+          "title": "LiveMeta",
+          "type": "object"
+        },
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "measurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AirMeasurement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alerts": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/AirAlert"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alerts"
+        },
+        "measurement_status": {
+          "$ref": "#/$defs/LiveMeta"
+        },
+        "alert_status": {
+          "$ref": "#/$defs/LiveMeta"
+        }
+      },
+      "required": [
+        "measurement",
+        "alerts",
+        "measurement_status",
+        "alert_status"
+      ],
+      "title": "AirQuality",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "live"
+    ],
+    "timeout_seconds": 3,
+    "policy": "measurement and alert independent",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "get_infection_information",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "region_code": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Code"
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topic"
+        }
+      },
+      "title": "ToolInfection",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Infection": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "summary": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "title": "Summary",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published At"
+            },
+            "is_official": {
+              "title": "Is Official",
+              "type": "boolean"
+            },
+            "source": {
+              "$ref": "#/$defs/Source"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "summary",
+            "published_at",
+            "is_official",
+            "source"
+          ],
+          "title": "Infection",
+          "type": "object"
+        },
+        "LiveMeta": {
+          "additionalProperties": false,
+          "properties": {
+            "freshness": {
+              "enum": [
+                "fresh",
+                "stale",
+                "unavailable"
+              ],
+              "title": "Freshness",
+              "type": "string"
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fetched At"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expires At"
+            },
+            "observed_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed At"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "freshness",
+            "fetched_at",
+            "expires_at",
+            "observed_at",
+            "source"
+          ],
+          "title": "LiveMeta",
+          "type": "object"
+        },
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Infection"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Items"
+        },
+        "status": {
+          "$ref": "#/$defs/LiveMeta"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "items",
+        "status"
+      ],
+      "title": "LiveInfection",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "live"
+    ],
+    "timeout_seconds": 3,
+    "policy": "official priority; no diagnosis",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "get_learning_content",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "grade_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "E12",
+                "E34",
+                "E56",
+                "M",
+                "H"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade Code"
+        },
+        "category_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category Id"
+        }
+      },
+      "title": "ToolContentQuery",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        },
+        "Video": {
+          "additionalProperties": false,
+          "properties": {
+            "content_id": {
+              "format": "uuid",
+              "title": "Content Id",
+              "type": "string"
+            },
+            "version_id": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            },
+            "version_no": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Version No",
+              "type": "integer"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "sources": {
+              "items": {
+                "$ref": "#/$defs/Source"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "title": "Sources",
+              "type": "array"
+            },
+            "publication_state": {
+              "const": "published",
+              "default": "published",
+              "title": "Publication State",
+              "type": "string"
+            },
+            "playback_type": {
+              "enum": [
+                "mp4",
+                "hls",
+                "embed",
+                "external"
+              ],
+              "title": "Playback Type",
+              "type": "string"
+            },
+            "playback_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Playback Url",
+              "type": "string"
+            },
+            "duration_seconds": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Duration Seconds"
+            },
+            "tracking_supported": {
+              "title": "Tracking Supported",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "content_id",
+            "version_id",
+            "version_no",
+            "title",
+            "sources",
+            "playback_type",
+            "playback_url",
+            "duration_seconds",
+            "tracking_supported"
+          ],
+          "title": "Video",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Video"
+          },
+          "maxItems": 20,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "ContentList",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "education"
+    ],
+    "timeout_seconds": 3,
+    "policy": "published versions only",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "get_simulation_scenario",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "format": "uuid",
+          "title": "Scenario Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id"
+      ],
+      "title": "ScenarioQuery",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "content_id": {
+          "format": "uuid",
+          "title": "Content Id",
+          "type": "string"
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        },
+        "version_no": {
+          "exclusiveMinimum": 0,
+          "maximum": 2147483647,
+          "title": "Version No",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "publication_state": {
+          "const": "published",
+          "default": "published",
+          "title": "Publication State",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "choice",
+            "dialogue",
+            "mixed"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "difficulty": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Difficulty",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_id",
+        "version_id",
+        "version_no",
+        "title",
+        "sources",
+        "mode",
+        "difficulty"
+      ],
+      "title": "SimulationSummary",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "education",
+      "simulation"
+    ],
+    "timeout_seconds": 3,
+    "policy": "published only; no correct choices",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "get_card_news",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "publish_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publish Date"
+        }
+      },
+      "title": "CardDate",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CardNews": {
+          "additionalProperties": false,
+          "properties": {
+            "content_id": {
+              "format": "uuid",
+              "title": "Content Id",
+              "type": "string"
+            },
+            "version_id": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            },
+            "version_no": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Version No",
+              "type": "integer"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "sources": {
+              "items": {
+                "$ref": "#/$defs/Source"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "title": "Sources",
+              "type": "array"
+            },
+            "publication_state": {
+              "const": "published",
+              "default": "published",
+              "title": "Publication State",
+              "type": "string"
+            },
+            "publish_date": {
+              "format": "date",
+              "title": "Publish Date",
+              "type": "string"
+            },
+            "slot": {
+              "maximum": 3,
+              "minimum": 1,
+              "title": "Slot",
+              "type": "integer"
+            },
+            "body": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "title": "Body",
+              "type": "string"
+            }
+          },
+          "required": [
+            "content_id",
+            "version_id",
+            "version_no",
+            "title",
+            "sources",
+            "publish_date",
+            "slot",
+            "body"
+          ],
+          "title": "CardNews",
+          "type": "object"
+        },
+        "Source": {
+          "additionalProperties": false,
+          "properties": {
+            "source_id": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            },
+            "agency": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Agency",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "source_url": {
+              "maxLength": 2048,
+              "minLength": 9,
+              "pattern": "^https://[^\\s]+$",
+              "title": "Source Url",
+              "type": "string"
+            },
+            "published_on": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published On"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "title": "Fetched At",
+              "type": "string"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locator"
+            }
+          },
+          "required": [
+            "source_id",
+            "agency",
+            "title",
+            "source_url",
+            "published_on",
+            "fetched_at"
+          ],
+          "title": "Source",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CardNews"
+          },
+          "maxItems": 3,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "CardList",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "education",
+      "live"
+    ],
+    "timeout_seconds": 3,
+    "policy": "published max 3 for KST date",
+    "execution": "allowlisted_dispatch"
+  },
+  {
+    "name": "request_emergency_call_screen",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "service": {
+          "enum": [
+            "119",
+            "112"
+          ],
+          "title": "Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "title": "CallScreenIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "dial_119",
+            "dial_112"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "CallScreenAction",
+      "type": "object"
+    },
+    "allowed_modes": [
+      "emergency"
+    ],
+    "timeout_seconds": 1,
+    "policy": "deterministic action allowlist; Android user taps ACTION_DIAL; no automatic calls",
+    "execution": "deterministic_dispatch_only"
+  }
+]

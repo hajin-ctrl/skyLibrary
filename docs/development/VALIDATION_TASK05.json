@@ -1,0 +1,78 @@
+{
+  "scope": "TASK-05 development foundation, no business service verification",
+  "python_executed": "3.13.5",
+  "python_target": "3.12",
+  "installed_test_packages": {
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "pydantic-settings": "2.14.1",
+    "sqlalchemy": "2.0.50",
+    "alembic": "1.18.4",
+    "httpx": "0.28.1",
+    "uvicorn": "0.48.0",
+    "pytest": "9.0.2",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3"
+  },
+  "passed": [
+    {
+      "check": "FastAPI TestClient tests",
+      "count": 5
+    },
+    {
+      "check": "actual local Uvicorn HTTP",
+      "health": 200,
+      "ready": 503
+    },
+    {
+      "check": "TASK-04 contract validation",
+      "count": 18
+    },
+    {
+      "check": "Alembic heads/history and offline SQL generation",
+      "revision": "0001_dev_vector"
+    },
+    {
+      "check": "Python AST parsing, XML parsing, YAML parsing, Bash syntax",
+      "scope": "static only"
+    },
+    {
+      "check": "local .env generation and no overwrite",
+      "scope": "isolated temporary directory"
+    },
+    {
+      "check": "119 original requirement rows retained",
+      "scope": "only implementation status updated"
+    },
+    {
+      "check": "TASK-04 original 87 files retained",
+      "modified": 5,
+      "unchanged": 82
+    }
+  ],
+  "not_tested": [
+    "clean Python 3.12 dependency install / pip check in clean environment",
+    "Docker Compose config resolution, build/start, Nginx routing",
+    "PostgreSQL connection, extension installation, pgvector query, actual migration",
+    "Redis, Celery workers and scheduler execution",
+    "Ollama pulls, inference, embedding, GPU",
+    "Android SDK/Gradle dependency resolution, compilation, APK/emulator/device",
+    "PowerShell execution and Windows Docker",
+    "GitHub Actions run",
+    "production TLS, domain, public APIs, real content, legal and expert review"
+  ],
+  "status_counts": {
+    "MISSING": 105,
+    "PARTIAL": 14,
+    "IMPLEMENTED": 0,
+    "VERIFIED": 0,
+    "published": 0
+  },
+  "limitations": [
+    "No Docker, Gradle, psql, Ollama or PowerShell executable in current runtime. Java 21 present, Android SDK not verified. No clean install attempted.",
+    "No Gradle wrapper binary. Gradle 8.9 installation required.",
+    "Ollama image tag mutable; other dependency pins are candidate baseline, not full lock.",
+    "Existing contract validator emits jsonschema.RefResolver deprecation warning.",
+    "No real business schema, readiness deliberately returns 503."
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "task": "TASK-12",
+  "overall": "PARTIAL",
+  "python": "3.13.5",
+  "pytest": {
+    "passed": 128,
+    "skipped": 1,
+    "failed": 0,
+    "new_passed": 22,
+    "evidence": "........................................................................ [ 55%]\n.........................s...............................                [100%]\n128 passed, 1 skipped in 5.18s",
+    "scope": "local synthetic HTTP/store, SQL compilation, prior regression tests"
+  },
+  "api_contract_checks": 18,
+  "runtime_routes": 68,
+  "new_routes": 9,
+  "designed_operations": 135,
+  "tool_contracts": 12,
+  "db_tables": 85,
+  "migration_head": "0004_learning_runtime",
+  "http_actual": {
+    "/health": 200,
+    "/ready": 503,
+    "/locations/aed": 403,
+    "/disasters": 403,
+    "/air-quality": 403,
+    "/infections": 403
+  },
+  "docker_yaml_parse": "PASS (not Docker runtime)",
+  "smtp_probe": "BLOCKED before network; no credentials/allowlist; 0 sent",
+  "live_provider_authenticated_calls_verified": 0,
+  "actual_provider_records": 0,
+  "official_mapping_records": 0,
+  "actual_smtp_deliveries_verified": 0,
+  "approved_public_content": 0,
+  "missing_runtime": [
+    "PostgreSQL",
+    "psycopg",
+    "pgvector",
+    "Redis",
+    "Celery",
+    "Docker",
+    "Ollama",
+    "LangGraph"
+  ],
+  "unverified": [
+    "authenticated provider response/envelope, pagination, live data/terms, RSS fetch",
+    "official civil CSV and direct API",
+    "actual region/station mappings",
+    "actual SMTP send and receipt",
+    "DB, cache, quota, scheduler, queue concurrency",
+    "Android map/permissions/routes",
+    "production security and privacy",
+    "expert content verification"
+  ],
+  "requirements": {
+    "PARTIAL": 86,
+    "IMPLEMENTED": 4,
+    "MISSING": 29
+  },
+  "full_validation": {
+    "NOT_TESTED": 119
+  },
+  "archive": {
+    "previous_files": 240,
+    "preserved_unchanged": 226,
+    "modified": 14,
+    "added": 20,
+    "total": 260,
+    "missing_previous": 0,
+    "original_api_contracts": "byte-identical",
+    "modified_paths": [
+      ".dockerignore",
+      ".env.example",
+      ".gitignore",
+      "README.md",
+      "backend/Dockerfile",
+      "backend/app/agent/graph.py",
+      "backend/app/agent/tools.py",
+      "backend/app/core/config.py",
+      "backend/app/main.py",
+      "backend/app/workers/celery_app.py",
+      "backend/app/workers/scheduler.py",
+      "backend/tests/test_task08_learning.py",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_paths": [
+      "backend/app/api/live_router.py",
+      "backend/app/integrations/__init__.py",
+      "backend/app/integrations/mapping.py",
+      "backend/app/integrations/providers.py",
+      "backend/app/integrations/refresh.py",
+      "backend/app/integrations/service.py",
+      "backend/app/integrations/store.py",
+      "backend/tests/test_task12_live.py",
+      "data/integrations/private/.gitkeep",
+      "docker-compose.live.yml",
+      "docs/NEXT_TASK13_PROMPT.md",
+      "docs/TASK12_REPORT.md",
+      "docs/integrations/CIVIL_MANIFEST_TEMPLATE.json",
+      "docs/integrations/MAPPING_TEMPLATE.json",
+      "docs/integrations/PROVIDER_CATALOG.csv",
+      "docs/integrations/REGION_FIELDS.md",
+      "docs/integrations/TASK12_LIVE_GUIDE.md",
+      "docs/integrations/TASK12_RUNTIME_ROUTES.csv",
+      "docs/integrations/VALIDATION_TASK12.json",
+      "scripts/task12_live.py"
+    ],
+    "zip_integrity": "verified by final packaging script (testzip)"
+  }
+}

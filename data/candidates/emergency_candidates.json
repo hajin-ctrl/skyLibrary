@@ -1,0 +1,233 @@
+[
+  {
+    "id": "emg-fire",
+    "title": "화재",
+    "source_ids": [
+      "school-disaster",
+      "fire"
+    ],
+    "review_questions": "장소·대피 가능 여부",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-cardiac-arrest",
+    "title": "심정지",
+    "source_ids": [
+      "cpr"
+    ],
+    "review_questions": "반응·정상 호흡·대상 연령·AED",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-choking",
+    "title": "기도폐쇄",
+    "source_ids": [
+      "cpr"
+    ],
+    "review_questions": "연령·말하기·기침·호흡·의식",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-earthquake",
+    "title": "지진",
+    "source_ids": [
+      "quake",
+      "school-disaster"
+    ],
+    "review_questions": "현재 장소·흔들림·대피 경로",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-heavy-rain",
+    "title": "호우·침수",
+    "source_ids": [
+      "rain",
+      "school-disaster"
+    ],
+    "review_questions": "침수 여부·위치·대피 가능성",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-heat",
+    "title": "폭염·온열질환",
+    "source_ids": [
+      "heat",
+      "cpr"
+    ],
+    "review_questions": "의식·증상·위치",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-water",
+    "title": "물놀이 사고",
+    "source_ids": [
+      "water",
+      "cpr"
+    ],
+    "review_questions": "현장 위험·접근 가능성",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-bleeding",
+    "title": "출혈",
+    "source_ids": [
+      "cpr"
+    ],
+    "review_questions": "출혈 정도·손상 부위",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-burn",
+    "title": "화상",
+    "source_ids": [
+      "cpr"
+    ],
+    "review_questions": "원인·범위·현장 위험",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-electric",
+    "title": "감전",
+    "source_ids": [
+      "cpr",
+      "school-disaster"
+    ],
+    "review_questions": "전원·현장 위험",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-allergy",
+    "title": "심한 알레르기",
+    "source_ids": [
+      "cpr"
+    ],
+    "review_questions": "호흡·의식·원인",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-seizure",
+    "title": "경련",
+    "source_ids": [
+      "cpr"
+    ],
+    "review_questions": "호흡·의식·지속 시간",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-school-violence",
+    "title": "학교폭력",
+    "source_ids": [
+      "std-M"
+    ],
+    "review_questions": "현재 위협·주변 도움",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-typhoon",
+    "title": "태풍",
+    "source_ids": [
+      "disaster-index"
+    ],
+    "review_questions": "재난 종류·현재 위치",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  },
+  {
+    "id": "emg-landslide",
+    "title": "산사태",
+    "source_ids": [
+      "disaster-index"
+    ],
+    "review_questions": "현장 위험·위치",
+    "source_scope": "후보만; 해당 절 본문/적용 범위 확인 필요",
+    "immediate_actions": [],
+    "prohibitions": [],
+    "branches": [],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "runtime_eligible": false
+  }
+]

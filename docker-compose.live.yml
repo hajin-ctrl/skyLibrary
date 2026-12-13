@@ -1,0 +1,27 @@
+# Opt-in local development only. Public production remains disabled.
+services:
+  api:
+    networks: [internal, live_egress]
+    ports: ['127.0.0.1:8001:8000']
+    volumes: ['./data/integrations/private:/app/data/integrations/private:ro']
+  ai-worker:
+    volumes: ['./data/integrations/private:/app/data/integrations/private:ro']
+  live-worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+    networks: [internal, live_egress]
+    volumes: ['./data/integrations/private:/app/data/integrations/private:ro']
+    command: [celery, -A, backend.app.workers.celery_app:app, worker, -Q, live, --concurrency=2, --loglevel=WARNING, --hostname=live@%h]
+    depends_on:
+      redis: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    profiles: [live]
+networks:
+  live_egress: {}

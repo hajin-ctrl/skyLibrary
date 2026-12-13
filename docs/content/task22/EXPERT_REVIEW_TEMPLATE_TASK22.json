@@ -1,0 +1,30 @@
+{
+  "candidate_id": "",
+  "candidate_sha256": "",
+  "original_sha256": "",
+  "source_url": "",
+  "original_locator": "",
+  "reviewer": "",
+  "reviewer_qualification_evidence": "",
+  "reviewed_on": "",
+  "rights_evidence_sha256": "",
+  "checks": {
+    "source_identity": "UNKNOWN",
+    "freshness": "UNKNOWN",
+    "usage_permission": "UNKNOWN",
+    "grade_fit": "UNKNOWN",
+    "taxonomy_fit": "UNKNOWN",
+    "factual_accuracy": "UNKNOWN",
+    "safety": "UNKNOWN",
+    "accessibility": "UNKNOWN",
+    "full_playback": "UNKNOWN",
+    "media_permission": "UNKNOWN",
+    "expert_protocol": "UNKNOWN",
+    "branches": "UNKNOWN",
+    "prohibitions": "UNKNOWN",
+    "required_reporting": "UNKNOWN"
+  },
+  "decision": "HOLD",
+  "publication": "UNPUBLISHED",
+  "authoritative_approval": false
+}

@@ -1,0 +1,399 @@
+[
+  {
+    "id": "emg-fire",
+    "title": "화재",
+    "source_ids": [
+      "school-disaster",
+      "fire",
+      "t22-nfa-fire"
+    ],
+    "required_facts_to_review": "장소·대피 가능 여부",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-cardiac-arrest",
+    "title": "심정지",
+    "source_ids": [
+      "cpr"
+    ],
+    "required_facts_to_review": "반응·정상 호흡·대상 연령·AED",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-choking",
+    "title": "기도폐쇄",
+    "source_ids": [
+      "cpr"
+    ],
+    "required_facts_to_review": "연령·말하기·기침·호흡·의식",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-earthquake",
+    "title": "지진",
+    "source_ids": [
+      "quake",
+      "school-disaster"
+    ],
+    "required_facts_to_review": "현재 장소·흔들림·대피 경로",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-heavy-rain",
+    "title": "호우·침수",
+    "source_ids": [
+      "rain",
+      "school-disaster"
+    ],
+    "required_facts_to_review": "침수 여부·위치·대피 가능성",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-heat",
+    "title": "폭염·온열질환",
+    "source_ids": [
+      "heat",
+      "cpr"
+    ],
+    "required_facts_to_review": "의식·증상·위치",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-water",
+    "title": "물놀이 사고",
+    "source_ids": [
+      "water",
+      "cpr"
+    ],
+    "required_facts_to_review": "현장 위험·접근 가능성",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-bleeding",
+    "title": "출혈",
+    "source_ids": [
+      "cpr"
+    ],
+    "required_facts_to_review": "출혈 정도·손상 부위",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-burn",
+    "title": "화상",
+    "source_ids": [
+      "cpr"
+    ],
+    "required_facts_to_review": "원인·범위·현장 위험",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-electric",
+    "title": "감전",
+    "source_ids": [
+      "cpr",
+      "school-disaster"
+    ],
+    "required_facts_to_review": "전원·현장 위험",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-allergy",
+    "title": "심한 알레르기",
+    "source_ids": [
+      "cpr"
+    ],
+    "required_facts_to_review": "호흡·의식·원인",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-seizure",
+    "title": "경련",
+    "source_ids": [
+      "cpr"
+    ],
+    "required_facts_to_review": "호흡·의식·지속 시간",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-school-violence",
+    "title": "학교폭력",
+    "source_ids": [
+      "std-M"
+    ],
+    "required_facts_to_review": "현재 위협·주변 도움",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-typhoon",
+    "title": "태풍",
+    "source_ids": [
+      "disaster-index"
+    ],
+    "required_facts_to_review": "재난 종류·현재 위치",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "emg-landslide",
+    "title": "산사태",
+    "source_ids": [
+      "disaster-index"
+    ],
+    "required_facts_to_review": "현장 위험·위치",
+    "original_locator": null,
+    "immediate_actions": [],
+    "prohibitions": [],
+    "required_reporting": null,
+    "branches": [],
+    "review_cases": [
+      "unknown",
+      "correction",
+      "ambiguous",
+      "multiple_scenarios",
+      "revoke_expire",
+      "network_failure",
+      "guest_offline"
+    ],
+    "expert_evidence": null,
+    "runtime_eligible": false,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  }
+]

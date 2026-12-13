@@ -1,0 +1,184 @@
+[
+  {
+    "id": "t22-review-quiz-E12",
+    "kind": "quiz",
+    "grade": "E12",
+    "existing_draft_id": "q-E12",
+    "source_ids": [
+      "road"
+    ],
+    "topic": "등굣길 안전 퀴즈",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-simulation-E12",
+    "kind": "simulation",
+    "grade": "E12",
+    "existing_draft_id": "s-E12",
+    "source_ids": [
+      "road"
+    ],
+    "topic": "등굣길 안전 모의훈련",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-quiz-E34",
+    "kind": "quiz",
+    "grade": "E34",
+    "existing_draft_id": "q-E34",
+    "source_ids": [
+      "digital"
+    ],
+    "topic": "온라인 개인정보 지키기 퀴즈",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-simulation-E34",
+    "kind": "simulation",
+    "grade": "E34",
+    "existing_draft_id": "s-E34",
+    "source_ids": [
+      "digital"
+    ],
+    "topic": "온라인 개인정보 지키기 모의훈련",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-quiz-E56",
+    "kind": "quiz",
+    "grade": "E56",
+    "existing_draft_id": "q-E56",
+    "source_ids": [
+      "heat"
+    ],
+    "topic": "폭염 전 준비 퀴즈",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-simulation-E56",
+    "kind": "simulation",
+    "grade": "E56",
+    "existing_draft_id": "s-E56",
+    "source_ids": [
+      "heat"
+    ],
+    "topic": "폭염 전 준비 모의훈련",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-quiz-M",
+    "kind": "quiz",
+    "grade": "M",
+    "existing_draft_id": "q-M",
+    "source_ids": [
+      "rain"
+    ],
+    "topic": "호우 대비 판단 퀴즈",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-simulation-M",
+    "kind": "simulation",
+    "grade": "M",
+    "existing_draft_id": "s-M",
+    "source_ids": [
+      "rain"
+    ],
+    "topic": "호우 대비 판단 모의훈련",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-quiz-H",
+    "kind": "quiz",
+    "grade": "H",
+    "existing_draft_id": "q-H",
+    "source_ids": [
+      "work"
+    ],
+    "topic": "현장실습 작업 전 안전점검 퀴즈",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-review-simulation-H",
+    "kind": "simulation",
+    "grade": "H",
+    "existing_draft_id": "s-H",
+    "source_ids": [
+      "work"
+    ],
+    "topic": "현장실습 작업 전 안전점검 모의훈련",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-card-t22-nfa-fire",
+    "kind": "card_news",
+    "grade": null,
+    "existing_draft_id": null,
+    "source_ids": [
+      "t22-nfa-fire"
+    ],
+    "topic": "주거 화재 예방 자료 검토",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-card-cpr",
+    "kind": "card_news",
+    "grade": null,
+    "existing_draft_id": null,
+    "source_ids": [
+      "cpr"
+    ],
+    "topic": "2025 심폐소생술 개정 자료 검토",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  },
+  {
+    "id": "t22-card-t22-moe-plan",
+    "kind": "card_news",
+    "grade": null,
+    "existing_draft_id": null,
+    "source_ids": [
+      "t22-moe-plan"
+    ],
+    "topic": "학교 안전사고 예방 기본계획 검토",
+    "original_locator": null,
+    "verified_answer_or_steps": null,
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED"
+  }
+]

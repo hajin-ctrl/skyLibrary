@@ -1,0 +1,7 @@
+services:
+  api:
+    volumes: [admin_raw:/app/data/raw]
+  content-worker:
+    volumes: [admin_raw:/app/data/raw]
+volumes:
+  admin_raw: {}

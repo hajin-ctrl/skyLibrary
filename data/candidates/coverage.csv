@@ -1,0 +1,36 @@
+﻿grade,area,video_candidates,quiz_candidates,simulation_candidates,official_full_taxonomy,published
+E12,생활안전,1,0,0,NOT_VERIFIED,0
+E12,교통안전,2,1,1,NOT_VERIFIED,0
+E12,폭력예방 및 신변보호 교육,1,0,0,NOT_VERIFIED,0
+E12,약물 및 사이버중독 예방 교육,0,0,0,NOT_VERIFIED,0
+E12,재난안전,1,0,0,NOT_VERIFIED,0
+E12,직업안전,0,0,0,NOT_VERIFIED,0
+E12,응급처치,0,0,0,NOT_VERIFIED,0
+E34,생활안전,0,0,0,NOT_VERIFIED,0
+E34,교통안전,1,0,0,NOT_VERIFIED,0
+E34,폭력예방 및 신변보호 교육,0,0,0,NOT_VERIFIED,0
+E34,약물 및 사이버중독 예방 교육,1,1,1,NOT_VERIFIED,0
+E34,재난안전,1,0,0,NOT_VERIFIED,0
+E34,직업안전,0,0,0,NOT_VERIFIED,0
+E34,응급처치,0,0,0,NOT_VERIFIED,0
+E56,생활안전,0,0,0,NOT_VERIFIED,0
+E56,교통안전,0,0,0,NOT_VERIFIED,0
+E56,폭력예방 및 신변보호 교육,0,0,0,NOT_VERIFIED,0
+E56,약물 및 사이버중독 예방 교육,1,0,0,NOT_VERIFIED,0
+E56,재난안전,1,1,1,NOT_VERIFIED,0
+E56,직업안전,0,0,0,NOT_VERIFIED,0
+E56,응급처치,0,0,0,NOT_VERIFIED,0
+M,생활안전,1,0,0,NOT_VERIFIED,0
+M,교통안전,1,0,0,NOT_VERIFIED,0
+M,폭력예방 및 신변보호 교육,0,0,0,NOT_VERIFIED,0
+M,약물 및 사이버중독 예방 교육,0,0,0,NOT_VERIFIED,0
+M,재난안전,0,1,1,NOT_VERIFIED,0
+M,직업안전,1,0,0,NOT_VERIFIED,0
+M,응급처치,0,0,0,NOT_VERIFIED,0
+H,생활안전,0,0,0,NOT_VERIFIED,0
+H,교통안전,0,0,0,NOT_VERIFIED,0
+H,폭력예방 및 신변보호 교육,0,0,0,NOT_VERIFIED,0
+H,약물 및 사이버중독 예방 교육,0,0,0,NOT_VERIFIED,0
+H,재난안전,1,0,0,NOT_VERIFIED,0
+H,직업안전,1,1,1,NOT_VERIFIED,0
+H,응급처치,1,0,0,NOT_VERIFIED,0

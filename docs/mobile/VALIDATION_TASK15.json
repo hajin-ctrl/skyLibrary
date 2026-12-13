@@ -1,0 +1,160 @@
+{
+  "task": "TASK-15",
+  "status": "PARTIAL",
+  "backend_pytest": {
+    "passed": 173,
+    "failed": 0,
+    "skipped": 1,
+    "scope": "local synthetic/SQLite, no production DB"
+  },
+  "api_contract_static_checks": 18,
+  "runtime_routes_registered": 129,
+  "designed_operations": 135,
+  "missing_operations": [
+    "app_release",
+    "export",
+    "export_download",
+    "export_status",
+    "notification_register",
+    "notification_revoke"
+  ],
+  "app_version": "registered, 404 fail closed only",
+  "http_checks": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "expected": 503,
+      "actual": 503,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/app/config",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/app/version",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "method": "POST",
+      "path": "/content/reports",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/emergency/offline-version",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/emergency/scenarios",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/education/videos",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/air-quality",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    }
+  ],
+  "jvm_new_checks_passed": 27,
+  "jvm_task13_checks_passed": 20,
+  "kotlin_syntax": {
+    "files": 18,
+    "errors": 0,
+    "not_android_compilation": true
+  },
+  "android_build": {
+    "attempted": true,
+    "success": false,
+    "reason": "gradle command not found; SDK unavailable; distribution host DNS failures",
+    "apk_created": false
+  },
+  "alembic_head": "0005_admin_runtime",
+  "actual_db_migration": "NOT_TESTED",
+  "requirements_counts": {
+    "PARTIAL": 99,
+    "IMPLEMENTED": 4,
+    "MISSING": 16
+  },
+  "requirements_unchanged_except_status": true,
+  "verified_end_to_end": 0,
+  "approved_content": 0,
+  "archive": {
+    "previous": 293,
+    "unchanged": 284,
+    "modified": 9,
+    "added": 24,
+    "total": 317,
+    "modified_paths": [
+      "SkyLibrary/README.md",
+      "SkyLibrary/android/app/build.gradle.kts",
+      "SkyLibrary/android/app/src/main/AndroidManifest.xml",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/MainActivity.kt",
+      "SkyLibrary/android/settings.gradle.kts",
+      "SkyLibrary/backend/app/main.py",
+      "SkyLibrary/backend/tests/test_task08_learning.py",
+      "SkyLibrary/docs/IMPLEMENTATION_STATUS.md",
+      "SkyLibrary/docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_paths": [
+      "SkyLibrary/android/app/src/kakao/java/kr/skylibrary/app/mobile/FacilityMap.kt",
+      "SkyLibrary/android/app/src/main/assets/task15_routes.json",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/AccountScreens.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/AdminScreen.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/ApiClient.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/ContractRules.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/LearningScreens.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/LiveAndAiScreens.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/MobileViewModel.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/OnlineEmergency.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/UiCommon.kt",
+      "SkyLibrary/android/app/src/main/java/kr/skylibrary/app/mobile/VideoScreen.kt",
+      "SkyLibrary/android/app/src/noMap/java/kr/skylibrary/app/mobile/FacilityMap.kt",
+      "SkyLibrary/android/verification/Task15Check.kt",
+      "SkyLibrary/android/verification/Task15Syntax.kt",
+      "SkyLibrary/backend/app/api/app_router.py",
+      "SkyLibrary/backend/tests/test_task15_mobile.py",
+      "SkyLibrary/docs/NEXT_TASK16_PROMPT.md",
+      "SkyLibrary/docs/TASK15_REPORT.md",
+      "SkyLibrary/docs/mobile/TASK15_ANDROID_GUIDE.md",
+      "SkyLibrary/docs/mobile/TASK15_RUNTIME_ROUTES.csv",
+      "SkyLibrary/docs/mobile/VALIDATION_TASK15.json",
+      "SkyLibrary/scripts/check_task15_syntax.py",
+      "SkyLibrary/scripts/verify_task15_jvm.py"
+    ]
+  },
+  "unverified": [
+    "Android SDK type compile and APK; actual device; Media3 playback; Keystore; Room and WorkManager; Kakao SDK; GPS; real PostgreSQL/Redis/Celery/Ollama/SMTP/public data; expert content review; minor privacy legal review"
+  ],
+  "incomplete": [
+    "in-app embeds; personal persistent offline sync; full app version lookup/registration; six API operations; specialized admin forms/upload; real routing; previous task blockers"
+  ]
+}

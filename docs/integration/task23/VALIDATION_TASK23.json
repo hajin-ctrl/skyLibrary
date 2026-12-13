@@ -1,0 +1,227 @@
+{
+  "stage": "TASK-23",
+  "status": "PARTIAL",
+  "release": "NO_GO",
+  "input_archive": "SkyLibrary_New_TASK22.zip",
+  "input_sha256": "08e3e80b03eee08c0c419968e4c450848102c3f6a4ab178a811a899748548391",
+  "files": {
+    "input": 601,
+    "unchanged": 580,
+    "modified": 21,
+    "added": 33,
+    "total": 634
+  },
+  "modified_files": [
+    ".env.example",
+    "README.md",
+    "backend/app/content/task22.py",
+    "backend/app/core/config.py",
+    "backend/app/emergency/approval.py",
+    "backend/app/rag/admin_ingest.py",
+    "backend/app/rag/store.py",
+    "backend/app/services/admin_content.py",
+    "backend/app/services/admin_jobs.py",
+    "backend/app/workers/scheduler.py",
+    "backend/tests/test_task10_rag.py",
+    "backend/tests/test_task14_admin.py",
+    "backend/tests/test_task17_integration.py",
+    "backend/tests/test_task20_completion.py",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/REQUIREMENTS_MATRIX.csv",
+    "docs/admin/SOURCE_EVIDENCE_TEMPLATE.json",
+    "infrastructure/staging/grants.sql",
+    "scripts/task09_content.py",
+    "scripts/task16_stage.py",
+    "scripts/task17_rag.py"
+  ],
+  "added_files": [
+    "backend/tests/test_task23_rights.py",
+    "docs/NEXT_TASK24_PROMPT.md",
+    "docs/TASK23_REPORT.md",
+    "docs/integration/task23/REMAINING_TASK23.md",
+    "docs/integration/task23/SECURITY_REVIEW_TASK23.md",
+    "docs/integration/task23/SOURCE_RECHECK_TASK23.csv",
+    "docs/integration/task23/TASK23_RUNTIME_ROUTES.csv",
+    "docs/integration/task23/TASK23_RUN_GUIDE.md",
+    "docs/integration/task23/VALIDATION_TASK23.json",
+    "docs/integration/task23/logs/android_build.log",
+    "docs/integration/task23/logs/backup.log",
+    "docs/integration/task23/logs/candidate_install.log",
+    "docs/integration/task23/logs/clean_install.log",
+    "docs/integration/task23/logs/content_audit.json",
+    "docs/integration/task23/logs/contract.log",
+    "docs/integration/task23/logs/environment.json",
+    "docs/integration/task23/logs/installed_environment_inventory.json",
+    "docs/integration/task23/logs/jvm13.log",
+    "docs/integration/task23/logs/jvm15.log",
+    "docs/integration/task23/logs/jvm17.log",
+    "docs/integration/task23/logs/jvm20.log",
+    "docs/integration/task23/logs/kotlin_syntax.log",
+    "docs/integration/task23/logs/load.json",
+    "docs/integration/task23/logs/migration.log",
+    "docs/integration/task23/logs/migration.sql",
+    "docs/integration/task23/logs/migration_no_dsn.log",
+    "docs/integration/task23/logs/network_probes.json",
+    "docs/integration/task23/logs/pip_check.log",
+    "docs/integration/task23/logs/pytest_baseline.log",
+    "docs/integration/task23/logs/pytest_final.log",
+    "docs/integration/task23/logs/pytest_first.log",
+    "docs/integration/task23/logs/python312.log",
+    "docs/integration/task23/logs/tls.json"
+  ],
+  "immutable_contracts_and_original_candidate_data": true,
+  "matrix_original_columns_preserved": true,
+  "requirements": {
+    "PARTIAL": 111,
+    "IMPLEMENTED": 4,
+    "MISSING": 4,
+    "VERIFIED": 0,
+    "total": 119,
+    "all_completion_conditions_not_tested": 119
+  },
+  "actual_checks": {
+    "pytest": {
+      "baseline_passed": 257,
+      "new_passed": 18,
+      "passed": 275,
+      "skipped": 1,
+      "failed": 0,
+      "environment": "existing Python 3.13.5; SQLite synthetic and mocks; no clean install"
+    },
+    "api": {
+      "contract_checks_passed": 18,
+      "registered_operations": 135,
+      "paths": 109,
+      "schemas": 279,
+      "tools": 12,
+      "runtime_route_method_success_code_matches": 135
+    },
+    "jvm": {
+      "passed": 67,
+      "kotlin_syntax_files": 21,
+      "syntax_errors": 0,
+      "android_compile": false
+    },
+    "local_tls": {
+      "passed": 12,
+      "scope": "real local Nginx/Uvicorn with temporary test TLS"
+    },
+    "local_load": {
+      "requests": 120,
+      "concurrency": 8,
+      "health": 60,
+      "guest_fallback": 60,
+      "failures": 0,
+      "elapsed_s": 0.286,
+      "median_ms": 13.02,
+      "p95_ms_nearest_rank": 52.75,
+      "scope": "local loopback only; no DB, AI, TLS or target production capacity"
+    },
+    "synthetic_file_backup": {
+      "gpg_encrypt_decrypt": true,
+      "archive_sha256_verified": true,
+      "safe_file_extraction": true,
+      "postgres_dump_restore_tested": false
+    },
+    "postgres_offline_sql": {
+      "generated": true,
+      "migration_head": "0006_privacy_runtime",
+      "table_code_count": 88,
+      "actual_postgres": false
+    },
+    "dns": {
+      "attempts": 23,
+      "failed": 23,
+      "http_not_run": 23
+    },
+    "content": {
+      "source_audit_rows": 43,
+      "new_video_candidates": 6,
+      "video_candidates": 18,
+      "embed_reference_count": 8,
+      "grade_area_listing_count": 35,
+      "grade_area_with_video": 18,
+      "grade_area_with_any_candidate": 18,
+      "content_review_rows": 13,
+      "emergency_review_rows": 15,
+      "approved": 0,
+      "publication": "UNPUBLISHED"
+    }
+  },
+  "environment": {
+    "scope": "local inventory only; present tools do not imply running services",
+    "platform": "Linux",
+    "python": "3.13.5",
+    "python312": false,
+    "venv": true,
+    "java": {
+      "status": "OK",
+      "exit_code": 0,
+      "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n"
+    },
+    "java17": false,
+    "gradle": {
+      "status": "MISSING"
+    },
+    "gradle89": false,
+    "android_sdk": [],
+    "tools": {
+      "docker": false,
+      "psql": false,
+      "postgres": false,
+      "redis-server": false,
+      "ollama": false,
+      "gradle": false,
+      "sdkmanager": false,
+      "adb": false,
+      "apksigner": false,
+      "aapt2": false,
+      "java": true,
+      "kotlinc": true,
+      "nginx": true,
+      "gpg": true,
+      "pip-audit": false,
+      "trivy": false,
+      "bandit": false,
+      "syft": false
+    },
+    "packages": {
+      "PyJWT": "2.13.0",
+      "cryptography": "46.0.4",
+      "pypdf": "5.9.0",
+      "fastapi": "0.128.2",
+      "sqlalchemy": "2.0.50",
+      "psycopg": null,
+      "pgvector": null,
+      "redis": null,
+      "celery": null,
+      "APScheduler": null,
+      "langgraph": null
+    },
+    "docker_compose": {
+      "status": "MISSING"
+    },
+    "release_decision": "NO_GO",
+    "production_authorized": false
+  },
+  "blocked": [
+    "Python 3.12 clean install and candidate package installation",
+    "CVE/SBOM full scan",
+    "Docker/PG16/pgvector real migration and permissions/concurrency/restore",
+    "Redis/Celery/APScheduler/Ollama/LangGraph",
+    "remote HTTPS/public API/SMTP",
+    "JDK17/Gradle8.9/SDK35/ADB/Galaxy",
+    "official source files/video playback/actual rights/expert/legal approval"
+  ],
+  "official_original_files": 0,
+  "official_rights_verified": 0,
+  "approved_content": 0,
+  "actual_embeddings": 0,
+  "official_evaluation_cases": 0,
+  "education_hit_at_5": null,
+  "emergency_dangerous_actions": null,
+  "emergency_missing_required_call": null,
+  "apk_files_created": 0,
+  "production_authorized": false,
+  "release_variant_enabled": false
+}

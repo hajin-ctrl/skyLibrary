@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "yaml": 13,
+    "python": 129,
+    "shell": 12,
+    "json": 42,
+    "xml": 3
+  },
+  "errors": []
+}

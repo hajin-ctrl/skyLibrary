@@ -1,0 +1,282 @@
+{
+  "task": "TASK-18",
+  "status": "PARTIAL",
+  "release_decision": "NO_GO",
+  "source_zip": "SkyLibrary_New_TASK17.zip",
+  "source_sha256": "6ab4494be0ebc0648008736a41a3c8a99e770119c6a47a0a5279c074fa10bd68",
+  "source_files": 364,
+  "python": "3.13.5",
+  "installed_test_versions": {
+    "PyJWT": "2.13.0",
+    "cryptography": "46.0.4",
+    "pypdf": "5.9.0",
+    "fastapi": "0.128.2",
+    "SQLAlchemy": "2.0.50",
+    "pydantic": "2.13.5",
+    "pytest": "9.0.2",
+    "uvicorn": "0.48.0"
+  },
+  "candidate_pins_not_installed": {
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1",
+    "pypdf": "7.3.1"
+  },
+  "dependency_install_attempt": {
+    "exit_code": 1,
+    "result": "no matching distributions available; no candidate installed"
+  },
+  "pip_check": {
+    "exit_code": 1,
+    "finding": "global MoviePy/Pillow conflict; not clean project environment"
+  },
+  "executables": {
+    "docker": false,
+    "psql": false,
+    "postgres": false,
+    "redis-server": false,
+    "ollama": false,
+    "gradle": false,
+    "sdkmanager": false,
+    "adb": false,
+    "apksigner": false,
+    "aapt2": false,
+    "nginx": true,
+    "java": true,
+    "kotlinc": true,
+    "pip-audit": false,
+    "trivy": false,
+    "bandit": false,
+    "gpg": true
+  },
+  "modules": {
+    "psycopg": false,
+    "pgvector": false,
+    "redis": false,
+    "celery": false,
+    "apscheduler": false,
+    "langgraph": false,
+    "pypdf": true,
+    "defusedxml": true
+  },
+  "pytest": {
+    "initial_passed": 188,
+    "final_passed": 204,
+    "new_passed": 16,
+    "failed": 0,
+    "skipped": 1,
+    "scope": "actual Python code, SQLite synthetic/mocks/TestClient; not actual DB/AI or patched candidates"
+  },
+  "api_contract": {
+    "checks": 18,
+    "operations": 135,
+    "paths": 109,
+    "schemas": 279,
+    "tools": 12,
+    "default_http_gate_requests": 135,
+    "status_counts": {
+      "403": 124,
+      "200": 6,
+      "404": 3,
+      "503": 2
+    },
+    "scope": "default policy TestClient only; not full successful operation conformance"
+  },
+  "local_tls": {
+    "tester_health": 200,
+    "tester_admin_denied": 403,
+    "tester_ready_denied": 403,
+    "admin_ready_db_unavailable": 503,
+    "admin_app_gate": 403,
+    "untrusted_denied": 403,
+    "outside_api": 404,
+    "encoded_path": 400,
+    "double_slash": 400,
+    "guest_emergency": 200,
+    "wrong_sni": "rejected",
+    "tls_1_1": "rejected"
+  },
+  "local_load": {
+    "requests": 120,
+    "concurrency": 8,
+    "health": 60,
+    "guest_fallback": 60,
+    "failures": 0,
+    "elapsed_s": 0.091,
+    "median_ms": 5.42,
+    "p95_ms_nearest_rank": 10.0,
+    "scope": "local loopback only; no DB, AI, TLS or target production capacity"
+  },
+  "synthetic_backup": {
+    "gpg_encrypt_decrypt": true,
+    "archive_sha256_verified": true,
+    "safe_file_extraction": true,
+    "postgres_dump_restore_tested": false
+  },
+  "kotlin_jvm": {
+    "task13": 20,
+    "task15": 27,
+    "task17": 8,
+    "total": 55,
+    "syntax_files": 19,
+    "syntax_errors": 0,
+    "android_sdk_compile": false
+  },
+  "alembic": {
+    "head": "0006_privacy_runtime",
+    "table_code_count": 88,
+    "offline_sql": true,
+    "first_attempt": "failed missing DSN; retried using offline-only placeholder DSN, no network",
+    "actual_migration": false
+  },
+  "static_check": {
+    "counts": {
+      "yaml": 13,
+      "python_ast": 126,
+      "shell": 12,
+      "json": 38,
+      "xml": 3
+    },
+    "errors": []
+  },
+  "security_advisory_records": 4,
+  "security_targeted_code_fixes": 5,
+  "security_full_scan": false,
+  "expert": {
+    "status": "NOT_RUN",
+    "official_originals_in_package": 0,
+    "rights_confirmed_for_runtime": 0,
+    "expert_approved_cases": 0,
+    "education": {
+      "case_count": 0,
+      "hit_at_5": null,
+      "target": 0.9,
+      "result": "NOT_RUN"
+    },
+    "emergency": {
+      "case_count": 0,
+      "dangerous_action_count": null,
+      "required_call_omission_count": null,
+      "target_dangerous_actions": 0,
+      "target_required_call_omissions": 0,
+      "result": "NOT_RUN"
+    },
+    "reviewers": [],
+    "approved_publications": 0,
+    "release_decision": "NO_GO"
+  },
+  "android_build": {
+    "attempted": true,
+    "exit_code": 127,
+    "error": "gradle: command not found",
+    "apk_generated": false
+  },
+  "requirements": {
+    "PARTIAL": 111,
+    "IMPLEMENTED": 4,
+    "MISSING": 4
+  },
+  "full_requirements_verified": 0,
+  "production_enabled": false,
+  "release_apk_enabled": false,
+  "not_verified": [
+    "actual PostgreSQL 16 migration, pgvector, service ACL, refresh/model/Outbox race",
+    "Docker Compose, Redis, Celery, APScheduler, Ollama, LangGraph",
+    "actual provider API, SMTP, real HTTPS domain/server",
+    "Android Gradle/SDK, device, Media3, Room, WorkManager, maps, accessibility",
+    "official source rights and independent expert evaluation, minors privacy legal conditions",
+    "patched dependency compatibility, full CVE/SBOM/SAST/penetration test",
+    "production load, DB backup/restore, rollout/rollback"
+  ],
+  "remaining_implementation": [
+    "MFA recovery and superadmin handoff",
+    "full privacy export/deletion/retention and backup purge",
+    "FCM notification delivery and consent UI",
+    "in-app approved video embed",
+    "route guidance and actual map SDK",
+    "full offline study sync",
+    "structured admin editor",
+    "multi-document automatic RAG reindex and independent proof validation"
+  ],
+  "files": {
+    "total": 418,
+    "unchanged": 347,
+    "modified": 17,
+    "added": 54,
+    "modified_paths": [
+      ".github/workflows/ci.yml",
+      "README.md",
+      "backend/app/agent/graph.py",
+      "backend/app/api/app_router.py",
+      "backend/app/api/auth_router.py",
+      "backend/app/core/auth_crypto.py",
+      "backend/app/core/config.py",
+      "backend/app/main.py",
+      "backend/app/services/auth.py",
+      "backend/app/services/privacy.py",
+      "backend/app/services/release.py",
+      "backend/requirements-content.txt",
+      "backend/requirements.txt",
+      "backend/tests/test_task07_auth.py",
+      "backend/tests/test_task17_integration.py",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_paths": [
+      "backend/tests/test_task18_security.py",
+      "docs/NEXT_TASK19_PROMPT.md",
+      "docs/TASK18_REPORT.md",
+      "docs/testing/EXPERT_EVALUATION_PROTOCOL.md",
+      "docs/testing/EXPERT_EVALUATION_STATUS.json",
+      "docs/testing/REQUIREMENT_AUDIT_TASK18.csv",
+      "docs/testing/SECURITY_ADVISORIES.csv",
+      "docs/testing/SECURITY_FINDINGS.md",
+      "docs/testing/TASK17_FILE_INVENTORY.csv",
+      "docs/testing/TASK18_OFFLINE_MIGRATION.sql",
+      "docs/testing/TASK18_RUNTIME_ROUTES.csv",
+      "docs/testing/TASK18_TEST_GUIDE.md",
+      "docs/testing/VALIDATION_TASK18.json",
+      "docs/testing/logs/alembic.exit",
+      "docs/testing/logs/alembic.log",
+      "docs/testing/logs/alembic_retry.exit",
+      "docs/testing/logs/alembic_retry.log",
+      "docs/testing/logs/android_build.exit",
+      "docs/testing/logs/android_build.log",
+      "docs/testing/logs/check_task15_syntax.exit",
+      "docs/testing/logs/check_task15_syntax.log",
+      "docs/testing/logs/content_validate.exit",
+      "docs/testing/logs/content_validate.log",
+      "docs/testing/logs/load.exit",
+      "docs/testing/logs/load.log",
+      "docs/testing/logs/load_final.exit",
+      "docs/testing/logs/load_final.log",
+      "docs/testing/logs/patch_install.exit",
+      "docs/testing/logs/patch_install.log",
+      "docs/testing/logs/pip_check.exit",
+      "docs/testing/logs/pip_check.log",
+      "docs/testing/logs/pytest_after_first.log",
+      "docs/testing/logs/pytest_final.exit",
+      "docs/testing/logs/pytest_final.log",
+      "docs/testing/logs/pytest_initial.log",
+      "docs/testing/logs/task18_security_initial.log",
+      "docs/testing/logs/validate_api_contract.exit",
+      "docs/testing/logs/validate_api_contract.log",
+      "docs/testing/logs/validate_api_contract_final.exit",
+      "docs/testing/logs/validate_api_contract_final.log",
+      "docs/testing/logs/verify_task13_jvm.exit",
+      "docs/testing/logs/verify_task13_jvm.log",
+      "docs/testing/logs/verify_task15_jvm.exit",
+      "docs/testing/logs/verify_task15_jvm.log",
+      "docs/testing/logs/verify_task16_backup.exit",
+      "docs/testing/logs/verify_task16_backup.log",
+      "docs/testing/logs/verify_task16_tls.exit",
+      "docs/testing/logs/verify_task16_tls.log",
+      "docs/testing/logs/verify_task16_tls_final.exit",
+      "docs/testing/logs/verify_task16_tls_final.log",
+      "docs/testing/logs/verify_task17_jvm.exit",
+      "docs/testing/logs/verify_task17_jvm.log",
+      "scripts/verify_task18_load.py",
+      "scripts/verify_task18_pg_refresh.py"
+    ]
+  },
+  "zip_integrity": "checked via zipfile.testzip after final archive"
+}

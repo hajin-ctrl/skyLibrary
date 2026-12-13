@@ -1,0 +1,28 @@
+name: TASK-16 private staging smoke (disposable CI only)
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  disposable-stage:
+    runs-on: ubuntu-latest
+    env:
+      SKY_STAGE_DIR: /tmp/skylibrary-stage-ci-private
+      SKY_STAGE_PROJECT: skylibrary-stage-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/task16_stage.py init "$SKY_STAGE_DIR" --release ci-test
+      - run: sudo chown -R 10001:10001 "$SKY_STAGE_DIR/raw" "$SKY_STAGE_DIR/processed"
+      - run: infrastructure/staging/stage.sh config --quiet
+      - run: infrastructure/staging/stage.sh --profile ai --profile live --profile workers config --quiet
+      - run: infrastructure/staging/stage.sh up -d --build --wait --wait-timeout 240
+      - run: infrastructure/staging/verify_db.sh
+      - run: curl --fail --max-time 10 http://127.0.0.1:18000/api/v1/ready
+      - run: infrastructure/staging/stage.sh exec -T api python -m scripts.task11_agent probe-state
+      - run: infrastructure/staging/stage.sh exec -T api python -m scripts.verify_task17_pg --disposable
+      - run: infrastructure/staging/stage.sh exec -T api python -m scripts.verify_task21_pg --disposable
+      - run: infrastructure/staging/stage.sh exec -T -e ENABLE_AUTH_TEST=true -e AUTH_TEST_EMAIL_ALLOWLIST=task18-refresh@example.invalid api python -m scripts.verify_task18_pg_refresh --disposable
+      - if: always()
+        run: infrastructure/staging/stage.sh down -v

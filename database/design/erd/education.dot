@@ -1,0 +1,34 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_education { label="education"; color="#B9C8D7";
+education_videos [label="education_videos\nPK: id"];
+video_validation_logs [label="video_validation_logs\nPK: id"];
+learning_progress [label="learning_progress\nPK: user_id, video_version_id"];
+learning_history [label="learning_history\nPK: id"];
+quizzes [label="quizzes\nPK: id"];
+quiz_questions [label="quiz_questions\nPK: id"];
+quiz_choices [label="quiz_choices\nPK: id"];
+quiz_results [label="quiz_results\nPK: id"];
+quiz_answers [label="quiz_answers\nPK: result_id, question_id"];
+}
+content_versions [fillcolor="#F3F3F3",label="content_versions (external)"];
+users [fillcolor="#F3F3F3",label="users (external)"];
+education_videos -> content_versions [label="id, kind"];
+video_validation_logs -> education_videos [label="video_version_id"];
+video_validation_logs -> users [label="validator_id"];
+learning_progress -> users [label="user_id"];
+learning_progress -> education_videos [label="video_version_id"];
+learning_history -> users [label="user_id"];
+learning_history -> education_videos [label="video_version_id"];
+quizzes -> education_videos [label="video_version_id"];
+quizzes -> content_versions [label="id, kind"];
+quiz_questions -> quizzes [label="quiz_version_id"];
+quiz_choices -> quiz_questions [label="question_id"];
+quiz_results -> users [label="user_id"];
+quiz_results -> quizzes [label="quiz_version_id"];
+quiz_answers -> quiz_results [label="result_id, quiz_version_id"];
+quiz_answers -> quiz_questions [label="question_id, quiz_version_id"];
+quiz_answers -> quiz_choices [label="choice_id, question_id"];
+}

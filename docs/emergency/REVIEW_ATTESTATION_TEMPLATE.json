@@ -1,0 +1,10 @@
+{
+  "schema": "emergency-review-v1",
+  "protocol_sha256": "",
+  "expert_credential_ref": "",
+  "review_evidence_ref": "",
+  "checks": {
+    "source_identity": "UNKNOWN", "freshness": "UNKNOWN", "usage_permission": "UNKNOWN", "grade_fit": "UNKNOWN", "taxonomy_fit": "UNKNOWN", "factual_accuracy": "UNKNOWN", "safety": "UNKNOWN", "accessibility": "UNKNOWN", "expert_protocol": "UNKNOWN", "branches": "UNKNOWN", "prohibitions": "UNKNOWN"
+  },
+  "source_rights": {}
+}

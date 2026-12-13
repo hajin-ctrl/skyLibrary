@@ -1,0 +1,19 @@
+{
+  "source_url": "https://www.data.go.kr/data/15021098/standard.do",
+  "sha256": "",
+  "encoding": "utf-8-sig",
+  "columns": {
+    "id": "",
+    "name": "",
+    "address": "",
+    "latitude": "",
+    "longitude": "",
+    "status": ""
+  },
+  "crs": "",
+  "reviewed_by": "",
+  "snapshot_at": "",
+  "complete_snapshot": false,
+  "active_status_values": [],
+  "inactive_status_values": []
+}

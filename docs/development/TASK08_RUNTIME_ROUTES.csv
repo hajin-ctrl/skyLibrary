@@ -1,0 +1,51 @@
+﻿Method,Path,Operation ID,Status,Access design,Task,Runtime gate
+POST,/api/v1/admin/invites,admin_invite,201,S,TASK-07,previous development gate
+GET,/api/v1/admin/users,admin_users,200,A,TASK-07,previous development gate
+PATCH,/api/v1/admin/users/{id},admin_user_patch,200,A,TASK-07,previous development gate
+PUT,/api/v1/admin/users/{id}/roles,admin_roles,200,S,TASK-07,previous development gate
+POST,/api/v1/auth/admin-invites/accept,invite_accept,204,U,TASK-07,previous development gate
+POST,/api/v1/auth/check-email,check_email,200,G,TASK-07,previous development gate
+POST,/api/v1/auth/check-id,check_id,200,G,TASK-07,previous development gate
+POST,/api/v1/auth/email/send,email_send,202,G,TASK-07,previous development gate
+POST,/api/v1/auth/email/verify,email_verify,200,G,TASK-07,previous development gate
+POST,/api/v1/auth/login,login,200,G,TASK-07,previous development gate
+POST,/api/v1/auth/logout,logout,204,U,TASK-07,previous development gate
+POST,/api/v1/auth/mfa/confirm,mfa_confirm,204,U,TASK-07,previous development gate
+POST,/api/v1/auth/mfa/setup,mfa_setup,200,U,TASK-07,previous development gate
+POST,/api/v1/auth/mfa/verify,mfa_verify,200,G,TASK-07,previous development gate
+POST,/api/v1/auth/password/change,password_change,204,U,TASK-07,previous development gate
+POST,/api/v1/auth/password/forgot,password_forgot,202,G,TASK-07,previous development gate
+POST,/api/v1/auth/password/reset,password_reset,204,G,TASK-07,previous development gate
+POST,/api/v1/auth/reauth,reauth,200,U,TASK-07,previous development gate
+POST,/api/v1/auth/refresh,refresh,200,G,TASK-07,previous development gate
+POST,/api/v1/auth/register,register,201,G,TASK-07,previous development gate
+GET,/api/v1/education/categories,categories,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/education/grades,grades,200,G,TASK-06,previous development gate
+GET,/api/v1/education/history,history,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/education/progress,progress_read,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/education/progress,progress_write,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/education/videos,videos,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/education/videos/{id},video,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/health,health,200,G,TASK-06,previous development gate
+GET,/api/v1/policies,policies,200,G,TASK-07,previous development gate
+GET,/api/v1/quizzes,quizzes,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/quizzes/history,quiz_history,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/quizzes/start,quiz_start,201,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/quizzes/submit,quiz_submit,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/quizzes/wrong-answers,wrong_answers,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/quizzes/{id},quiz,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/ready,ready,200,I,TASK-06,previous development gate
+GET,/api/v1/simulations,simulations,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/simulations/answer,simulation_answer,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/simulations/complete,simulation_complete,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/simulations/history,simulation_history,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/simulations/sessions/{id},simulation_session,200,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/simulations/start,simulation_start,201,U,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+GET,/api/v1/simulations/{id},simulation,200,G,TASK-08,ENABLE_LEARNING_TEST; auth test for owner
+POST,/api/v1/users/deletion-status,deletion_status,200,G,TASK-07,previous development gate
+DELETE,/api/v1/users/me,delete_me,202,U,TASK-07,previous development gate
+GET,/api/v1/users/me,me,200,U,TASK-07,previous development gate
+PATCH,/api/v1/users/me,patch_me,200,U,TASK-07,previous development gate
+POST,/api/v1/users/me/consents,consent,204,U,TASK-07,previous development gate
+GET,/api/v1/users/me/settings,settings,200,U,TASK-07,previous development gate
+PATCH,/api/v1/users/me/settings,patch_settings,200,U,TASK-07,previous development gate

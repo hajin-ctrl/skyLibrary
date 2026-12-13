@@ -1,0 +1,90 @@
+# LOCAL DEVELOPMENT ONLY. No public deployment or published DB/Redis/Ollama ports.
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file: .env
+  environment:
+    APP_ENV: development
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    REDIS_URL: redis://redis:6379/1
+    CELERY_BROKER_URL: redis://redis:6379/0
+    OLLAMA_BASE_URL: http://ollama:11434
+  init: true
+  networks: [internal]
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?run scripts/init_env.py}
+      POSTGRES_DB: ${POSTGRES_DB:?run scripts/init_env.py}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/init_env.py}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --save, '', --appendonly, 'no']
+    networks: [internal]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *backend
+    command: [python, -m, alembic, -c, backend/alembic.ini, upgrade, head]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: 'no'
+  api:
+    <<: *backend
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ['127.0.0.1:${API_PORT:-8000}:8080']
+    volumes: ['./infrastructure/nginx/dev.conf:/etc/nginx/conf.d/default.conf:ro']
+    networks: [edge, internal]
+    depends_on:
+      api: {condition: service_healthy}
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    volumes: [ollama_models:/root/.ollama]
+    networks: [internal, model_download]
+    profiles: [ai]
+  ai-worker:
+    <<: *backend
+    command: [celery, -A, backend.app.workers.celery_app:app, worker, -Q, ai, --concurrency=1, --loglevel=INFO, --hostname=ai@%h]
+    depends_on:
+      redis: {condition: service_healthy}
+      ollama: {condition: service_started}
+      migrate: {condition: service_completed_successfully}
+    profiles: [ai]
+  content-worker:
+    <<: *backend
+    command: [celery, -A, backend.app.workers.celery_app:app, worker, -Q, content, --concurrency=1, --loglevel=INFO, --hostname=content@%h]
+    depends_on:
+      redis: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    profiles: [workers]
+  scheduler:
+    <<: *backend
+    command: [python, -m, backend.app.workers.scheduler]
+    profiles: [workers]
+networks:
+  internal: {internal: true}
+  edge: {}
+  model_download: {}
+volumes:
+  pgdata: {}
+  ollama_models: {}

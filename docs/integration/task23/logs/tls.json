@@ -1,0 +1,16 @@
+nginx: the configuration file /tmp/tmp0s_93m6k/nginx.conf syntax is ok
+nginx: configuration file /tmp/tmp0s_93m6k/nginx.conf test is successful
+{
+  "tester_health": 200,
+  "tester_admin_denied": 403,
+  "tester_ready_denied": 403,
+  "admin_ready_db_unavailable": 503,
+  "admin_app_gate": 403,
+  "untrusted_denied": 403,
+  "outside_api": 404,
+  "encoded_path": 400,
+  "double_slash": 400,
+  "guest_emergency": 200,
+  "wrong_sni": "rejected",
+  "tls_1_1": "rejected"
+}

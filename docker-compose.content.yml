@@ -1,0 +1,5 @@
+# Developer-only candidate DB registration; never use in public deployment.
+services:
+  api:
+    volumes:
+      - ./data/candidates:/app/data/candidates:ro

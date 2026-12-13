@@ -1,0 +1,29 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_identity { label="identity"; color="#B9C8D7";
+users [label="users\nPK: id"];
+roles [label="roles\nPK: code"];
+user_roles [label="user_roles\nPK: user_id, role_code"];
+admin_invites [label="admin_invites\nPK: id"];
+email_verifications [label="email_verifications\nPK: id"];
+refresh_tokens [label="refresh_tokens\nPK: id"];
+password_reset_tokens [label="password_reset_tokens\nPK: id"];
+policy_versions [label="policy_versions\nPK: id"];
+user_consents [label="user_consents\nPK: id"];
+admin_mfa_credentials [label="admin_mfa_credentials\nPK: id"];
+}
+user_roles -> users [label="user_id"];
+user_roles -> roles [label="role_code"];
+user_roles -> users [label="granted_by"];
+admin_invites -> roles [label="role_code"];
+admin_invites -> users [label="created_by"];
+admin_invites -> users [label="used_by"];
+refresh_tokens -> users [label="user_id"];
+refresh_tokens -> refresh_tokens [label="parent_id, user_id, family_id"];
+password_reset_tokens -> users [label="user_id"];
+user_consents -> users [label="user_id"];
+user_consents -> policy_versions [label="policy_version_id"];
+admin_mfa_credentials -> users [label="user_id"];
+}

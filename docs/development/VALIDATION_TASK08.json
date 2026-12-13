@@ -1,0 +1,91 @@
+{
+  "scope": "development only; not production release",
+  "actual": {
+    "pytest": {
+      "passed": 32,
+      "failed": 0,
+      "new_task08": 8,
+      "previous": 24,
+      "environment": "SQLite adapted subset and FastAPI TestClient; TASK08 actor session test double; no PostgreSQL"
+    },
+    "api_static": {
+      "passed": 18,
+      "total": 18,
+      "operations": 135,
+      "tools": 12,
+      "warning": "jsonschema.RefResolver deprecation"
+    },
+    "registered_runtime_routes": 50,
+    "new_routes": 19,
+    "http_uvicorn_default_gate": {
+      "/api/v1/health": 200,
+      "/api/v1/ready": 503,
+      "/api/v1/education/videos": 403,
+      "/api/v1/quizzes": 403,
+      "/api/v1/simulations": 403
+    },
+    "alembic_head": "0004_learning_runtime",
+    "alembic_offline_sql": "PASS",
+    "pg_dialect_compile_new_tables": "PASS",
+    "python_ast": "PASS",
+    "yaml_parse": "PASS",
+    "baseline_119_fields_preserved_except_code_status": "PASS",
+    "frozen_designs_preserved": "PASS"
+  },
+  "not_tested": [
+    "real PostgreSQL/pgvector/psycopg connection and migration",
+    "PostgreSQL row locking/concurrent requests/constraints and revocation races",
+    "Docker Compose run",
+    "remote CI",
+    "Windows",
+    "actual media playback, official sources, content review, Android",
+    "privacy legal and production security",
+    "LLM-based dialogue"
+  ],
+  "requirement_status": {
+    "PARTIAL": 45,
+    "IMPLEMENTED": 4,
+    "MISSING": 70
+  },
+  "whole_requirement_verification": {
+    "NOT_TESTED": 119,
+    "VERIFIED": 0
+  },
+  "production_published": 0,
+  "files": {
+    "previous": 174,
+    "preserved_identical": 162,
+    "modified": 12,
+    "added": 13,
+    "total": 187,
+    "modified_paths": [
+      "SkyLibrary/.env.example",
+      "SkyLibrary/.github/workflows/ci.yml",
+      "SkyLibrary/README.md",
+      "SkyLibrary/backend/Dockerfile",
+      "SkyLibrary/backend/alembic/env.py",
+      "SkyLibrary/backend/app/core/config.py",
+      "SkyLibrary/backend/app/core/db.py",
+      "SkyLibrary/backend/app/main.py",
+      "SkyLibrary/backend/tests/test_foundation.py",
+      "SkyLibrary/backend/tests/test_task06.py",
+      "SkyLibrary/docs/IMPLEMENTATION_STATUS.md",
+      "SkyLibrary/docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "new_paths": [
+      "SkyLibrary/backend/alembic/versions/0004_learning_runtime.py",
+      "SkyLibrary/backend/app/api/learning_router.py",
+      "SkyLibrary/backend/app/models/learning_runtime.py",
+      "SkyLibrary/backend/app/repositories/learning.py",
+      "SkyLibrary/backend/app/services/learning.py",
+      "SkyLibrary/backend/tests/test_task08_learning.py",
+      "SkyLibrary/docs/TASK08_REPORT.md",
+      "SkyLibrary/docs/development/TASK08_LEARNING.md",
+      "SkyLibrary/docs/development/TASK08_OFFLINE_MIGRATION.sql",
+      "SkyLibrary/docs/development/TASK08_RUNTIME_ROUTES.csv",
+      "SkyLibrary/docs/development/VALIDATION_TASK08.json",
+      "SkyLibrary/scripts/task08_fixture.py",
+      "SkyLibrary/scripts/verify_task08_db.py"
+    ]
+  }
+}

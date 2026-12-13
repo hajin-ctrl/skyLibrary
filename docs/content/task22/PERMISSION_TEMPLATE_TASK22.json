@@ -1,0 +1,28 @@
+{
+  "source_id": "",
+  "source_url": "",
+  "sha256": "",
+  "scope_permissions": {
+    "private_extraction": "UNKNOWN",
+    "online_display": "UNKNOWN",
+    "offline_distribution": "UNKNOWN",
+    "rag_use": "UNKNOWN",
+    "adaptation": "UNKNOWN",
+    "video_embed": "UNKNOWN"
+  },
+  "allow_private_extraction": false,
+  "evidence": "",
+  "reviewed_by": "",
+  "prepared_by": "",
+  "evidence_file": "",
+  "evidence_sha256": "",
+  "reviewed_on": "",
+  "expires_on": "",
+  "allow_private_embedding": false,
+  "scope": "",
+  "contains_emergency_procedures": null,
+  "embedding_evidence": "",
+  "mapping_evidence": "",
+  "prepared_sha256": "",
+  "category_ids_by_grade": {}
+}

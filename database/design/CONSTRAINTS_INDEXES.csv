@@ -1,0 +1,847 @@
+﻿table,type,definition
+users,constraint,CHECK (length(username) BETWEEN 3 AND 64)
+users,constraint,CHECK (length(email) <= 254)
+users,constraint,CHECK (length(display_name) BETWEEN 1 AND 100)
+users,constraint,"CHECK (status IN ('pending', 'active', 'disabled', 'deleting'))"
+users,constraint,CHECK (auth_version >= 0)
+users,index,UNIQUE (lower(username))
+users,index,UNIQUE (lower(email))
+roles,constraint,"CHECK (code IN ('USER', 'CONTENT_EDITOR', 'CONTENT_REVIEWER', 'ADMIN', 'SUPER_ADMIN'))"
+user_roles,constraint,"PRIMARY KEY (user_id, role_code)"
+user_roles,index,(role_code)
+admin_invites,constraint,CHECK (expires_at > created_at)
+admin_invites,constraint,CHECK (role_code <> 'USER')
+admin_invites,index,(expires_at)
+email_verifications,constraint,"CHECK (purpose IN ('register', 'change_email'))"
+email_verifications,constraint,CHECK (attempt_count BETWEEN 0 AND 5)
+email_verifications,constraint,CHECK (expires_at > created_at)
+email_verifications,index,"(email_normalized, purpose, created_at DESC)"
+email_verifications,index,(expires_at)
+refresh_tokens,constraint,"UNIQUE (id, user_id, family_id)"
+refresh_tokens,constraint,"FOREIGN KEY (parent_id, user_id, family_id) REFERENCES refresh_tokens (id, user_id, family_id) ON DELETE CASCADE"
+refresh_tokens,constraint,CHECK (expires_at > created_at)
+refresh_tokens,constraint,CHECK (parent_id IS NULL OR parent_id <> id)
+refresh_tokens,index,"(user_id, family_id)"
+refresh_tokens,index,(expires_at)
+refresh_tokens,index,UNIQUE (parent_id) WHERE parent_id IS NOT NULL
+password_reset_tokens,constraint,CHECK (expires_at > created_at)
+password_reset_tokens,index,(user_id)
+password_reset_tokens,index,(expires_at)
+policy_versions,constraint,"UNIQUE (policy_type, version)"
+user_consents,constraint,"CHECK (decision IN ('accepted', 'withdrawn'))"
+user_consents,index,"(user_id, policy_version_id, created_at DESC)"
+admin_mfa_credentials,constraint,"CHECK (method IN ('webauthn', 'totp'))"
+admin_mfa_credentials,constraint,CHECK ((method='webauthn' AND public_key IS NOT NULL AND encrypted_secret IS NULL) OR (method='totp' AND encrypted_secret IS NOT NULL AND public_key IS NULL))
+admin_mfa_credentials,index,(user_id)
+education_grades,constraint,"CHECK (code IN ('E12', 'E34', 'E56', 'M', 'H'))"
+education_categories,constraint,"UNIQUE (id, grade_code)"
+education_categories,constraint,"FOREIGN KEY (parent_id, grade_code) REFERENCES education_categories (id, grade_code) ON DELETE RESTRICT"
+education_categories,constraint,"UNIQUE (grade_code, code)"
+education_categories,constraint,CHECK (depth BETWEEN 1 AND 3)
+education_categories,constraint,CHECK ((depth = 1) = (parent_id IS NULL))
+education_categories,constraint,CHECK (parent_id IS NULL OR parent_id <> id)
+education_categories,index,"(grade_code, parent_id, sort_order)"
+content_sources,constraint,"UNIQUE (agency, canonical_url)"
+content_sources,constraint,"CHECK (source_status IN ('candidate', 'verified', 'revoked'))"
+contents,constraint,"CHECK (kind IN ('video', 'quiz', 'rag_document', 'emergency', 'simulation', 'card_news'))"
+contents,constraint,"UNIQUE (id, kind)"
+content_versions,constraint,"FOREIGN KEY (content_id, kind) REFERENCES contents (id, kind) ON DELETE RESTRICT"
+content_versions,constraint,"UNIQUE (content_id, version_no)"
+content_versions,constraint,"UNIQUE (id, content_id)"
+content_versions,constraint,"UNIQUE (id, kind)"
+content_versions,constraint,CHECK (version_no > 0)
+content_versions,constraint,CHECK (octet_length(body_hash)=32)
+content_versions,index,"(content_id, version_no DESC)"
+content_version_sources,constraint,"UNIQUE (version_id, source_id, locator)"
+content_version_sources,index,(source_id)
+content_grade_mappings,constraint,"PRIMARY KEY (version_id, grade_code)"
+content_grade_mappings,index,"(grade_code, version_id)"
+content_category_mappings,constraint,"PRIMARY KEY (version_id, category_id)"
+content_category_mappings,constraint,"FOREIGN KEY (version_id, grade_code) REFERENCES content_grade_mappings (version_id, grade_code) ON DELETE RESTRICT"
+content_category_mappings,constraint,"FOREIGN KEY (category_id, grade_code) REFERENCES education_categories (id, grade_code) ON DELETE RESTRICT"
+content_category_mappings,index,"(category_id, version_id)"
+content_reviews,constraint,"CHECK (decision IN ('approved', 'rejected'))"
+content_reviews,constraint,"UNIQUE (id, version_id, decision)"
+content_reviews,constraint,CHECK (octet_length(reviewed_hash)=32)
+content_reviews,index,"(version_id, created_at DESC)"
+content_publications,constraint,"FOREIGN KEY (version_id, content_id) REFERENCES content_versions (id, content_id) ON DELETE RESTRICT"
+content_publications,constraint,"FOREIGN KEY (review_id, version_id, review_decision) REFERENCES content_reviews (id, version_id, decision) ON DELETE RESTRICT"
+content_publications,constraint,CHECK (review_decision='approved')
+content_publications,constraint,CHECK (expires_at IS NULL OR expires_at > published_at)
+content_publications,constraint,CHECK (revoked_at IS NULL OR revoked_at >= published_at)
+content_publications,index,UNIQUE (content_id) WHERE revoked_at IS NULL
+content_publications,index,(version_id)
+content_publications,index,(expires_at)
+content_reports,constraint,"CHECK (status IN ('open', 'resolved', 'dismissed'))"
+content_reports,index,"(status, created_at)"
+content_reports,index,(user_id)
+education_videos,constraint,CHECK (kind='video')
+education_videos,constraint,"FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT"
+education_videos,constraint,"CHECK (playback_type IN ('mp4', 'hls', 'embed', 'external'))"
+education_videos,constraint,CHECK (duration_seconds IS NULL OR duration_seconds > 0)
+education_videos,constraint,CHECK (playback_type <> 'external' OR tracking_supported = false)
+video_validation_logs,constraint,"CHECK (result IN ('pass', 'fail', 'unknown'))"
+video_validation_logs,index,"(video_version_id, created_at DESC)"
+learning_progress,constraint,"PRIMARY KEY (user_id, video_version_id)"
+learning_progress,constraint,"CHECK (status IN ('not_started', 'in_progress', 'completed', 'untrackable'))"
+learning_progress,constraint,CHECK (position_seconds >= 0 AND verified_watch_seconds >= 0 AND revision >= 0)
+learning_progress,constraint,CHECK (progress_percent BETWEEN 0 AND 100)
+learning_progress,constraint,CHECK ((status='completed') = (completed_at IS NOT NULL))
+learning_progress,constraint,CHECK (status <> 'untrackable' OR progress_percent IS NULL)
+learning_progress,index,"(user_id, updated_at DESC)"
+learning_history,constraint,"CHECK (event_type IN ('start', 'resume', 'pause', 'complete'))"
+learning_history,constraint,CHECK (position_seconds IS NULL OR position_seconds >= 0)
+learning_history,index,"(user_id, created_at DESC)"
+quizzes,constraint,CHECK (kind='quiz')
+quizzes,constraint,"FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT"
+quizzes,constraint,CHECK (pass_percent BETWEEN 0 AND 100)
+quiz_questions,constraint,"UNIQUE (quiz_version_id, ordinal)"
+quiz_questions,constraint,"UNIQUE (id, quiz_version_id)"
+quiz_questions,constraint,"CHECK (question_type IN ('single', 'ox', 'scenario'))"
+quiz_questions,constraint,CHECK (ordinal > 0 AND points > 0)
+quiz_choices,constraint,"UNIQUE (question_id, ordinal)"
+quiz_choices,constraint,"UNIQUE (id, question_id)"
+quiz_choices,constraint,CHECK (ordinal > 0)
+quiz_choices,index,UNIQUE (question_id) WHERE is_correct
+quiz_results,constraint,"UNIQUE (id, quiz_version_id)"
+quiz_results,constraint,"CHECK (status IN ('started', 'submitted', 'abandoned'))"
+quiz_results,constraint,CHECK (score IS NULL OR (max_score IS NOT NULL AND score BETWEEN 0 AND max_score))
+quiz_results,constraint,CHECK (max_score IS NULL OR max_score > 0)
+quiz_results,constraint,CHECK (status <> 'submitted' OR (submitted_at IS NOT NULL AND score IS NOT NULL))
+quiz_results,constraint,CHECK (revision >= 0)
+quiz_results,index,"(user_id, created_at DESC)"
+quiz_answers,constraint,"PRIMARY KEY (result_id, question_id)"
+quiz_answers,constraint,"FOREIGN KEY (result_id, quiz_version_id) REFERENCES quiz_results (id, quiz_version_id) ON DELETE CASCADE"
+quiz_answers,constraint,"FOREIGN KEY (question_id, quiz_version_id) REFERENCES quiz_questions (id, quiz_version_id) ON DELETE RESTRICT"
+quiz_answers,constraint,"FOREIGN KEY (choice_id, question_id) REFERENCES quiz_choices (id, question_id) ON DELETE RESTRICT"
+quiz_answers,constraint,CHECK (awarded_points >= 0)
+quiz_answers,index,(question_id)
+rag_documents,constraint,CHECK (kind='rag_document')
+rag_documents,constraint,"FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT"
+rag_documents,constraint,CHECK (octet_length(file_sha256)=32)
+rag_documents,constraint,"CHECK (extraction_status IN ('pending', 'passed', 'failed'))"
+rag_chunks,constraint,"UNIQUE (document_version_id, ordinal)"
+rag_chunks,constraint,"UNIQUE (id, document_version_id)"
+rag_chunks,constraint,CHECK (ordinal >= 0 AND token_count > 0)
+rag_chunks,constraint,CHECK (octet_length(body_sha256)=32)
+rag_chunks,index,USING gin (search_terms)
+embedding_models,constraint,"UNIQUE (model_name, model_digest)"
+embedding_models,constraint,"UNIQUE (id, dimension)"
+embedding_models,constraint,CHECK (dimension=1024)
+rag_embeddings,constraint,"FOREIGN KEY (model_id, dimension) REFERENCES embedding_models (id, dimension) ON DELETE RESTRICT"
+rag_embeddings,constraint,"UNIQUE (chunk_id, model_id)"
+rag_embeddings,constraint,"UNIQUE (id, chunk_id, model_id)"
+rag_embeddings,constraint,CHECK (dimension=1024)
+rag_embeddings,index,(model_id)
+rag_index_versions,constraint,"UNIQUE (id, model_id)"
+rag_index_versions,constraint,"CHECK (status IN ('staging', 'approved', 'active', 'retired', 'failed'))"
+rag_index_versions,constraint,CHECK (release_no > 0)
+rag_index_versions,constraint,"CHECK (status NOT IN ('approved','active') OR approved_at IS NOT NULL)"
+rag_index_versions,constraint,CHECK (status <> 'active' OR activated_at IS NOT NULL)
+rag_index_versions,index,UNIQUE ((1)) WHERE status='active'
+rag_index_members,constraint,"PRIMARY KEY (index_id, chunk_id)"
+rag_index_members,constraint,"FOREIGN KEY (index_id, model_id) REFERENCES rag_index_versions (id, model_id) ON DELETE CASCADE"
+rag_index_members,constraint,"FOREIGN KEY (embedding_id, chunk_id, model_id) REFERENCES rag_embeddings (id, chunk_id, model_id) ON DELETE RESTRICT"
+rag_index_members,index,(embedding_id)
+rag_evaluation_runs,constraint,CHECK (case_count > 0)
+rag_evaluation_runs,constraint,"CHECK (result IN ('pass', 'fail', 'invalid'))"
+rag_evaluation_runs,index,"(index_id, created_at DESC)"
+emergency_protocol_versions,constraint,CHECK (kind='emergency')
+emergency_protocol_versions,constraint,"FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT"
+emergency_protocol_versions,constraint,CHECK (schema_version > 0 AND max_questions >= 0)
+emergency_steps,constraint,"UNIQUE (protocol_id, step_code)"
+emergency_steps,constraint,"UNIQUE (id, protocol_id)"
+emergency_steps,constraint,"CHECK (action_ids <@ ARRAY['DIAL_119','DIAL_112','REQUEST_ADULT_HELP','SHOW_AED','SHOW_SHELTER','NEXT','STOP']::text[])"
+emergency_steps,index,UNIQUE (protocol_id) WHERE is_entry
+emergency_questions,constraint,"FOREIGN KEY (step_id, protocol_id) REFERENCES emergency_steps (id, protocol_id) ON DELETE RESTRICT"
+emergency_questions,constraint,"UNIQUE (id, protocol_id, step_id)"
+emergency_questions,constraint,"UNIQUE (protocol_id, step_id, fact_code)"
+emergency_question_options,constraint,"UNIQUE (question_id, answer_code)"
+emergency_question_options,constraint,"UNIQUE (id, question_id)"
+emergency_branches,constraint,"FOREIGN KEY (question_id, protocol_id, from_step_id) REFERENCES emergency_questions (id, protocol_id, step_id) ON DELETE RESTRICT"
+emergency_branches,constraint,"FOREIGN KEY (option_id, question_id) REFERENCES emergency_question_options (id, question_id) ON DELETE RESTRICT"
+emergency_branches,constraint,"FOREIGN KEY (to_step_id, protocol_id) REFERENCES emergency_steps (id, protocol_id) ON DELETE RESTRICT"
+emergency_branches,constraint,"UNIQUE (question_id, option_id)"
+emergency_branches,index,"(protocol_id, from_step_id)"
+emergency_prohibitions,constraint,"FOREIGN KEY (step_id, protocol_id) REFERENCES emergency_steps (id, protocol_id) ON DELETE RESTRICT"
+emergency_prohibitions,index,"(protocol_id, step_id)"
+offline_bundles,constraint,CHECK (bundle_no > 0 AND schema_version > 0 AND min_app_version > 0)
+offline_bundles,constraint,CHECK (octet_length(content_hash)=32 AND expires_at > issued_at)
+offline_bundles,index,(expires_at)
+offline_bundle_members,constraint,"PRIMARY KEY (bundle_id, protocol_id)"
+offline_bundle_members,index,(protocol_id)
+simulation_scenarios,constraint,CHECK (kind='simulation')
+simulation_scenarios,constraint,"FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT"
+simulation_scenarios,constraint,"CHECK (mode IN ('choice', 'dialogue', 'mixed'))"
+simulation_steps,constraint,"UNIQUE (id, scenario_version_id)"
+simulation_steps,constraint,"UNIQUE (scenario_version_id, ordinal)"
+simulation_steps,constraint,CHECK (ordinal > 0)
+simulation_steps,index,UNIQUE (scenario_version_id) WHERE is_entry
+simulation_choices,constraint,"FOREIGN KEY (step_id, scenario_version_id) REFERENCES simulation_steps (id, scenario_version_id) ON DELETE RESTRICT"
+simulation_choices,constraint,"FOREIGN KEY (next_step_id, scenario_version_id) REFERENCES simulation_steps (id, scenario_version_id) ON DELETE RESTRICT"
+simulation_choices,constraint,"UNIQUE (id, step_id, scenario_version_id)"
+simulation_choices,constraint,CHECK (points >= 0)
+simulation_choices,index,(step_id)
+simulation_sessions,constraint,"UNIQUE (id, scenario_version_id)"
+simulation_sessions,constraint,"FOREIGN KEY (current_step_id, scenario_version_id) REFERENCES simulation_steps (id, scenario_version_id) ON DELETE RESTRICT"
+simulation_sessions,constraint,CHECK (revision >= 0)
+simulation_sessions,constraint,"CHECK (status IN ('started', 'completed', 'abandoned'))"
+simulation_sessions,index,"(user_id, updated_at DESC)"
+simulation_answers,constraint,"FOREIGN KEY (session_id, scenario_version_id) REFERENCES simulation_sessions (id, scenario_version_id) ON DELETE CASCADE"
+simulation_answers,constraint,"FOREIGN KEY (choice_id, step_id, scenario_version_id) REFERENCES simulation_choices (id, step_id, scenario_version_id) ON DELETE RESTRICT"
+simulation_answers,constraint,"UNIQUE (session_id, revision)"
+simulation_answers,constraint,CHECK (revision >= 0 AND awarded_points >= 0)
+simulation_results,constraint,CHECK (max_score >= 0 AND score BETWEEN 0 AND max_score)
+ai_conversations,constraint,"CHECK (mode IN ('education', 'live'))"
+ai_conversations,constraint,"UNIQUE (id, user_id)"
+ai_conversations,constraint,CHECK (expires_at > created_at)
+ai_conversations,index,"(user_id, updated_at DESC)"
+ai_conversations,index,(expires_at)
+ai_messages,constraint,"CHECK (role IN ('user', 'assistant'))"
+ai_messages,constraint,"UNIQUE (conversation_id, ordinal)"
+ai_messages,constraint,CHECK (ordinal >= 0)
+ai_citations,constraint,"UNIQUE (message_id, chunk_id, source_id, locator)"
+ai_tool_logs,constraint,CHECK (duration_ms >= 0)
+ai_tool_logs,constraint,"CHECK (status IN ('ok', 'failed', 'denied', 'timeout'))"
+ai_tool_logs,index,(request_id)
+ai_tool_logs,index,(created_at)
+ai_checkpoints,constraint,"UNIQUE (conversation_id, revision)"
+ai_checkpoints,constraint,CHECK (revision >= 0 AND expires_at > created_at)
+ai_checkpoints,index,(expires_at)
+regions,constraint,CHECK (parent_code IS NULL OR parent_code <> code)
+aed_locations,constraint,"UNIQUE (provider, external_id)"
+aed_locations,constraint,CHECK (latitude BETWEEN -90 AND 90)
+aed_locations,constraint,CHECK (longitude BETWEEN -180 AND 180)
+aed_locations,constraint,"CHECK (availability IN ('available', 'unavailable', 'unknown'))"
+aed_locations,constraint,CHECK (expires_at > fetched_at)
+aed_locations,index,(region_code)
+aed_locations,index,"(latitude, longitude)"
+shelter_locations,constraint,"UNIQUE (provider, external_id)"
+shelter_locations,constraint,CHECK (latitude BETWEEN -90 AND 90)
+shelter_locations,constraint,CHECK (longitude BETWEEN -180 AND 180)
+shelter_locations,constraint,"CHECK (availability IN ('available', 'unavailable', 'unknown'))"
+shelter_locations,constraint,CHECK (expires_at > fetched_at)
+shelter_locations,index,(region_code)
+shelter_locations,index,"(latitude, longitude)"
+disaster_alerts,constraint,"UNIQUE (provider, external_id)"
+disaster_alerts,constraint,CHECK (expires_at > fetched_at)
+disaster_alerts,index,"(region_code, issued_at DESC)"
+air_quality_stations,constraint,"UNIQUE (provider, external_id)"
+air_quality_stations,constraint,CHECK (latitude BETWEEN -90 AND 90)
+air_quality_stations,constraint,CHECK (longitude BETWEEN -180 AND 180)
+air_quality_stations,constraint,CHECK (expires_at > fetched_at)
+air_quality_stations,index,(region_code)
+air_quality_records,constraint,"UNIQUE (station_id, measured_at)"
+air_quality_records,constraint,CHECK (pm10 >= 0 AND pm25 >= 0)
+air_quality_records,constraint,CHECK (pm10_grade BETWEEN 1 AND 4 AND pm25_grade BETWEEN 1 AND 4)
+air_quality_records,constraint,CHECK (expires_at > fetched_at)
+air_quality_records,index,"(station_id, measured_at DESC)"
+air_quality_alerts,constraint,"UNIQUE (provider, external_id)"
+air_quality_alerts,constraint,"CHECK (pollutant IN ('PM10', 'PM25'))"
+air_quality_alerts,constraint,"CHECK (alert_level IN ('advisory', 'warning'))"
+air_quality_alerts,constraint,CHECK (ended_at IS NULL OR ended_at >= issued_at)
+air_quality_alerts,constraint,CHECK (expires_at > fetched_at)
+air_quality_alerts,index,"(region_code, issued_at DESC)"
+infection_news,constraint,"UNIQUE (provider, external_id)"
+infection_news,constraint,CHECK (expires_at > fetched_at)
+infection_news,index,(published_at DESC)
+api_cache,constraint,CHECK (expires_at > fetched_at)
+api_cache,index,(expires_at)
+card_news,constraint,CHECK (kind='card_news')
+card_news,constraint,"FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT"
+card_news,constraint,CHECK (slot BETWEEN 1 AND 3)
+card_news,index,"(publish_date, slot)"
+daily_card_slots,constraint,"PRIMARY KEY (publish_date, slot)"
+daily_card_slots,constraint,UNIQUE (content_id)
+daily_card_slots,constraint,CHECK (slot BETWEEN 1 AND 3)
+idempotency_keys,constraint,"UNIQUE (user_id, operation, key_digest)"
+idempotency_keys,constraint,"CHECK (status IN ('pending', 'completed', 'failed'))"
+idempotency_keys,constraint,CHECK (expires_at > created_at)
+idempotency_keys,index,(expires_at)
+jobs,constraint,"CHECK (status IN ('queued', 'running', 'succeeded', 'failed', 'cancelled', 'expired'))"
+jobs,constraint,CHECK (deadline > created_at)
+jobs,index,"(user_id, created_at DESC)"
+jobs,index,"(status, deadline)"
+outbox_events,constraint,CHECK (attempts >= 0)
+outbox_events,index,(available_at) WHERE published_at IS NULL
+scheduled_jobs,constraint,"UNIQUE (job_name, scheduled_for)"
+scheduled_jobs,constraint,"CHECK (status IN ('running', 'succeeded', 'failed'))"
+scheduled_jobs,index,(created_at)
+integration_status,constraint,"CHECK (status IN ('unknown', 'ok', 'degraded', 'unavailable'))"
+system_events,constraint,"CHECK (severity IN ('info', 'warning', 'error'))"
+system_events,constraint,CHECK (duration_ms IS NULL OR duration_ms >= 0)
+system_events,index,(created_at)
+system_events,index,(request_id)
+audit_logs,constraint,"CHECK (outcome IN ('success', 'denied', 'failure'))"
+audit_logs,index,(created_at)
+audit_logs,index,"(actor_id, created_at DESC)"
+app_versions,constraint,CHECK (version_code >= min_supported_code AND min_supported_code > 0)
+app_versions,constraint,CHECK (octet_length(sha256)=32)
+app_versions,constraint,"CHECK (status IN ('draft', 'released', 'withdrawn'))"
+notification_tokens,index,(user_id)
+notification_history,constraint,"CHECK (status IN ('sent', 'failed', 'skipped'))"
+notification_history,index,(created_at)
+deletion_requests,constraint,"CHECK (status IN ('pending', 'running', 'completed', 'failed'))"
+deletion_requests,constraint,CHECK (expires_at > created_at)
+deletion_requests,index,"(status, created_at)"
+deletion_requests,index,(expires_at)
+user_roles,fk_index,(granted_by)
+admin_invites,fk_index,(role_code)
+admin_invites,fk_index,(created_by)
+admin_invites,fk_index,(used_by)
+refresh_tokens,fk_index,"(parent_id, user_id, family_id)"
+user_consents,fk_index,(policy_version_id)
+education_categories,fk_index,"(parent_id, grade_code)"
+user_settings,fk_index,(grade_code)
+contents,fk_index,(created_by)
+content_versions,fk_index,(created_by)
+content_versions,fk_index,"(content_id, kind)"
+content_category_mappings,fk_index,"(version_id, grade_code)"
+content_category_mappings,fk_index,"(category_id, grade_code)"
+content_reviews,fk_index,(reviewer_id)
+content_publications,fk_index,(published_by)
+content_publications,fk_index,"(version_id, content_id)"
+content_publications,fk_index,"(review_id, version_id, review_decision)"
+content_reports,fk_index,(version_id)
+education_videos,fk_index,"(id, kind)"
+video_validation_logs,fk_index,(validator_id)
+learning_progress,fk_index,(video_version_id)
+learning_history,fk_index,(video_version_id)
+quizzes,fk_index,(video_version_id)
+quizzes,fk_index,"(id, kind)"
+quiz_results,fk_index,(quiz_version_id)
+quiz_answers,fk_index,"(result_id, quiz_version_id)"
+quiz_answers,fk_index,"(question_id, quiz_version_id)"
+quiz_answers,fk_index,"(choice_id, question_id)"
+rag_documents,fk_index,"(id, kind)"
+rag_embeddings,fk_index,"(model_id, dimension)"
+rag_index_versions,fk_index,(model_id)
+rag_index_versions,fk_index,(approved_by)
+rag_index_members,fk_index,"(index_id, model_id)"
+rag_index_members,fk_index,"(embedding_id, chunk_id, model_id)"
+emergency_protocol_versions,fk_index,"(id, kind)"
+emergency_questions,fk_index,"(step_id, protocol_id)"
+emergency_branches,fk_index,"(question_id, protocol_id, from_step_id)"
+emergency_branches,fk_index,"(option_id, question_id)"
+emergency_branches,fk_index,"(to_step_id, protocol_id)"
+emergency_prohibitions,fk_index,"(step_id, protocol_id)"
+simulation_scenarios,fk_index,"(id, kind)"
+simulation_choices,fk_index,(scenario_version_id)
+simulation_choices,fk_index,"(step_id, scenario_version_id)"
+simulation_choices,fk_index,"(next_step_id, scenario_version_id)"
+simulation_sessions,fk_index,(scenario_version_id)
+simulation_sessions,fk_index,"(current_step_id, scenario_version_id)"
+simulation_answers,fk_index,"(session_id, scenario_version_id)"
+simulation_answers,fk_index,"(choice_id, step_id, scenario_version_id)"
+ai_citations,fk_index,(chunk_id)
+ai_citations,fk_index,(source_id)
+ai_tool_logs,fk_index,(conversation_id)
+regions,fk_index,(parent_code)
+aed_locations,fk_index,(source_id)
+shelter_locations,fk_index,(source_id)
+disaster_alerts,fk_index,(source_id)
+air_quality_stations,fk_index,(source_id)
+air_quality_alerts,fk_index,(source_id)
+infection_news,fk_index,(source_id)
+card_news,fk_index,"(id, kind)"
+outbox_events,fk_index,(job_id)
+notification_history,fk_index,(token_id)
+deletion_requests,fk_index,(user_id)
+users,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+users,column_definition,username text NOT NULL
+users,column_definition,email text NOT NULL
+users,column_definition,display_name text NOT NULL
+users,column_definition,password_hash text NOT NULL
+users,column_definition,status text NOT NULL DEFAULT 'pending'
+users,column_definition,auth_version integer NOT NULL DEFAULT 0
+users,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+users,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+roles,column_definition,code text PRIMARY KEY
+roles,column_definition,description text NOT NULL
+user_roles,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+user_roles,column_definition,role_code text NOT NULL REFERENCES roles(code) ON DELETE RESTRICT
+user_roles,column_definition,granted_by uuid REFERENCES users(id) ON DELETE SET NULL
+user_roles,column_definition,granted_at timestamptz NOT NULL DEFAULT now()
+admin_invites,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+admin_invites,column_definition,code_digest bytea NOT NULL UNIQUE
+admin_invites,column_definition,role_code text NOT NULL REFERENCES roles(code)
+admin_invites,column_definition,created_by uuid REFERENCES users(id) ON DELETE SET NULL
+admin_invites,column_definition,used_by uuid REFERENCES users(id) ON DELETE SET NULL
+admin_invites,column_definition,expires_at timestamptz NOT NULL
+admin_invites,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+email_verifications,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+email_verifications,column_definition,email_normalized text NOT NULL
+email_verifications,column_definition,purpose text NOT NULL
+email_verifications,column_definition,code_digest bytea NOT NULL
+email_verifications,column_definition,expires_at timestamptz NOT NULL
+email_verifications,column_definition,attempt_count integer NOT NULL DEFAULT 0
+email_verifications,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+refresh_tokens,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+refresh_tokens,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+refresh_tokens,column_definition,family_id uuid NOT NULL
+refresh_tokens,column_definition,token_digest bytea NOT NULL UNIQUE
+refresh_tokens,column_definition,expires_at timestamptz NOT NULL
+refresh_tokens,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+password_reset_tokens,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+password_reset_tokens,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+password_reset_tokens,column_definition,token_digest bytea NOT NULL UNIQUE
+password_reset_tokens,column_definition,expires_at timestamptz NOT NULL
+password_reset_tokens,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+policy_versions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+policy_versions,column_definition,policy_type text NOT NULL
+policy_versions,column_definition,version text NOT NULL
+policy_versions,column_definition,body_hash bytea NOT NULL
+policy_versions,column_definition,document_uri text NOT NULL
+policy_versions,column_definition,effective_at timestamptz NOT NULL
+policy_versions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+user_consents,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+user_consents,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+user_consents,column_definition,policy_version_id uuid NOT NULL REFERENCES policy_versions(id) ON DELETE RESTRICT
+user_consents,column_definition,decision text NOT NULL
+user_consents,column_definition,legal_basis_code text NOT NULL
+user_consents,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+admin_mfa_credentials,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+admin_mfa_credentials,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+admin_mfa_credentials,column_definition,method text NOT NULL
+admin_mfa_credentials,column_definition,credential_id bytea NOT NULL UNIQUE
+admin_mfa_credentials,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+education_grades,column_definition,code text PRIMARY KEY
+education_grades,column_definition,label text NOT NULL
+education_grades,column_definition,sort_order smallint NOT NULL UNIQUE
+education_categories,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+education_categories,column_definition,grade_code text NOT NULL REFERENCES education_grades(code)
+education_categories,column_definition,depth smallint NOT NULL
+education_categories,column_definition,code text NOT NULL
+education_categories,column_definition,label text NOT NULL
+education_categories,column_definition,sort_order integer NOT NULL DEFAULT 0
+education_categories,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+user_settings,column_definition,user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE
+user_settings,column_definition,grade_code text REFERENCES education_grades(code)
+user_settings,column_definition,notifications_enabled boolean NOT NULL DEFAULT false
+user_settings,column_definition,save_ai_history boolean NOT NULL DEFAULT false
+user_settings,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+content_sources,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+content_sources,column_definition,agency text NOT NULL
+content_sources,column_definition,title text NOT NULL
+content_sources,column_definition,canonical_url text NOT NULL
+content_sources,column_definition,source_status text NOT NULL DEFAULT 'candidate'
+content_sources,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+contents,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+contents,column_definition,kind text NOT NULL
+contents,column_definition,created_by uuid REFERENCES users(id) ON DELETE SET NULL
+contents,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+content_versions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+content_versions,column_definition,content_id uuid NOT NULL
+content_versions,column_definition,kind text NOT NULL
+content_versions,column_definition,version_no integer NOT NULL
+content_versions,column_definition,title text NOT NULL
+content_versions,column_definition,body_hash bytea NOT NULL
+content_versions,column_definition,created_by uuid REFERENCES users(id) ON DELETE SET NULL
+content_versions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+content_version_sources,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+content_version_sources,column_definition,version_id uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT
+content_version_sources,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+content_version_sources,column_definition,locator text NOT NULL
+content_version_sources,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+content_grade_mappings,column_definition,version_id uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT
+content_grade_mappings,column_definition,grade_code text NOT NULL REFERENCES education_grades(code)
+content_category_mappings,column_definition,version_id uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT
+content_category_mappings,column_definition,grade_code text NOT NULL
+content_category_mappings,column_definition,category_id uuid NOT NULL
+content_reviews,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+content_reviews,column_definition,version_id uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT
+content_reviews,column_definition,reviewer_id uuid REFERENCES users(id) ON DELETE SET NULL
+content_reviews,column_definition,decision text NOT NULL
+content_reviews,column_definition,review_note text NOT NULL
+content_reviews,column_definition,reviewed_hash bytea NOT NULL
+content_reviews,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+content_publications,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+content_publications,column_definition,content_id uuid NOT NULL
+content_publications,column_definition,version_id uuid NOT NULL
+content_publications,column_definition,review_id uuid NOT NULL
+content_publications,column_definition,review_decision text NOT NULL DEFAULT 'approved'
+content_publications,column_definition,published_by uuid REFERENCES users(id) ON DELETE SET NULL
+content_publications,column_definition,published_at timestamptz NOT NULL DEFAULT now()
+content_publications,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+content_reports,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+content_reports,column_definition,version_id uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT
+content_reports,column_definition,user_id uuid REFERENCES users(id) ON DELETE SET NULL
+content_reports,column_definition,reason_code text NOT NULL
+content_reports,column_definition,status text NOT NULL DEFAULT 'open'
+content_reports,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+education_videos,column_definition,id uuid PRIMARY KEY
+education_videos,column_definition,kind text NOT NULL DEFAULT 'video'
+education_videos,column_definition,playback_type text NOT NULL
+education_videos,column_definition,playback_url text NOT NULL
+education_videos,column_definition,tracking_supported boolean NOT NULL DEFAULT false
+video_validation_logs,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+video_validation_logs,column_definition,video_version_id uuid NOT NULL REFERENCES education_videos(id) ON DELETE RESTRICT
+video_validation_logs,column_definition,validator_id uuid REFERENCES users(id) ON DELETE SET NULL
+video_validation_logs,column_definition,result text NOT NULL
+video_validation_logs,column_definition,checks jsonb NOT NULL DEFAULT '{}'::jsonb
+video_validation_logs,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+learning_progress,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+learning_progress,column_definition,video_version_id uuid NOT NULL REFERENCES education_videos(id) ON DELETE RESTRICT
+learning_progress,column_definition,position_seconds integer NOT NULL DEFAULT 0
+learning_progress,column_definition,verified_watch_seconds integer NOT NULL DEFAULT 0
+learning_progress,column_definition,status text NOT NULL DEFAULT 'not_started'
+learning_progress,column_definition,revision integer NOT NULL DEFAULT 0
+learning_progress,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+learning_history,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+learning_history,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+learning_history,column_definition,video_version_id uuid NOT NULL REFERENCES education_videos(id) ON DELETE RESTRICT
+learning_history,column_definition,event_type text NOT NULL
+learning_history,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+quizzes,column_definition,id uuid PRIMARY KEY
+quizzes,column_definition,kind text NOT NULL DEFAULT 'quiz'
+quizzes,column_definition,video_version_id uuid REFERENCES education_videos(id) ON DELETE RESTRICT
+quizzes,column_definition,"pass_percent numeric(5,2) NOT NULL DEFAULT 70"
+quiz_questions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+quiz_questions,column_definition,quiz_version_id uuid NOT NULL REFERENCES quizzes(id) ON DELETE RESTRICT
+quiz_questions,column_definition,ordinal integer NOT NULL
+quiz_questions,column_definition,question_type text NOT NULL
+quiz_questions,column_definition,prompt text NOT NULL
+quiz_questions,column_definition,explanation text NOT NULL
+quiz_questions,column_definition,points integer NOT NULL
+quiz_questions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+quiz_choices,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+quiz_choices,column_definition,question_id uuid NOT NULL REFERENCES quiz_questions(id) ON DELETE RESTRICT
+quiz_choices,column_definition,ordinal integer NOT NULL
+quiz_choices,column_definition,label text NOT NULL
+quiz_choices,column_definition,is_correct boolean NOT NULL DEFAULT false
+quiz_choices,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+quiz_results,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+quiz_results,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+quiz_results,column_definition,quiz_version_id uuid NOT NULL REFERENCES quizzes(id) ON DELETE RESTRICT
+quiz_results,column_definition,status text NOT NULL DEFAULT 'started'
+quiz_results,column_definition,revision integer NOT NULL DEFAULT 0
+quiz_results,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+quiz_answers,column_definition,result_id uuid NOT NULL
+quiz_answers,column_definition,quiz_version_id uuid NOT NULL
+quiz_answers,column_definition,question_id uuid NOT NULL
+quiz_answers,column_definition,choice_id uuid NOT NULL
+quiz_answers,column_definition,awarded_points integer NOT NULL DEFAULT 0
+quiz_answers,column_definition,answered_at timestamptz NOT NULL DEFAULT now()
+rag_documents,column_definition,id uuid PRIMARY KEY
+rag_documents,column_definition,kind text NOT NULL DEFAULT 'rag_document'
+rag_documents,column_definition,object_uri text NOT NULL
+rag_documents,column_definition,file_sha256 bytea NOT NULL
+rag_documents,column_definition,media_type text NOT NULL
+rag_documents,column_definition,extractor_version text NOT NULL
+rag_documents,column_definition,extraction_status text NOT NULL
+rag_chunks,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+rag_chunks,column_definition,document_version_id uuid NOT NULL REFERENCES rag_documents(id) ON DELETE RESTRICT
+rag_chunks,column_definition,ordinal integer NOT NULL
+rag_chunks,column_definition,body text NOT NULL
+rag_chunks,column_definition,locator text NOT NULL
+rag_chunks,column_definition,token_count integer NOT NULL
+rag_chunks,column_definition,body_sha256 bytea NOT NULL
+rag_chunks,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+embedding_models,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+embedding_models,column_definition,model_name text NOT NULL
+embedding_models,column_definition,model_digest text NOT NULL
+embedding_models,column_definition,dimension integer NOT NULL
+embedding_models,column_definition,config jsonb NOT NULL DEFAULT '{}'::jsonb
+embedding_models,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+rag_embeddings,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+rag_embeddings,column_definition,chunk_id uuid NOT NULL REFERENCES rag_chunks(id) ON DELETE RESTRICT
+rag_embeddings,column_definition,model_id uuid NOT NULL
+rag_embeddings,column_definition,dimension integer NOT NULL DEFAULT 1024
+rag_embeddings,column_definition,embedding vector(1024) NOT NULL
+rag_embeddings,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+rag_index_versions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+rag_index_versions,column_definition,model_id uuid NOT NULL REFERENCES embedding_models(id) ON DELETE RESTRICT
+rag_index_versions,column_definition,release_no integer NOT NULL UNIQUE
+rag_index_versions,column_definition,status text NOT NULL DEFAULT 'staging'
+rag_index_versions,column_definition,approved_by uuid REFERENCES users(id) ON DELETE SET NULL
+rag_index_versions,column_definition,config jsonb NOT NULL DEFAULT '{}'::jsonb
+rag_index_versions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+rag_index_members,column_definition,index_id uuid NOT NULL
+rag_index_members,column_definition,model_id uuid NOT NULL
+rag_index_members,column_definition,chunk_id uuid NOT NULL
+rag_index_members,column_definition,embedding_id uuid NOT NULL
+rag_evaluation_runs,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+rag_evaluation_runs,column_definition,index_id uuid NOT NULL REFERENCES rag_index_versions(id) ON DELETE RESTRICT
+rag_evaluation_runs,column_definition,dataset_digest text NOT NULL
+rag_evaluation_runs,column_definition,metrics jsonb NOT NULL DEFAULT '{}'::jsonb
+rag_evaluation_runs,column_definition,case_count integer NOT NULL
+rag_evaluation_runs,column_definition,result text NOT NULL
+rag_evaluation_runs,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+emergency_protocol_versions,column_definition,id uuid PRIMARY KEY
+emergency_protocol_versions,column_definition,kind text NOT NULL DEFAULT 'emergency'
+emergency_protocol_versions,column_definition,scenario_code text NOT NULL
+emergency_protocol_versions,column_definition,schema_version integer NOT NULL DEFAULT 1
+emergency_protocol_versions,column_definition,required_facts jsonb NOT NULL DEFAULT '{}'::jsonb
+emergency_protocol_versions,column_definition,max_questions smallint NOT NULL DEFAULT 2
+emergency_steps,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+emergency_steps,column_definition,protocol_id uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT
+emergency_steps,column_definition,step_code text NOT NULL
+emergency_steps,column_definition,approved_text text NOT NULL
+emergency_steps,column_definition,action_ids text[] NOT NULL DEFAULT '{}'
+emergency_steps,column_definition,is_entry boolean NOT NULL DEFAULT false
+emergency_steps,column_definition,is_terminal boolean NOT NULL DEFAULT false
+emergency_steps,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+emergency_questions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+emergency_questions,column_definition,protocol_id uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT
+emergency_questions,column_definition,step_id uuid NOT NULL
+emergency_questions,column_definition,fact_code text NOT NULL
+emergency_questions,column_definition,approved_text text NOT NULL
+emergency_questions,column_definition,priority integer NOT NULL DEFAULT 0
+emergency_questions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+emergency_question_options,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+emergency_question_options,column_definition,question_id uuid NOT NULL REFERENCES emergency_questions(id) ON DELETE RESTRICT
+emergency_question_options,column_definition,answer_code text NOT NULL
+emergency_question_options,column_definition,approved_label text NOT NULL
+emergency_question_options,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+emergency_branches,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+emergency_branches,column_definition,protocol_id uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT
+emergency_branches,column_definition,from_step_id uuid NOT NULL
+emergency_branches,column_definition,question_id uuid NOT NULL
+emergency_branches,column_definition,option_id uuid NOT NULL
+emergency_branches,column_definition,to_step_id uuid NOT NULL
+emergency_branches,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+emergency_prohibitions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+emergency_prohibitions,column_definition,protocol_id uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT
+emergency_prohibitions,column_definition,step_id uuid NOT NULL
+emergency_prohibitions,column_definition,approved_text text NOT NULL
+emergency_prohibitions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+offline_bundles,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+offline_bundles,column_definition,bundle_no bigint NOT NULL UNIQUE
+offline_bundles,column_definition,schema_version integer NOT NULL
+offline_bundles,column_definition,min_app_version integer NOT NULL
+offline_bundles,column_definition,object_uri text NOT NULL
+offline_bundles,column_definition,content_hash bytea NOT NULL
+offline_bundles,column_definition,signing_key_id text NOT NULL
+offline_bundles,column_definition,signature bytea NOT NULL
+offline_bundles,column_definition,issued_at timestamptz NOT NULL
+offline_bundles,column_definition,expires_at timestamptz NOT NULL
+offline_bundles,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+offline_bundle_members,column_definition,bundle_id uuid NOT NULL REFERENCES offline_bundles(id) ON DELETE RESTRICT
+offline_bundle_members,column_definition,protocol_id uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT
+simulation_scenarios,column_definition,id uuid PRIMARY KEY
+simulation_scenarios,column_definition,kind text NOT NULL DEFAULT 'simulation'
+simulation_scenarios,column_definition,mode text NOT NULL
+simulation_scenarios,column_definition,difficulty text NOT NULL
+simulation_steps,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+simulation_steps,column_definition,scenario_version_id uuid NOT NULL REFERENCES simulation_scenarios(id) ON DELETE RESTRICT
+simulation_steps,column_definition,ordinal integer NOT NULL
+simulation_steps,column_definition,prompt text NOT NULL
+simulation_steps,column_definition,is_entry boolean NOT NULL DEFAULT false
+simulation_steps,column_definition,is_terminal boolean NOT NULL DEFAULT false
+simulation_steps,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+simulation_choices,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+simulation_choices,column_definition,scenario_version_id uuid NOT NULL REFERENCES simulation_scenarios(id) ON DELETE RESTRICT
+simulation_choices,column_definition,step_id uuid NOT NULL
+simulation_choices,column_definition,label text NOT NULL
+simulation_choices,column_definition,feedback text NOT NULL
+simulation_choices,column_definition,points integer NOT NULL DEFAULT 0
+simulation_choices,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+simulation_sessions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+simulation_sessions,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+simulation_sessions,column_definition,scenario_version_id uuid NOT NULL REFERENCES simulation_scenarios(id) ON DELETE RESTRICT
+simulation_sessions,column_definition,revision integer NOT NULL DEFAULT 0
+simulation_sessions,column_definition,status text NOT NULL DEFAULT 'started'
+simulation_sessions,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+simulation_sessions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+simulation_answers,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+simulation_answers,column_definition,session_id uuid NOT NULL
+simulation_answers,column_definition,scenario_version_id uuid NOT NULL
+simulation_answers,column_definition,step_id uuid NOT NULL
+simulation_answers,column_definition,choice_id uuid NOT NULL
+simulation_answers,column_definition,revision integer NOT NULL
+simulation_answers,column_definition,awarded_points integer NOT NULL DEFAULT 0
+simulation_answers,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+simulation_results,column_definition,session_id uuid PRIMARY KEY REFERENCES simulation_sessions(id) ON DELETE CASCADE
+simulation_results,column_definition,score integer NOT NULL
+simulation_results,column_definition,max_score integer NOT NULL
+simulation_results,column_definition,completed_at timestamptz NOT NULL DEFAULT now()
+ai_conversations,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+ai_conversations,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+ai_conversations,column_definition,mode text NOT NULL DEFAULT 'education'
+ai_conversations,column_definition,expires_at timestamptz NOT NULL
+ai_conversations,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+ai_conversations,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+ai_messages,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+ai_messages,column_definition,conversation_id uuid NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE
+ai_messages,column_definition,role text NOT NULL
+ai_messages,column_definition,body text NOT NULL
+ai_messages,column_definition,ordinal integer NOT NULL
+ai_messages,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+ai_citations,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+ai_citations,column_definition,message_id uuid NOT NULL REFERENCES ai_messages(id) ON DELETE CASCADE
+ai_citations,column_definition,chunk_id uuid NOT NULL REFERENCES rag_chunks(id) ON DELETE RESTRICT
+ai_citations,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+ai_citations,column_definition,locator text NOT NULL
+ai_citations,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+ai_tool_logs,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+ai_tool_logs,column_definition,conversation_id uuid REFERENCES ai_conversations(id) ON DELETE CASCADE
+ai_tool_logs,column_definition,request_id uuid NOT NULL
+ai_tool_logs,column_definition,tool_name text NOT NULL
+ai_tool_logs,column_definition,status text NOT NULL
+ai_tool_logs,column_definition,duration_ms integer NOT NULL
+ai_tool_logs,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+ai_checkpoints,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+ai_checkpoints,column_definition,conversation_id uuid NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE
+ai_checkpoints,column_definition,revision integer NOT NULL
+ai_checkpoints,column_definition,state jsonb NOT NULL DEFAULT '{}'::jsonb
+ai_checkpoints,column_definition,expires_at timestamptz NOT NULL
+ai_checkpoints,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+regions,column_definition,code text PRIMARY KEY
+regions,column_definition,name text NOT NULL
+regions,column_definition,parent_code text REFERENCES regions(code)
+regions,column_definition,active boolean NOT NULL DEFAULT true
+aed_locations,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+aed_locations,column_definition,provider text NOT NULL
+aed_locations,column_definition,external_id text NOT NULL
+aed_locations,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+aed_locations,column_definition,fetched_at timestamptz NOT NULL
+aed_locations,column_definition,expires_at timestamptz NOT NULL
+aed_locations,column_definition,name text NOT NULL
+aed_locations,column_definition,region_code text REFERENCES regions(code)
+aed_locations,column_definition,latitude double precision NOT NULL
+aed_locations,column_definition,longitude double precision NOT NULL
+aed_locations,column_definition,availability text NOT NULL DEFAULT 'unknown'
+aed_locations,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+shelter_locations,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+shelter_locations,column_definition,provider text NOT NULL
+shelter_locations,column_definition,external_id text NOT NULL
+shelter_locations,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+shelter_locations,column_definition,fetched_at timestamptz NOT NULL
+shelter_locations,column_definition,expires_at timestamptz NOT NULL
+shelter_locations,column_definition,name text NOT NULL
+shelter_locations,column_definition,region_code text REFERENCES regions(code)
+shelter_locations,column_definition,latitude double precision NOT NULL
+shelter_locations,column_definition,longitude double precision NOT NULL
+shelter_locations,column_definition,availability text NOT NULL DEFAULT 'unknown'
+shelter_locations,column_definition,shelter_type text NOT NULL
+shelter_locations,column_definition,disaster_types text[] NOT NULL
+shelter_locations,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+disaster_alerts,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+disaster_alerts,column_definition,provider text NOT NULL
+disaster_alerts,column_definition,external_id text NOT NULL
+disaster_alerts,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+disaster_alerts,column_definition,fetched_at timestamptz NOT NULL
+disaster_alerts,column_definition,expires_at timestamptz NOT NULL
+disaster_alerts,column_definition,region_code text REFERENCES regions(code)
+disaster_alerts,column_definition,disaster_type text NOT NULL
+disaster_alerts,column_definition,body text NOT NULL
+disaster_alerts,column_definition,issued_at timestamptz NOT NULL
+disaster_alerts,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+air_quality_stations,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+air_quality_stations,column_definition,provider text NOT NULL
+air_quality_stations,column_definition,external_id text NOT NULL
+air_quality_stations,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+air_quality_stations,column_definition,fetched_at timestamptz NOT NULL
+air_quality_stations,column_definition,expires_at timestamptz NOT NULL
+air_quality_stations,column_definition,name text NOT NULL
+air_quality_stations,column_definition,region_code text REFERENCES regions(code)
+air_quality_stations,column_definition,latitude double precision NOT NULL
+air_quality_stations,column_definition,longitude double precision NOT NULL
+air_quality_stations,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+air_quality_records,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+air_quality_records,column_definition,station_id uuid NOT NULL REFERENCES air_quality_stations(id) ON DELETE RESTRICT
+air_quality_records,column_definition,measured_at timestamptz NOT NULL
+air_quality_records,column_definition,fetched_at timestamptz NOT NULL
+air_quality_records,column_definition,expires_at timestamptz NOT NULL
+air_quality_records,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+air_quality_alerts,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+air_quality_alerts,column_definition,provider text NOT NULL
+air_quality_alerts,column_definition,external_id text NOT NULL
+air_quality_alerts,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+air_quality_alerts,column_definition,fetched_at timestamptz NOT NULL
+air_quality_alerts,column_definition,expires_at timestamptz NOT NULL
+air_quality_alerts,column_definition,region_code text NOT NULL REFERENCES regions(code)
+air_quality_alerts,column_definition,pollutant text NOT NULL
+air_quality_alerts,column_definition,alert_level text NOT NULL
+air_quality_alerts,column_definition,issued_at timestamptz NOT NULL
+air_quality_alerts,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+infection_news,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+infection_news,column_definition,provider text NOT NULL
+infection_news,column_definition,external_id text NOT NULL
+infection_news,column_definition,source_id uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT
+infection_news,column_definition,fetched_at timestamptz NOT NULL
+infection_news,column_definition,expires_at timestamptz NOT NULL
+infection_news,column_definition,title text NOT NULL
+infection_news,column_definition,canonical_url text NOT NULL UNIQUE
+infection_news,column_definition,is_official boolean NOT NULL DEFAULT false
+infection_news,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+api_cache,column_definition,cache_key text PRIMARY KEY
+api_cache,column_definition,provider text NOT NULL
+api_cache,column_definition,payload jsonb NOT NULL DEFAULT '{}'::jsonb
+api_cache,column_definition,fetched_at timestamptz NOT NULL
+api_cache,column_definition,expires_at timestamptz NOT NULL
+card_news,column_definition,id uuid PRIMARY KEY
+card_news,column_definition,kind text NOT NULL DEFAULT 'card_news'
+card_news,column_definition,publish_date date NOT NULL
+card_news,column_definition,slot smallint NOT NULL
+card_news,column_definition,body text NOT NULL
+daily_card_slots,column_definition,publish_date date NOT NULL
+daily_card_slots,column_definition,slot smallint NOT NULL
+daily_card_slots,column_definition,content_id uuid NOT NULL REFERENCES contents(id) ON DELETE RESTRICT
+idempotency_keys,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+idempotency_keys,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+idempotency_keys,column_definition,operation text NOT NULL
+idempotency_keys,column_definition,key_digest bytea NOT NULL
+idempotency_keys,column_definition,request_digest bytea NOT NULL
+idempotency_keys,column_definition,status text NOT NULL
+idempotency_keys,column_definition,expires_at timestamptz NOT NULL
+idempotency_keys,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+jobs,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+jobs,column_definition,user_id uuid REFERENCES users(id) ON DELETE CASCADE
+jobs,column_definition,kind text NOT NULL
+jobs,column_definition,request_id uuid NOT NULL
+jobs,column_definition,status text NOT NULL DEFAULT 'queued'
+jobs,column_definition,deadline timestamptz NOT NULL
+jobs,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+jobs,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+outbox_events,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+outbox_events,column_definition,job_id uuid NOT NULL REFERENCES jobs(id) ON DELETE CASCADE
+outbox_events,column_definition,event_type text NOT NULL
+outbox_events,column_definition,dedupe_key text NOT NULL UNIQUE
+outbox_events,column_definition,available_at timestamptz NOT NULL DEFAULT now()
+outbox_events,column_definition,attempts integer NOT NULL DEFAULT 0
+outbox_events,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+scheduled_jobs,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+scheduled_jobs,column_definition,job_name text NOT NULL
+scheduled_jobs,column_definition,scheduled_for timestamptz NOT NULL
+scheduled_jobs,column_definition,status text NOT NULL
+scheduled_jobs,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+integration_status,column_definition,provider text PRIMARY KEY
+integration_status,column_definition,status text NOT NULL
+integration_status,column_definition,updated_at timestamptz NOT NULL DEFAULT now()
+system_events,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+system_events,column_definition,severity text NOT NULL
+system_events,column_definition,event_code text NOT NULL
+system_events,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+audit_logs,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+audit_logs,column_definition,actor_id uuid REFERENCES users(id) ON DELETE SET NULL
+audit_logs,column_definition,action text NOT NULL
+audit_logs,column_definition,target_type text NOT NULL
+audit_logs,column_definition,outcome text NOT NULL
+audit_logs,column_definition,request_id uuid NOT NULL
+audit_logs,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+app_versions,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+app_versions,column_definition,version_code integer NOT NULL UNIQUE
+app_versions,column_definition,version_name text NOT NULL
+app_versions,column_definition,min_supported_code integer NOT NULL
+app_versions,column_definition,download_url text NOT NULL
+app_versions,column_definition,sha256 bytea NOT NULL
+app_versions,column_definition,status text NOT NULL DEFAULT 'draft'
+app_versions,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+notification_tokens,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+notification_tokens,column_definition,user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE
+notification_tokens,column_definition,token_ciphertext bytea NOT NULL
+notification_tokens,column_definition,token_digest bytea NOT NULL UNIQUE
+notification_tokens,column_definition,last_seen_at timestamptz NOT NULL DEFAULT now()
+notification_tokens,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+notification_history,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+notification_history,column_definition,token_id uuid NOT NULL REFERENCES notification_tokens(id) ON DELETE CASCADE
+notification_history,column_definition,event_code text NOT NULL
+notification_history,column_definition,status text NOT NULL
+notification_history,column_definition,created_at timestamptz NOT NULL DEFAULT now()
+deletion_requests,column_definition,id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+deletion_requests,column_definition,user_id uuid REFERENCES users(id) ON DELETE SET NULL
+deletion_requests,column_definition,subject_digest bytea NOT NULL
+deletion_requests,column_definition,status text NOT NULL
+deletion_requests,column_definition,expires_at timestamptz NOT NULL
+deletion_requests,column_definition,created_at timestamptz NOT NULL DEFAULT now()

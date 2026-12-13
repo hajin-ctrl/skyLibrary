@@ -1,0 +1,7 @@
+# Manual explicit opt-in only after SMTP/geocoder rights review.
+# Not enabled by stage.sh default. API host egress needs external network firewall policy.
+services:
+  api:
+    networks: [internal, api_egress]
+networks:
+  api_egress: {}

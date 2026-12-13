@@ -1,0 +1,31 @@
+{
+  "py": {
+    "files": 148,
+    "errors": []
+  },
+  "json": {
+    "files": 68,
+    "errors": [
+      {
+        "path": "docs/integration/task23/logs/tls.json",
+        "type": "JSONDecodeError"
+      }
+    ]
+  },
+  "xml": {
+    "files": 3,
+    "errors": []
+  },
+  "yml": {
+    "files": 13,
+    "errors": []
+  },
+  "yaml": {
+    "files": 1,
+    "errors": []
+  },
+  "sh": {
+    "files": 12,
+    "errors": []
+  }
+}

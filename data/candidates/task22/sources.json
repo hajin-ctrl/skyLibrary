@@ -1,0 +1,134 @@
+[
+  {
+    "id": "t22-stretch",
+    "title": "스트레칭으로 부상을 예방해요!",
+    "agency": "학교안전공제중앙회",
+    "url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4804&upperMenuSn=148",
+    "posted": "2025-05-15",
+    "modified": "2025-05-15",
+    "production_year": 2024,
+    "checked_on": "2026-12-13",
+    "evidence": "official_page_metadata",
+    "latest_status": "not_exhaustively_verified",
+    "rights": "UNKNOWN",
+    "rights_note": "본편 및 별도 온라인·가공·임베드 권리 미확인. 중앙회 정책 별도 확인.",
+    "asset_url": null,
+    "raw_status": "NOT_ACQUIRED",
+    "grades": [
+      "E56"
+    ],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "rights_policy_url": "https://ssif.or.kr/guide/copyright.php"
+  },
+  {
+    "id": "t22-m-facility",
+    "title": "다중이용시설 안전수칙 배우기",
+    "agency": "학교안전공제중앙회",
+    "url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4821&upperMenuSn=148",
+    "posted": "2025-05-16",
+    "modified": "2025-05-16",
+    "production_year": 2024,
+    "checked_on": "2026-12-13",
+    "evidence": "official_page_metadata",
+    "latest_status": "not_exhaustively_verified",
+    "rights": "UNKNOWN",
+    "rights_note": "본편 및 별도 온라인·가공·임베드 권리 미확인. 중앙회 정책 별도 확인.",
+    "asset_url": null,
+    "raw_status": "NOT_ACQUIRED",
+    "grades": [
+      "M"
+    ],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "rights_policy_url": "https://ssif.or.kr/guide/copyright.php"
+  },
+  {
+    "id": "t22-m-fire",
+    "title": "화재 발생 시 안전하게 대처해요!",
+    "agency": "학교안전공제중앙회",
+    "url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4835&upperMenuSn=148",
+    "posted": "2025-05-16",
+    "modified": "2025-05-29",
+    "production_year": 2024,
+    "checked_on": "2026-12-13",
+    "evidence": "official_page_metadata",
+    "latest_status": "not_exhaustively_verified",
+    "rights": "UNKNOWN",
+    "rights_note": "본편 및 별도 온라인·가공·임베드 권리 미확인. 중앙회 정책 별도 확인.",
+    "asset_url": null,
+    "raw_status": "NOT_ACQUIRED",
+    "grades": [
+      "M"
+    ],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "rights_policy_url": "https://ssif.or.kr/guide/copyright.php"
+  },
+  {
+    "id": "t22-m-fracture",
+    "title": "골절 사고를 예방하고, 올바르게 응급처치해요",
+    "agency": "학교안전공제중앙회",
+    "url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4839&upperMenuSn=148",
+    "posted": "2025-05-16",
+    "modified": "2025-05-29",
+    "production_year": 2024,
+    "checked_on": "2026-12-13",
+    "evidence": "official_page_metadata",
+    "latest_status": "not_exhaustively_verified",
+    "rights": "UNKNOWN",
+    "rights_note": "본편 및 별도 온라인·가공·임베드 권리 미확인. 중앙회 정책 별도 확인.",
+    "asset_url": null,
+    "raw_status": "NOT_ACQUIRED",
+    "grades": [
+      "M"
+    ],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "rights_policy_url": "https://ssif.or.kr/guide/copyright.php"
+  },
+  {
+    "id": "t22-m-cpr",
+    "title": "심폐소생술의 의미와 방법을 이해해요",
+    "agency": "학교안전공제중앙회",
+    "url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4838&upperMenuSn=148",
+    "posted": "2025-05-16",
+    "modified": "2025-05-29",
+    "production_year": 2024,
+    "checked_on": "2026-12-13",
+    "evidence": "official_page_metadata",
+    "latest_status": "not_exhaustively_verified",
+    "rights": "UNKNOWN",
+    "rights_note": "본편 및 별도 온라인·가공·임베드 권리 미확인. 중앙회 정책 별도 확인.",
+    "asset_url": null,
+    "raw_status": "NOT_ACQUIRED",
+    "grades": [
+      "M"
+    ],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "rights_policy_url": "https://ssif.or.kr/guide/copyright.php"
+  },
+  {
+    "id": "t22-child-quake",
+    "title": "Your 지진안전 Idol : 쿵쿵! 흔들흔들~ 나는 너의 안전 아이돌",
+    "agency": "행정안전부·국립재난안전연구원",
+    "url": "https://www.safetv.go.kr/base/video/view?idx=2877&menuLevel=1&menuNo=9&playlistManagementIdx=",
+    "posted": "2025-09-03",
+    "modified": null,
+    "production_year": null,
+    "checked_on": "2026-12-13",
+    "evidence": "official_page_metadata",
+    "latest_status": "not_exhaustively_verified",
+    "rights": "KOGL4",
+    "rights_note": "공공누리 4유형, 기관채널 문의 안내. 별도 앱/가공/오프라인 권리 미확인.",
+    "asset_url": null,
+    "raw_status": "NOT_ACQUIRED",
+    "grades": [
+      "E12"
+    ],
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "rights_policy_url": "https://www.safetv.go.kr/base/contents/view?contentsNo=24&menuLevel=2&menuNo=20"
+  }
+]

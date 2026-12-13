@@ -1,0 +1,8 @@
+[Unit]
+Description=SkyLibrary staging health sample every 5 minutes
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+Unit=skylibrary-stage-monitor.service
+[Install]
+WantedBy=timers.target

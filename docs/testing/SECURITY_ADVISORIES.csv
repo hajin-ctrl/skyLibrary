@@ -1,0 +1,5 @@
+package,task17_pin,installed_test_version,advisory,affected_range,first_fixed,task18_candidate_pin,scope,source
+PyJWT,2.10.1,2.13.0,CVE-2026-102269,<=2.13.0,2.14.0,2.15.1,Canonical compact token hardening implemented; existing revocation uses session family not raw token; new pin not installed,https://github.com/advisories/GHSA-hxm8-2xgr-2p9m
+cryptography,46.0.4,46.0.4,CVE-2026-39892,>=45.0.0 <46.0.7,46.0.7,51.0.1,Non-contiguous buffer issue; project exploitability not established; candidate upgrade untested,https://github.com/pyca/cryptography/security/advisories/GHSA-p423-j2cm-9vmq
+pypdf,5.9.0,5.9.0,CVE-2026-33123,<6.9.1,6.9.1,7.3.1,Resource consumption; approved files only; candidate upgrade untested,https://github.com/py-pdf/pypdf/security/advisories/GHSA-qpxp-75px-xjcp
+pypdf,5.9.0,5.9.0,GHSA-j9r2-rv26-5qv2,<7.1.1,7.1.1,7.3.1,Page label memory use; applicability not established; candidate upgrade untested,https://github.com/py-pdf/pypdf/security/advisories/GHSA-j9r2-rv26-5qv2

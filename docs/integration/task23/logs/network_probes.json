@@ -1,0 +1,186 @@
+[
+  {
+    "id": "std",
+    "host": "rltdbvdau.toastcdn.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "std-E12",
+    "host": "rltdbvdau.toastcdn.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "std-E34",
+    "host": "rltdbvdau.toastcdn.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "std-E56",
+    "host": "rltdbvdau.toastcdn.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "std-M",
+    "host": "rltdbvdau.toastcdn.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "std-H",
+    "host": "rltdbvdau.toastcdn.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "cpr",
+    "host": "is.kdca.go.kr",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "pen",
+    "host": "home.pen.go.kr",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "metadata",
+    "host": "www.data.go.kr",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-walk",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-school-fire",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-h-cpr",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-t22-stretch",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-t22-m-facility",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-t22-m-fire",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-t22-m-fracture",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "v-t22-m-cpr",
+    "host": "www.youtube.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "pypi",
+    "host": "pypi.org",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "gradle",
+    "host": "services.gradle.org",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "android",
+    "host": "dl.google.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "docker",
+    "host": "download.docker.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "ollama",
+    "host": "ollama.com",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  },
+  {
+    "id": "jdk",
+    "host": "api.adoptium.net",
+    "dns": "FAILED",
+    "error_type": "gaierror",
+    "http": "NOT_RUN",
+    "original_verified": false
+  }
+]

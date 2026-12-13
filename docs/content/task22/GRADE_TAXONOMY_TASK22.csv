@@ -1,0 +1,36 @@
+﻿grade,area,root,middle,leaf,source_id,alternate_board,board_listing,board_posted,listing_status,original_sha256,original_locator,status,expert_review
+E12,0,생활안전,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3312&mi=10298,"초등1,2학년 / 생활안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E12,1,교통안전,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3314&mi=10300,"초등1,2학년 / 교통안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E12,2,폭력예방 및 신변보호 교육,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3315&mi=10303,"초등1,2학년 / 폭력예방 및 신변안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E12,3,약물 및 사이버중독 예방 교육,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3316&mi=10312,"초등1,2학년 / 약물 및 사이버 중독예방",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E12,4,재난안전,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3317&mi=10314,"초등1,2학년 / 재난안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E12,5,직업안전,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3318&mi=10315,"초등1,2학년 / 직업안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E12,6,응급처치,,,std-E12,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3319&mi=10317,"초등1,2학년 / 응급처치",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,0,생활안전,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3312&mi=10298,"초등3,4학년 / 생활안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,1,교통안전,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3314&mi=10300,"초등3,4학년 / 교통안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,2,폭력예방 및 신변보호 교육,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3315&mi=10303,"초등3,4학년 / 폭력예방 및 신변안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,3,약물 및 사이버중독 예방 교육,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3316&mi=10312,"초등3,4학년 / 약물 및 사이버 중독예방",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,4,재난안전,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3317&mi=10314,"초등3,4학년 / 재난안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,5,직업안전,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3318&mi=10315,"초등3,4학년 / 직업안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E34,6,응급처치,,,std-E34,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3319&mi=10317,"초등3,4학년 / 응급처치",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,0,생활안전,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3312&mi=10298,"초등5,6학년 / 생활안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,1,교통안전,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3314&mi=10300,"초등5,6학년 / 교통안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,2,폭력예방 및 신변보호 교육,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3315&mi=10303,"초등5,6학년 / 폭력예방 및 신변안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,3,약물 및 사이버중독 예방 교육,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3316&mi=10312,"초등5,6학년 / 약물 및 사이버 중독예방",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,4,재난안전,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3317&mi=10314,"초등5,6학년 / 재난안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,5,직업안전,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3318&mi=10315,"초등5,6학년 / 직업안전",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+E56,6,응급처치,,,std-E56,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3319&mi=10317,"초등5,6학년 / 응급처치",2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,0,생활안전,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3312&mi=10298,중등 / 생활안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,1,교통안전,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3314&mi=10300,중등 / 교통안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,2,폭력예방 및 신변보호 교육,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3315&mi=10303,중등 / 폭력예방 및 신변안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,3,약물 및 사이버중독 예방 교육,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3316&mi=10312,중등 / 약물 및 사이버 중독예방,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,4,재난안전,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3317&mi=10314,중등 / 재난안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,5,직업안전,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3318&mi=10315,중등 / 직업안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+M,6,응급처치,,,std-M,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3319&mi=10317,중등 / 응급처치,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,0,생활안전,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3312&mi=10298,고등 / 생활안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,1,교통안전,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3314&mi=10300,고등 / 교통안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,2,폭력예방 및 신변보호 교육,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3315&mi=10303,고등 / 폭력예방 및 신변안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,3,약물 및 사이버중독 예방 교육,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3316&mi=10312,고등 / 약물 및 사이버 중독예방,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,4,재난안전,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3317&mi=10314,고등 / 재난안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,5,직업안전,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3318&mi=10315,고등 / 직업안전,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE
+H,6,응급처치,,,std-H,https://home.pen.go.kr/schoolsafe/na/ntt/selectNttList.do?bbsId=3319&mi=10317,고등 / 응급처치,2026-01-26,TITLE_CONFIRMED,,,MIDDLE_LEAF_NOT_VERIFIED,NONE

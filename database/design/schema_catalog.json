@@ -1,0 +1,1702 @@
+{
+  "users": {
+    "group": "identity",
+    "desc": "계정 및 인증 상태",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "username": "text NOT NULL",
+      "email": "text NOT NULL",
+      "display_name": "text NOT NULL",
+      "password_hash": "text NOT NULL",
+      "status": "text NOT NULL DEFAULT 'pending'",
+      "email_verified_at": "timestamptz",
+      "auth_version": "integer NOT NULL DEFAULT 0",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (length(username) BETWEEN 3 AND 64)",
+      "CHECK (length(email) <= 254)",
+      "CHECK (length(display_name) BETWEEN 1 AND 100)",
+      "CHECK (status IN ('pending', 'active', 'disabled', 'deleting'))",
+      "CHECK (auth_version >= 0)"
+    ],
+    "idx": [
+      "UNIQUE (lower(username))",
+      "UNIQUE (lower(email))"
+    ]
+  },
+  "roles": {
+    "group": "identity",
+    "desc": "역할 코드",
+    "cols": {
+      "code": "text PRIMARY KEY",
+      "description": "text NOT NULL"
+    },
+    "cons": [
+      "CHECK (code IN ('USER', 'CONTENT_EDITOR', 'CONTENT_REVIEWER', 'ADMIN', 'SUPER_ADMIN'))"
+    ],
+    "idx": []
+  },
+  "user_roles": {
+    "group": "identity",
+    "desc": "사용자 역할 매핑",
+    "cols": {
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "role_code": "text NOT NULL REFERENCES roles(code) ON DELETE RESTRICT",
+      "granted_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "granted_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "PRIMARY KEY (user_id, role_code)"
+    ],
+    "idx": [
+      "(role_code)",
+      "(granted_by)"
+    ]
+  },
+  "admin_invites": {
+    "group": "identity",
+    "desc": "일회용 관리자 초대",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "code_digest": "bytea NOT NULL UNIQUE",
+      "role_code": "text NOT NULL REFERENCES roles(code)",
+      "created_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "used_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "used_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (expires_at > created_at)",
+      "CHECK (role_code <> 'USER')"
+    ],
+    "idx": [
+      "(expires_at)",
+      "(role_code)",
+      "(created_by)",
+      "(used_by)"
+    ]
+  },
+  "email_verifications": {
+    "group": "identity",
+    "desc": "메일 인증 챌린지",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "email_normalized": "text NOT NULL",
+      "purpose": "text NOT NULL",
+      "code_digest": "bytea NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "consumed_at": "timestamptz",
+      "verified_at": "timestamptz",
+      "attempt_count": "integer NOT NULL DEFAULT 0",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (purpose IN ('register', 'change_email'))",
+      "CHECK (attempt_count BETWEEN 0 AND 5)",
+      "CHECK (expires_at > created_at)"
+    ],
+    "idx": [
+      "(email_normalized, purpose, created_at DESC)",
+      "(expires_at)"
+    ]
+  },
+  "refresh_tokens": {
+    "group": "identity",
+    "desc": "회전형 갱신 토큰 해시",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "family_id": "uuid NOT NULL",
+      "token_digest": "bytea NOT NULL UNIQUE",
+      "parent_id": "uuid",
+      "expires_at": "timestamptz NOT NULL",
+      "used_at": "timestamptz",
+      "revoked_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (id, user_id, family_id)",
+      "FOREIGN KEY (parent_id, user_id, family_id) REFERENCES refresh_tokens (id, user_id, family_id) ON DELETE CASCADE",
+      "CHECK (expires_at > created_at)",
+      "CHECK (parent_id IS NULL OR parent_id <> id)"
+    ],
+    "idx": [
+      "(user_id, family_id)",
+      "(expires_at)",
+      "UNIQUE (parent_id) WHERE parent_id IS NOT NULL",
+      "(parent_id, user_id, family_id)"
+    ]
+  },
+  "password_reset_tokens": {
+    "group": "identity",
+    "desc": "재설정 토큰 해시",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "token_digest": "bytea NOT NULL UNIQUE",
+      "expires_at": "timestamptz NOT NULL",
+      "consumed_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (expires_at > created_at)"
+    ],
+    "idx": [
+      "(user_id)",
+      "(expires_at)"
+    ]
+  },
+  "policy_versions": {
+    "group": "identity",
+    "desc": "약관·개인정보 방침 버전",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "policy_type": "text NOT NULL",
+      "version": "text NOT NULL",
+      "body_hash": "bytea NOT NULL",
+      "document_uri": "text NOT NULL",
+      "effective_at": "timestamptz NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (policy_type, version)"
+    ],
+    "idx": []
+  },
+  "user_consents": {
+    "group": "identity",
+    "desc": "정책별 동의 및 철회 이벤트",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "policy_version_id": "uuid NOT NULL REFERENCES policy_versions(id) ON DELETE RESTRICT",
+      "decision": "text NOT NULL",
+      "legal_basis_code": "text NOT NULL",
+      "evidence_ref": "text",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (decision IN ('accepted', 'withdrawn'))"
+    ],
+    "idx": [
+      "(user_id, policy_version_id, created_at DESC)",
+      "(policy_version_id)"
+    ]
+  },
+  "admin_mfa_credentials": {
+    "group": "identity",
+    "desc": "관리자 MFA 공개키/암호화 비밀 참조",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "method": "text NOT NULL",
+      "credential_id": "bytea NOT NULL UNIQUE",
+      "public_key": "bytea",
+      "encrypted_secret": "bytea",
+      "revoked_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (method IN ('webauthn', 'totp'))",
+      "CHECK ((method='webauthn' AND public_key IS NOT NULL AND encrypted_secret IS NULL) OR (method='totp' AND encrypted_secret IS NOT NULL AND public_key IS NULL))"
+    ],
+    "idx": [
+      "(user_id)"
+    ]
+  },
+  "education_grades": {
+    "group": "catalog",
+    "desc": "학습 수준(법적 연령 아님)",
+    "cols": {
+      "code": "text PRIMARY KEY",
+      "label": "text NOT NULL",
+      "sort_order": "smallint NOT NULL UNIQUE"
+    },
+    "cons": [
+      "CHECK (code IN ('E12', 'E34', 'E56', 'M', 'H'))"
+    ],
+    "idx": []
+  },
+  "education_categories": {
+    "group": "catalog",
+    "desc": "학년별 7대 분류 계층",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "grade_code": "text NOT NULL REFERENCES education_grades(code)",
+      "parent_id": "uuid",
+      "depth": "smallint NOT NULL",
+      "code": "text NOT NULL",
+      "label": "text NOT NULL",
+      "sort_order": "integer NOT NULL DEFAULT 0",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (id, grade_code)",
+      "FOREIGN KEY (parent_id, grade_code) REFERENCES education_categories (id, grade_code) ON DELETE RESTRICT",
+      "UNIQUE (grade_code, code)",
+      "CHECK (depth BETWEEN 1 AND 3)",
+      "CHECK ((depth = 1) = (parent_id IS NULL))",
+      "CHECK (parent_id IS NULL OR parent_id <> id)"
+    ],
+    "idx": [
+      "(grade_code, parent_id, sort_order)",
+      "(parent_id, grade_code)"
+    ]
+  },
+  "user_settings": {
+    "group": "catalog",
+    "desc": "선택 학년·사용자 설정",
+    "cols": {
+      "user_id": "uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE",
+      "grade_code": "text REFERENCES education_grades(code)",
+      "notifications_enabled": "boolean NOT NULL DEFAULT false",
+      "save_ai_history": "boolean NOT NULL DEFAULT false",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [],
+    "idx": [
+      "(grade_code)"
+    ]
+  },
+  "content_sources": {
+    "group": "catalog",
+    "desc": "공식 출처 등록부",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "agency": "text NOT NULL",
+      "title": "text NOT NULL",
+      "canonical_url": "text NOT NULL",
+      "published_on": "date",
+      "license_note": "text",
+      "fetched_at": "timestamptz",
+      "source_status": "text NOT NULL DEFAULT 'candidate'",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (agency, canonical_url)",
+      "CHECK (source_status IN ('candidate', 'verified', 'revoked'))"
+    ],
+    "idx": []
+  },
+  "contents": {
+    "group": "catalog",
+    "desc": "논리 콘텐츠 ID",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "kind": "text NOT NULL",
+      "created_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "archived_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (kind IN ('video', 'quiz', 'rag_document', 'emergency', 'simulation', 'card_news'))",
+      "UNIQUE (id, kind)"
+    ],
+    "idx": [
+      "(created_by)"
+    ]
+  },
+  "content_versions": {
+    "group": "catalog",
+    "desc": "불변 버전 본체와 내용 해시",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "content_id": "uuid NOT NULL",
+      "kind": "text NOT NULL",
+      "version_no": "integer NOT NULL",
+      "title": "text NOT NULL",
+      "body_hash": "bytea NOT NULL",
+      "created_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "sealed_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (content_id, kind) REFERENCES contents (id, kind) ON DELETE RESTRICT",
+      "UNIQUE (content_id, version_no)",
+      "UNIQUE (id, content_id)",
+      "UNIQUE (id, kind)",
+      "CHECK (version_no > 0)",
+      "CHECK (octet_length(body_hash)=32)"
+    ],
+    "idx": [
+      "(content_id, version_no DESC)",
+      "(created_by)",
+      "(content_id, kind)"
+    ]
+  },
+  "content_version_sources": {
+    "group": "catalog",
+    "desc": "버전-공식 출처 및 페이지",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "version_id": "uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "locator": "text NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (version_id, source_id, locator)"
+    ],
+    "idx": [
+      "(source_id)"
+    ]
+  },
+  "content_grade_mappings": {
+    "group": "catalog",
+    "desc": "버전과 학년 매핑",
+    "cols": {
+      "version_id": "uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT",
+      "grade_code": "text NOT NULL REFERENCES education_grades(code)"
+    },
+    "cons": [
+      "PRIMARY KEY (version_id, grade_code)"
+    ],
+    "idx": [
+      "(grade_code, version_id)"
+    ]
+  },
+  "content_category_mappings": {
+    "group": "catalog",
+    "desc": "버전과 학년별 분류 매핑",
+    "cols": {
+      "version_id": "uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT",
+      "grade_code": "text NOT NULL",
+      "category_id": "uuid NOT NULL"
+    },
+    "cons": [
+      "PRIMARY KEY (version_id, category_id)",
+      "FOREIGN KEY (version_id, grade_code) REFERENCES content_grade_mappings (version_id, grade_code) ON DELETE RESTRICT",
+      "FOREIGN KEY (category_id, grade_code) REFERENCES education_categories (id, grade_code) ON DELETE RESTRICT"
+    ],
+    "idx": [
+      "(category_id, version_id)",
+      "(version_id, grade_code)",
+      "(category_id, grade_code)"
+    ]
+  },
+  "content_reviews": {
+    "group": "catalog",
+    "desc": "검수 이벤트(승인·반려)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "version_id": "uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT",
+      "reviewer_id": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "decision": "text NOT NULL",
+      "review_note": "text NOT NULL",
+      "reviewed_hash": "bytea NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (decision IN ('approved', 'rejected'))",
+      "UNIQUE (id, version_id, decision)",
+      "CHECK (octet_length(reviewed_hash)=32)"
+    ],
+    "idx": [
+      "(version_id, created_at DESC)",
+      "(reviewer_id)"
+    ]
+  },
+  "content_publications": {
+    "group": "catalog",
+    "desc": "승인본 공개·회수·만료 이력",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "content_id": "uuid NOT NULL",
+      "version_id": "uuid NOT NULL",
+      "review_id": "uuid NOT NULL",
+      "review_decision": "text NOT NULL DEFAULT 'approved'",
+      "published_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "published_at": "timestamptz NOT NULL DEFAULT now()",
+      "expires_at": "timestamptz",
+      "revoked_at": "timestamptz",
+      "revoke_reason": "text",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (version_id, content_id) REFERENCES content_versions (id, content_id) ON DELETE RESTRICT",
+      "FOREIGN KEY (review_id, version_id, review_decision) REFERENCES content_reviews (id, version_id, decision) ON DELETE RESTRICT",
+      "CHECK (review_decision='approved')",
+      "CHECK (expires_at IS NULL OR expires_at > published_at)",
+      "CHECK (revoked_at IS NULL OR revoked_at >= published_at)"
+    ],
+    "idx": [
+      "UNIQUE (content_id) WHERE revoked_at IS NULL",
+      "(version_id)",
+      "(expires_at)",
+      "(published_by)",
+      "(version_id, content_id)",
+      "(review_id, version_id, review_decision)"
+    ]
+  },
+  "content_reports": {
+    "group": "catalog",
+    "desc": "콘텐츠 오류 신고(정형 코드 우선)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "version_id": "uuid NOT NULL REFERENCES content_versions(id) ON DELETE RESTRICT",
+      "user_id": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "reason_code": "text NOT NULL",
+      "redacted_note": "text",
+      "status": "text NOT NULL DEFAULT 'open'",
+      "resolved_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (status IN ('open', 'resolved', 'dismissed'))"
+    ],
+    "idx": [
+      "(status, created_at)",
+      "(user_id)",
+      "(version_id)"
+    ]
+  },
+  "education_videos": {
+    "group": "education",
+    "desc": "영상 버전 상세",
+    "cols": {
+      "id": "uuid PRIMARY KEY",
+      "kind": "text NOT NULL DEFAULT 'video'",
+      "playback_type": "text NOT NULL",
+      "playback_url": "text NOT NULL",
+      "duration_seconds": "integer",
+      "tracking_supported": "boolean NOT NULL DEFAULT false",
+      "provider_video_id": "text"
+    },
+    "cons": [
+      "CHECK (kind='video')",
+      "FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT",
+      "CHECK (playback_type IN ('mp4', 'hls', 'embed', 'external'))",
+      "CHECK (duration_seconds IS NULL OR duration_seconds > 0)",
+      "CHECK (playback_type <> 'external' OR tracking_supported = false)"
+    ],
+    "idx": [
+      "(id, kind)"
+    ]
+  },
+  "video_validation_logs": {
+    "group": "education",
+    "desc": "영상 재생·공식 출처 검증",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "video_version_id": "uuid NOT NULL REFERENCES education_videos(id) ON DELETE RESTRICT",
+      "validator_id": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "result": "text NOT NULL",
+      "checks": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (result IN ('pass', 'fail', 'unknown'))"
+    ],
+    "idx": [
+      "(video_version_id, created_at DESC)",
+      "(validator_id)"
+    ]
+  },
+  "learning_progress": {
+    "group": "education",
+    "desc": "사용자·영상 버전 진도",
+    "cols": {
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "video_version_id": "uuid NOT NULL REFERENCES education_videos(id) ON DELETE RESTRICT",
+      "position_seconds": "integer NOT NULL DEFAULT 0",
+      "verified_watch_seconds": "integer NOT NULL DEFAULT 0",
+      "progress_percent": "numeric(5,2)",
+      "status": "text NOT NULL DEFAULT 'not_started'",
+      "revision": "integer NOT NULL DEFAULT 0",
+      "completed_at": "timestamptz",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "PRIMARY KEY (user_id, video_version_id)",
+      "CHECK (status IN ('not_started', 'in_progress', 'completed', 'untrackable'))",
+      "CHECK (position_seconds >= 0 AND verified_watch_seconds >= 0 AND revision >= 0)",
+      "CHECK (progress_percent BETWEEN 0 AND 100)",
+      "CHECK ((status='completed') = (completed_at IS NOT NULL))",
+      "CHECK (status <> 'untrackable' OR progress_percent IS NULL)"
+    ],
+    "idx": [
+      "(user_id, updated_at DESC)",
+      "(video_version_id)"
+    ]
+  },
+  "learning_history": {
+    "group": "education",
+    "desc": "학습 이벤트",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "video_version_id": "uuid NOT NULL REFERENCES education_videos(id) ON DELETE RESTRICT",
+      "event_type": "text NOT NULL",
+      "position_seconds": "integer",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (event_type IN ('start', 'resume', 'pause', 'complete'))",
+      "CHECK (position_seconds IS NULL OR position_seconds >= 0)"
+    ],
+    "idx": [
+      "(user_id, created_at DESC)",
+      "(video_version_id)"
+    ]
+  },
+  "quizzes": {
+    "group": "education",
+    "desc": "퀴즈 버전",
+    "cols": {
+      "id": "uuid PRIMARY KEY",
+      "kind": "text NOT NULL DEFAULT 'quiz'",
+      "video_version_id": "uuid REFERENCES education_videos(id) ON DELETE RESTRICT",
+      "pass_percent": "numeric(5,2) NOT NULL DEFAULT 70"
+    },
+    "cons": [
+      "CHECK (kind='quiz')",
+      "FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT",
+      "CHECK (pass_percent BETWEEN 0 AND 100)"
+    ],
+    "idx": [
+      "(video_version_id)",
+      "(id, kind)"
+    ]
+  },
+  "quiz_questions": {
+    "group": "education",
+    "desc": "퀴즈 문항",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "quiz_version_id": "uuid NOT NULL REFERENCES quizzes(id) ON DELETE RESTRICT",
+      "ordinal": "integer NOT NULL",
+      "question_type": "text NOT NULL",
+      "prompt": "text NOT NULL",
+      "explanation": "text NOT NULL",
+      "points": "integer NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (quiz_version_id, ordinal)",
+      "UNIQUE (id, quiz_version_id)",
+      "CHECK (question_type IN ('single', 'ox', 'scenario'))",
+      "CHECK (ordinal > 0 AND points > 0)"
+    ],
+    "idx": []
+  },
+  "quiz_choices": {
+    "group": "education",
+    "desc": "문항 선택지 및 서버 전용 정답",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "question_id": "uuid NOT NULL REFERENCES quiz_questions(id) ON DELETE RESTRICT",
+      "ordinal": "integer NOT NULL",
+      "label": "text NOT NULL",
+      "is_correct": "boolean NOT NULL DEFAULT false",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (question_id, ordinal)",
+      "UNIQUE (id, question_id)",
+      "CHECK (ordinal > 0)"
+    ],
+    "idx": [
+      "UNIQUE (question_id) WHERE is_correct"
+    ]
+  },
+  "quiz_results": {
+    "group": "education",
+    "desc": "사용자 퀴즈 시도 및 결과",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "quiz_version_id": "uuid NOT NULL REFERENCES quizzes(id) ON DELETE RESTRICT",
+      "status": "text NOT NULL DEFAULT 'started'",
+      "score": "integer",
+      "max_score": "integer",
+      "submitted_at": "timestamptz",
+      "revision": "integer NOT NULL DEFAULT 0",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (id, quiz_version_id)",
+      "CHECK (status IN ('started', 'submitted', 'abandoned'))",
+      "CHECK (score IS NULL OR (max_score IS NOT NULL AND score BETWEEN 0 AND max_score))",
+      "CHECK (max_score IS NULL OR max_score > 0)",
+      "CHECK (status <> 'submitted' OR (submitted_at IS NOT NULL AND score IS NOT NULL))",
+      "CHECK (revision >= 0)"
+    ],
+    "idx": [
+      "(user_id, created_at DESC)",
+      "(quiz_version_id)"
+    ]
+  },
+  "quiz_answers": {
+    "group": "education",
+    "desc": "시도별 응답(문항/선택지/버전 일치)",
+    "cols": {
+      "result_id": "uuid NOT NULL",
+      "quiz_version_id": "uuid NOT NULL",
+      "question_id": "uuid NOT NULL",
+      "choice_id": "uuid NOT NULL",
+      "awarded_points": "integer NOT NULL DEFAULT 0",
+      "answered_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "PRIMARY KEY (result_id, question_id)",
+      "FOREIGN KEY (result_id, quiz_version_id) REFERENCES quiz_results (id, quiz_version_id) ON DELETE CASCADE",
+      "FOREIGN KEY (question_id, quiz_version_id) REFERENCES quiz_questions (id, quiz_version_id) ON DELETE RESTRICT",
+      "FOREIGN KEY (choice_id, question_id) REFERENCES quiz_choices (id, question_id) ON DELETE RESTRICT",
+      "CHECK (awarded_points >= 0)"
+    ],
+    "idx": [
+      "(question_id)",
+      "(result_id, quiz_version_id)",
+      "(question_id, quiz_version_id)",
+      "(choice_id, question_id)"
+    ]
+  },
+  "rag_documents": {
+    "group": "rag",
+    "desc": "공식 원문 버전/원본 보관 참조",
+    "cols": {
+      "id": "uuid PRIMARY KEY",
+      "kind": "text NOT NULL DEFAULT 'rag_document'",
+      "object_uri": "text NOT NULL",
+      "file_sha256": "bytea NOT NULL",
+      "media_type": "text NOT NULL",
+      "extractor_version": "text NOT NULL",
+      "extraction_status": "text NOT NULL",
+      "document_date": "date"
+    },
+    "cons": [
+      "CHECK (kind='rag_document')",
+      "FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT",
+      "CHECK (octet_length(file_sha256)=32)",
+      "CHECK (extraction_status IN ('pending', 'passed', 'failed'))"
+    ],
+    "idx": [
+      "(id, kind)"
+    ]
+  },
+  "rag_chunks": {
+    "group": "rag",
+    "desc": "원문 단위 근거",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "document_version_id": "uuid NOT NULL REFERENCES rag_documents(id) ON DELETE RESTRICT",
+      "ordinal": "integer NOT NULL",
+      "body": "text NOT NULL",
+      "locator": "text NOT NULL",
+      "token_count": "integer NOT NULL",
+      "body_sha256": "bytea NOT NULL",
+      "search_terms": "tsvector",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (document_version_id, ordinal)",
+      "UNIQUE (id, document_version_id)",
+      "CHECK (ordinal >= 0 AND token_count > 0)",
+      "CHECK (octet_length(body_sha256)=32)"
+    ],
+    "idx": [
+      "USING gin (search_terms)"
+    ]
+  },
+  "embedding_models": {
+    "group": "rag",
+    "desc": "모델/차원/설정 버전",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "model_name": "text NOT NULL",
+      "model_digest": "text NOT NULL",
+      "dimension": "integer NOT NULL",
+      "config": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (model_name, model_digest)",
+      "UNIQUE (id, dimension)",
+      "CHECK (dimension=1024)"
+    ],
+    "idx": []
+  },
+  "rag_embeddings": {
+    "group": "rag",
+    "desc": "BGE-M3 dense 1024 후보",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "chunk_id": "uuid NOT NULL REFERENCES rag_chunks(id) ON DELETE RESTRICT",
+      "model_id": "uuid NOT NULL",
+      "dimension": "integer NOT NULL DEFAULT 1024",
+      "embedding": "vector(1024) NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (model_id, dimension) REFERENCES embedding_models (id, dimension) ON DELETE RESTRICT",
+      "UNIQUE (chunk_id, model_id)",
+      "UNIQUE (id, chunk_id, model_id)",
+      "CHECK (dimension=1024)"
+    ],
+    "idx": [
+      "(model_id)",
+      "(model_id, dimension)"
+    ]
+  },
+  "rag_index_versions": {
+    "group": "rag",
+    "desc": "RAG 인덱스 릴리스",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "model_id": "uuid NOT NULL REFERENCES embedding_models(id) ON DELETE RESTRICT",
+      "release_no": "integer NOT NULL UNIQUE",
+      "status": "text NOT NULL DEFAULT 'staging'",
+      "approved_by": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "approved_at": "timestamptz",
+      "activated_at": "timestamptz",
+      "retired_at": "timestamptz",
+      "config": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (id, model_id)",
+      "CHECK (status IN ('staging', 'approved', 'active', 'retired', 'failed'))",
+      "CHECK (release_no > 0)",
+      "CHECK (status NOT IN ('approved','active') OR approved_at IS NOT NULL)",
+      "CHECK (status <> 'active' OR activated_at IS NOT NULL)"
+    ],
+    "idx": [
+      "UNIQUE ((1)) WHERE status='active'",
+      "(model_id)",
+      "(approved_by)"
+    ]
+  },
+  "rag_index_members": {
+    "group": "rag",
+    "desc": "릴리스-청크-모델 일치 보장",
+    "cols": {
+      "index_id": "uuid NOT NULL",
+      "model_id": "uuid NOT NULL",
+      "chunk_id": "uuid NOT NULL",
+      "embedding_id": "uuid NOT NULL"
+    },
+    "cons": [
+      "PRIMARY KEY (index_id, chunk_id)",
+      "FOREIGN KEY (index_id, model_id) REFERENCES rag_index_versions (id, model_id) ON DELETE CASCADE",
+      "FOREIGN KEY (embedding_id, chunk_id, model_id) REFERENCES rag_embeddings (id, chunk_id, model_id) ON DELETE RESTRICT"
+    ],
+    "idx": [
+      "(embedding_id)",
+      "(index_id, model_id)",
+      "(embedding_id, chunk_id, model_id)"
+    ]
+  },
+  "rag_evaluation_runs": {
+    "group": "rag",
+    "desc": "검색 평가 버전/지표",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "index_id": "uuid NOT NULL REFERENCES rag_index_versions(id) ON DELETE RESTRICT",
+      "dataset_digest": "text NOT NULL",
+      "metrics": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "case_count": "integer NOT NULL",
+      "result": "text NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (case_count > 0)",
+      "CHECK (result IN ('pass', 'fail', 'invalid'))"
+    ],
+    "idx": [
+      "(index_id, created_at DESC)"
+    ]
+  },
+  "emergency_protocol_versions": {
+    "group": "emergency",
+    "desc": "검수된 대응 프로토콜 버전",
+    "cols": {
+      "id": "uuid PRIMARY KEY",
+      "kind": "text NOT NULL DEFAULT 'emergency'",
+      "scenario_code": "text NOT NULL",
+      "schema_version": "integer NOT NULL DEFAULT 1",
+      "required_facts": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "max_questions": "smallint NOT NULL DEFAULT 2"
+    },
+    "cons": [
+      "CHECK (kind='emergency')",
+      "FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT",
+      "CHECK (schema_version > 0 AND max_questions >= 0)"
+    ],
+    "idx": [
+      "(id, kind)"
+    ]
+  },
+  "emergency_steps": {
+    "group": "emergency",
+    "desc": "승인 대응 단계",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "protocol_id": "uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT",
+      "step_code": "text NOT NULL",
+      "approved_text": "text NOT NULL",
+      "action_ids": "text[] NOT NULL DEFAULT '{}'",
+      "is_entry": "boolean NOT NULL DEFAULT false",
+      "is_terminal": "boolean NOT NULL DEFAULT false",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (protocol_id, step_code)",
+      "UNIQUE (id, protocol_id)",
+      "CHECK (action_ids <@ ARRAY['DIAL_119','DIAL_112','REQUEST_ADULT_HELP','SHOW_AED','SHOW_SHELTER','NEXT','STOP']::text[])"
+    ],
+    "idx": [
+      "UNIQUE (protocol_id) WHERE is_entry"
+    ]
+  },
+  "emergency_questions": {
+    "group": "emergency",
+    "desc": "상황 확인 승인 질문",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "protocol_id": "uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT",
+      "step_id": "uuid NOT NULL",
+      "fact_code": "text NOT NULL",
+      "approved_text": "text NOT NULL",
+      "priority": "integer NOT NULL DEFAULT 0",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (step_id, protocol_id) REFERENCES emergency_steps (id, protocol_id) ON DELETE RESTRICT",
+      "UNIQUE (id, protocol_id, step_id)",
+      "UNIQUE (protocol_id, step_id, fact_code)"
+    ],
+    "idx": [
+      "(step_id, protocol_id)"
+    ]
+  },
+  "emergency_question_options": {
+    "group": "emergency",
+    "desc": "허용 응답 코드/문구",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "question_id": "uuid NOT NULL REFERENCES emergency_questions(id) ON DELETE RESTRICT",
+      "answer_code": "text NOT NULL",
+      "approved_label": "text NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (question_id, answer_code)",
+      "UNIQUE (id, question_id)"
+    ],
+    "idx": []
+  },
+  "emergency_branches": {
+    "group": "emergency",
+    "desc": "같은 프로토콜 내 검수 전이",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "protocol_id": "uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT",
+      "from_step_id": "uuid NOT NULL",
+      "question_id": "uuid NOT NULL",
+      "option_id": "uuid NOT NULL",
+      "to_step_id": "uuid NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (question_id, protocol_id, from_step_id) REFERENCES emergency_questions (id, protocol_id, step_id) ON DELETE RESTRICT",
+      "FOREIGN KEY (option_id, question_id) REFERENCES emergency_question_options (id, question_id) ON DELETE RESTRICT",
+      "FOREIGN KEY (to_step_id, protocol_id) REFERENCES emergency_steps (id, protocol_id) ON DELETE RESTRICT",
+      "UNIQUE (question_id, option_id)"
+    ],
+    "idx": [
+      "(protocol_id, from_step_id)",
+      "(question_id, protocol_id, from_step_id)",
+      "(option_id, question_id)",
+      "(to_step_id, protocol_id)"
+    ]
+  },
+  "emergency_prohibitions": {
+    "group": "emergency",
+    "desc": "금지 행동의 승인 문구",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "protocol_id": "uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT",
+      "step_id": "uuid NOT NULL",
+      "approved_text": "text NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (step_id, protocol_id) REFERENCES emergency_steps (id, protocol_id) ON DELETE RESTRICT"
+    ],
+    "idx": [
+      "(protocol_id, step_id)",
+      "(step_id, protocol_id)"
+    ]
+  },
+  "offline_bundles": {
+    "group": "emergency",
+    "desc": "서명된 공개 지침 번들 메타데이터",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "bundle_no": "bigint NOT NULL UNIQUE",
+      "schema_version": "integer NOT NULL",
+      "min_app_version": "integer NOT NULL",
+      "object_uri": "text NOT NULL",
+      "content_hash": "bytea NOT NULL",
+      "signing_key_id": "text NOT NULL",
+      "signature": "bytea NOT NULL",
+      "issued_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "revoked_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (bundle_no > 0 AND schema_version > 0 AND min_app_version > 0)",
+      "CHECK (octet_length(content_hash)=32 AND expires_at > issued_at)"
+    ],
+    "idx": [
+      "(expires_at)"
+    ]
+  },
+  "offline_bundle_members": {
+    "group": "emergency",
+    "desc": "번들 포함 프로토콜 버전",
+    "cols": {
+      "bundle_id": "uuid NOT NULL REFERENCES offline_bundles(id) ON DELETE RESTRICT",
+      "protocol_id": "uuid NOT NULL REFERENCES emergency_protocol_versions(id) ON DELETE RESTRICT"
+    },
+    "cons": [
+      "PRIMARY KEY (bundle_id, protocol_id)"
+    ],
+    "idx": [
+      "(protocol_id)"
+    ]
+  },
+  "simulation_scenarios": {
+    "group": "simulation",
+    "desc": "모의훈련 버전",
+    "cols": {
+      "id": "uuid PRIMARY KEY",
+      "kind": "text NOT NULL DEFAULT 'simulation'",
+      "mode": "text NOT NULL",
+      "difficulty": "text NOT NULL"
+    },
+    "cons": [
+      "CHECK (kind='simulation')",
+      "FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT",
+      "CHECK (mode IN ('choice', 'dialogue', 'mixed'))"
+    ],
+    "idx": [
+      "(id, kind)"
+    ]
+  },
+  "simulation_steps": {
+    "group": "simulation",
+    "desc": "훈련 단계",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "scenario_version_id": "uuid NOT NULL REFERENCES simulation_scenarios(id) ON DELETE RESTRICT",
+      "ordinal": "integer NOT NULL",
+      "prompt": "text NOT NULL",
+      "is_entry": "boolean NOT NULL DEFAULT false",
+      "is_terminal": "boolean NOT NULL DEFAULT false",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (id, scenario_version_id)",
+      "UNIQUE (scenario_version_id, ordinal)",
+      "CHECK (ordinal > 0)"
+    ],
+    "idx": [
+      "UNIQUE (scenario_version_id) WHERE is_entry"
+    ]
+  },
+  "simulation_choices": {
+    "group": "simulation",
+    "desc": "훈련 선택지·피드백 및 다음 단계",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "scenario_version_id": "uuid NOT NULL REFERENCES simulation_scenarios(id) ON DELETE RESTRICT",
+      "step_id": "uuid NOT NULL",
+      "label": "text NOT NULL",
+      "feedback": "text NOT NULL",
+      "points": "integer NOT NULL DEFAULT 0",
+      "next_step_id": "uuid",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (step_id, scenario_version_id) REFERENCES simulation_steps (id, scenario_version_id) ON DELETE RESTRICT",
+      "FOREIGN KEY (next_step_id, scenario_version_id) REFERENCES simulation_steps (id, scenario_version_id) ON DELETE RESTRICT",
+      "UNIQUE (id, step_id, scenario_version_id)",
+      "CHECK (points >= 0)"
+    ],
+    "idx": [
+      "(step_id)",
+      "(scenario_version_id)",
+      "(step_id, scenario_version_id)",
+      "(next_step_id, scenario_version_id)"
+    ]
+  },
+  "simulation_sessions": {
+    "group": "simulation",
+    "desc": "사용자 훈련 세션 및 revision",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "scenario_version_id": "uuid NOT NULL REFERENCES simulation_scenarios(id) ON DELETE RESTRICT",
+      "current_step_id": "uuid",
+      "revision": "integer NOT NULL DEFAULT 0",
+      "status": "text NOT NULL DEFAULT 'started'",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (id, scenario_version_id)",
+      "FOREIGN KEY (current_step_id, scenario_version_id) REFERENCES simulation_steps (id, scenario_version_id) ON DELETE RESTRICT",
+      "CHECK (revision >= 0)",
+      "CHECK (status IN ('started', 'completed', 'abandoned'))"
+    ],
+    "idx": [
+      "(user_id, updated_at DESC)",
+      "(scenario_version_id)",
+      "(current_step_id, scenario_version_id)"
+    ]
+  },
+  "simulation_answers": {
+    "group": "simulation",
+    "desc": "버전 고정 훈련 응답",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "session_id": "uuid NOT NULL",
+      "scenario_version_id": "uuid NOT NULL",
+      "step_id": "uuid NOT NULL",
+      "choice_id": "uuid NOT NULL",
+      "revision": "integer NOT NULL",
+      "awarded_points": "integer NOT NULL DEFAULT 0",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "FOREIGN KEY (session_id, scenario_version_id) REFERENCES simulation_sessions (id, scenario_version_id) ON DELETE CASCADE",
+      "FOREIGN KEY (choice_id, step_id, scenario_version_id) REFERENCES simulation_choices (id, step_id, scenario_version_id) ON DELETE RESTRICT",
+      "UNIQUE (session_id, revision)",
+      "CHECK (revision >= 0 AND awarded_points >= 0)"
+    ],
+    "idx": [
+      "(session_id, scenario_version_id)",
+      "(choice_id, step_id, scenario_version_id)"
+    ]
+  },
+  "simulation_results": {
+    "group": "simulation",
+    "desc": "완료 결과",
+    "cols": {
+      "session_id": "uuid PRIMARY KEY REFERENCES simulation_sessions(id) ON DELETE CASCADE",
+      "score": "integer NOT NULL",
+      "max_score": "integer NOT NULL",
+      "completed_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (max_score >= 0 AND score BETWEEN 0 AND max_score)"
+    ],
+    "idx": []
+  },
+  "ai_conversations": {
+    "group": "ai",
+    "desc": "동의한 교육 대화만 저장",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "title": "text",
+      "mode": "text NOT NULL DEFAULT 'education'",
+      "expires_at": "timestamptz NOT NULL",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (mode IN ('education', 'live'))",
+      "UNIQUE (id, user_id)",
+      "CHECK (expires_at > created_at)"
+    ],
+    "idx": [
+      "(user_id, updated_at DESC)",
+      "(expires_at)"
+    ]
+  },
+  "ai_messages": {
+    "group": "ai",
+    "desc": "마스킹된 교육 메시지",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "conversation_id": "uuid NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE",
+      "role": "text NOT NULL",
+      "body": "text NOT NULL",
+      "ordinal": "integer NOT NULL",
+      "model_version": "text",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (role IN ('user', 'assistant'))",
+      "UNIQUE (conversation_id, ordinal)",
+      "CHECK (ordinal >= 0)"
+    ],
+    "idx": []
+  },
+  "ai_citations": {
+    "group": "ai",
+    "desc": "메시지 출처/청크 고정",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "message_id": "uuid NOT NULL REFERENCES ai_messages(id) ON DELETE CASCADE",
+      "chunk_id": "uuid NOT NULL REFERENCES rag_chunks(id) ON DELETE RESTRICT",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "locator": "text NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (message_id, chunk_id, source_id, locator)"
+    ],
+    "idx": [
+      "(chunk_id)",
+      "(source_id)"
+    ]
+  },
+  "ai_tool_logs": {
+    "group": "ai",
+    "desc": "도구 결과 메타데이터만(원문/위치 금지)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "conversation_id": "uuid REFERENCES ai_conversations(id) ON DELETE CASCADE",
+      "request_id": "uuid NOT NULL",
+      "tool_name": "text NOT NULL",
+      "status": "text NOT NULL",
+      "duration_ms": "integer NOT NULL",
+      "error_code": "text",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (duration_ms >= 0)",
+      "CHECK (status IN ('ok', 'failed', 'denied', 'timeout'))"
+    ],
+    "idx": [
+      "(request_id)",
+      "(created_at)",
+      "(conversation_id)"
+    ]
+  },
+  "ai_checkpoints": {
+    "group": "ai",
+    "desc": "교육 대화 상태(긴급 상태는 Redis/메모리)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "conversation_id": "uuid NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE",
+      "revision": "integer NOT NULL",
+      "state": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "expires_at": "timestamptz NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (conversation_id, revision)",
+      "CHECK (revision >= 0 AND expires_at > created_at)"
+    ],
+    "idx": [
+      "(expires_at)"
+    ]
+  },
+  "regions": {
+    "group": "public_data",
+    "desc": "공식 행정구역 코드",
+    "cols": {
+      "code": "text PRIMARY KEY",
+      "name": "text NOT NULL",
+      "parent_code": "text REFERENCES regions(code)",
+      "active": "boolean NOT NULL DEFAULT true"
+    },
+    "cons": [
+      "CHECK (parent_code IS NULL OR parent_code <> code)"
+    ],
+    "idx": [
+      "(parent_code)"
+    ]
+  },
+  "aed_locations": {
+    "group": "public_data",
+    "desc": "공개 AED 시설",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "provider": "text NOT NULL",
+      "external_id": "text NOT NULL",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "observed_at": "timestamptz",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "name": "text NOT NULL",
+      "address": "text",
+      "region_code": "text REFERENCES regions(code)",
+      "latitude": "double precision NOT NULL",
+      "longitude": "double precision NOT NULL",
+      "availability": "text NOT NULL DEFAULT 'unknown'",
+      "opening_hours": "jsonb",
+      "manager_name": "text",
+      "access_note": "text",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (provider, external_id)",
+      "CHECK (latitude BETWEEN -90 AND 90)",
+      "CHECK (longitude BETWEEN -180 AND 180)",
+      "CHECK (availability IN ('available', 'unavailable', 'unknown'))",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(region_code)",
+      "(latitude, longitude)",
+      "(source_id)"
+    ]
+  },
+  "shelter_locations": {
+    "group": "public_data",
+    "desc": "재난 유형별 공개 대피시설",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "provider": "text NOT NULL",
+      "external_id": "text NOT NULL",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "observed_at": "timestamptz",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "name": "text NOT NULL",
+      "address": "text",
+      "region_code": "text REFERENCES regions(code)",
+      "latitude": "double precision NOT NULL",
+      "longitude": "double precision NOT NULL",
+      "availability": "text NOT NULL DEFAULT 'unknown'",
+      "shelter_type": "text NOT NULL",
+      "disaster_types": "text[] NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (provider, external_id)",
+      "CHECK (latitude BETWEEN -90 AND 90)",
+      "CHECK (longitude BETWEEN -180 AND 180)",
+      "CHECK (availability IN ('available', 'unavailable', 'unknown'))",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(region_code)",
+      "(latitude, longitude)",
+      "(source_id)"
+    ]
+  },
+  "disaster_alerts": {
+    "group": "public_data",
+    "desc": "공식 재난문자",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "provider": "text NOT NULL",
+      "external_id": "text NOT NULL",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "observed_at": "timestamptz",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "region_code": "text REFERENCES regions(code)",
+      "disaster_type": "text NOT NULL",
+      "body": "text NOT NULL",
+      "issued_at": "timestamptz NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (provider, external_id)",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(region_code, issued_at DESC)",
+      "(source_id)"
+    ]
+  },
+  "air_quality_stations": {
+    "group": "public_data",
+    "desc": "공식 측정소",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "provider": "text NOT NULL",
+      "external_id": "text NOT NULL",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "observed_at": "timestamptz",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "name": "text NOT NULL",
+      "region_code": "text REFERENCES regions(code)",
+      "latitude": "double precision NOT NULL",
+      "longitude": "double precision NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (provider, external_id)",
+      "CHECK (latitude BETWEEN -90 AND 90)",
+      "CHECK (longitude BETWEEN -180 AND 180)",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(region_code)",
+      "(source_id)"
+    ]
+  },
+  "air_quality_records": {
+    "group": "public_data",
+    "desc": "측정 농도·등급(경보와 분리)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "station_id": "uuid NOT NULL REFERENCES air_quality_stations(id) ON DELETE RESTRICT",
+      "measured_at": "timestamptz NOT NULL",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "pm10": "numeric(8,2)",
+      "pm25": "numeric(8,2)",
+      "pm10_grade": "smallint",
+      "pm25_grade": "smallint",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (station_id, measured_at)",
+      "CHECK (pm10 >= 0 AND pm25 >= 0)",
+      "CHECK (pm10_grade BETWEEN 1 AND 4 AND pm25_grade BETWEEN 1 AND 4)",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(station_id, measured_at DESC)"
+    ]
+  },
+  "air_quality_alerts": {
+    "group": "public_data",
+    "desc": "공식 주의보/경보 이력",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "provider": "text NOT NULL",
+      "external_id": "text NOT NULL",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "observed_at": "timestamptz",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "region_code": "text NOT NULL REFERENCES regions(code)",
+      "pollutant": "text NOT NULL",
+      "alert_level": "text NOT NULL",
+      "issued_at": "timestamptz NOT NULL",
+      "ended_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (provider, external_id)",
+      "CHECK (pollutant IN ('PM10', 'PM25'))",
+      "CHECK (alert_level IN ('advisory', 'warning'))",
+      "CHECK (ended_at IS NULL OR ended_at >= issued_at)",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(region_code, issued_at DESC)",
+      "(source_id)"
+    ]
+  },
+  "infection_news": {
+    "group": "public_data",
+    "desc": "감염병 공식 자료·보조 기사",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "provider": "text NOT NULL",
+      "external_id": "text NOT NULL",
+      "source_id": "uuid NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT",
+      "observed_at": "timestamptz",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "title": "text NOT NULL",
+      "canonical_url": "text NOT NULL UNIQUE",
+      "summary": "text",
+      "published_at": "timestamptz",
+      "is_official": "boolean NOT NULL DEFAULT false",
+      "body_hash": "bytea",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (provider, external_id)",
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(published_at DESC)",
+      "(source_id)"
+    ]
+  },
+  "api_cache": {
+    "group": "public_data",
+    "desc": "정규화 공개 데이터 캐시(정밀 사용자 좌표 금지)",
+    "cols": {
+      "cache_key": "text PRIMARY KEY",
+      "provider": "text NOT NULL",
+      "payload": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fetched_at": "timestamptz NOT NULL",
+      "expires_at": "timestamptz NOT NULL"
+    },
+    "cons": [
+      "CHECK (expires_at > fetched_at)"
+    ],
+    "idx": [
+      "(expires_at)"
+    ]
+  },
+  "card_news": {
+    "group": "public_data",
+    "desc": "카드뉴스 버전",
+    "cols": {
+      "id": "uuid PRIMARY KEY",
+      "kind": "text NOT NULL DEFAULT 'card_news'",
+      "publish_date": "date NOT NULL",
+      "slot": "smallint NOT NULL",
+      "body": "text NOT NULL",
+      "generation_model": "text"
+    },
+    "cons": [
+      "CHECK (kind='card_news')",
+      "FOREIGN KEY (id, kind) REFERENCES content_versions (id, kind) ON DELETE RESTRICT",
+      "CHECK (slot BETWEEN 1 AND 3)"
+    ],
+    "idx": [
+      "(publish_date, slot)",
+      "(id, kind)"
+    ]
+  },
+  "daily_card_slots": {
+    "group": "public_data",
+    "desc": "일자별 최대 3개 논리 카드 할당",
+    "cols": {
+      "publish_date": "date NOT NULL",
+      "slot": "smallint NOT NULL",
+      "content_id": "uuid NOT NULL REFERENCES contents(id) ON DELETE RESTRICT"
+    },
+    "cons": [
+      "PRIMARY KEY (publish_date, slot)",
+      "UNIQUE (content_id)",
+      "CHECK (slot BETWEEN 1 AND 3)"
+    ],
+    "idx": []
+  },
+  "idempotency_keys": {
+    "group": "operations",
+    "desc": "인증 사용자 멱등성 기록(응답 원문 금지)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "operation": "text NOT NULL",
+      "key_digest": "bytea NOT NULL",
+      "request_digest": "bytea NOT NULL",
+      "resource_id": "uuid",
+      "status": "text NOT NULL",
+      "expires_at": "timestamptz NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (user_id, operation, key_digest)",
+      "CHECK (status IN ('pending', 'completed', 'failed'))",
+      "CHECK (expires_at > created_at)"
+    ],
+    "idx": [
+      "(expires_at)"
+    ]
+  },
+  "jobs": {
+    "group": "operations",
+    "desc": "장기 작업 식별·상태(민감 payload 금지)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid REFERENCES users(id) ON DELETE CASCADE",
+      "kind": "text NOT NULL",
+      "request_id": "uuid NOT NULL",
+      "resource_id": "uuid",
+      "status": "text NOT NULL DEFAULT 'queued'",
+      "deadline": "timestamptz NOT NULL",
+      "result_ref": "uuid",
+      "error_code": "text",
+      "finished_at": "timestamptz",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (status IN ('queued', 'running', 'succeeded', 'failed', 'cancelled', 'expired'))",
+      "CHECK (deadline > created_at)"
+    ],
+    "idx": [
+      "(user_id, created_at DESC)",
+      "(status, deadline)"
+    ]
+  },
+  "outbox_events": {
+    "group": "operations",
+    "desc": "트랜잭션 작업 발행(참조만)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "job_id": "uuid NOT NULL REFERENCES jobs(id) ON DELETE CASCADE",
+      "event_type": "text NOT NULL",
+      "dedupe_key": "text NOT NULL UNIQUE",
+      "available_at": "timestamptz NOT NULL DEFAULT now()",
+      "published_at": "timestamptz",
+      "attempts": "integer NOT NULL DEFAULT 0",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (attempts >= 0)"
+    ],
+    "idx": [
+      "(available_at) WHERE published_at IS NULL",
+      "(job_id)"
+    ]
+  },
+  "scheduled_jobs": {
+    "group": "operations",
+    "desc": "예약 실행 중복 방지",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "job_name": "text NOT NULL",
+      "scheduled_for": "timestamptz NOT NULL",
+      "status": "text NOT NULL",
+      "finished_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "UNIQUE (job_name, scheduled_for)",
+      "CHECK (status IN ('running', 'succeeded', 'failed'))"
+    ],
+    "idx": [
+      "(created_at)"
+    ]
+  },
+  "integration_status": {
+    "group": "operations",
+    "desc": "외부 연동 상태",
+    "cols": {
+      "provider": "text PRIMARY KEY",
+      "status": "text NOT NULL",
+      "last_success_at": "timestamptz",
+      "last_attempt_at": "timestamptz",
+      "error_code": "text",
+      "updated_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (status IN ('unknown', 'ok', 'degraded', 'unavailable'))"
+    ],
+    "idx": []
+  },
+  "system_events": {
+    "group": "operations",
+    "desc": "운영 메타데이터 이벤트",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "request_id": "uuid",
+      "severity": "text NOT NULL",
+      "event_code": "text NOT NULL",
+      "duration_ms": "integer",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (severity IN ('info', 'warning', 'error'))",
+      "CHECK (duration_ms IS NULL OR duration_ms >= 0)"
+    ],
+    "idx": [
+      "(created_at)",
+      "(request_id)"
+    ]
+  },
+  "audit_logs": {
+    "group": "operations",
+    "desc": "관리자 감사(원문·비밀 금지)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "actor_id": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "action": "text NOT NULL",
+      "target_type": "text NOT NULL",
+      "target_id": "uuid",
+      "outcome": "text NOT NULL",
+      "request_id": "uuid NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (outcome IN ('success', 'denied', 'failure'))"
+    ],
+    "idx": [
+      "(created_at)",
+      "(actor_id, created_at DESC)"
+    ]
+  },
+  "app_versions": {
+    "group": "operations",
+    "desc": "Android 배포 버전 정보",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "version_code": "integer NOT NULL UNIQUE",
+      "version_name": "text NOT NULL",
+      "min_supported_code": "integer NOT NULL",
+      "download_url": "text NOT NULL",
+      "sha256": "bytea NOT NULL",
+      "status": "text NOT NULL DEFAULT 'draft'",
+      "released_at": "timestamptz",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (version_code >= min_supported_code AND min_supported_code > 0)",
+      "CHECK (octet_length(sha256)=32)",
+      "CHECK (status IN ('draft', 'released', 'withdrawn'))"
+    ],
+    "idx": []
+  },
+  "notification_tokens": {
+    "group": "operations",
+    "desc": "선택적 알림용 암호화 토큰",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "token_ciphertext": "bytea NOT NULL",
+      "token_digest": "bytea NOT NULL UNIQUE",
+      "revoked_at": "timestamptz",
+      "last_seen_at": "timestamptz NOT NULL DEFAULT now()",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [],
+    "idx": [
+      "(user_id)"
+    ]
+  },
+  "notification_history": {
+    "group": "operations",
+    "desc": "알림 발송 결과(본문 없음)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "token_id": "uuid NOT NULL REFERENCES notification_tokens(id) ON DELETE CASCADE",
+      "event_code": "text NOT NULL",
+      "status": "text NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (status IN ('sent', 'failed', 'skipped'))"
+    ],
+    "idx": [
+      "(created_at)",
+      "(token_id)"
+    ]
+  },
+  "deletion_requests": {
+    "group": "operations",
+    "desc": "삭제 요청 처리 상태(계정 제거 후 최소 참조)",
+    "cols": {
+      "id": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "user_id": "uuid REFERENCES users(id) ON DELETE SET NULL",
+      "subject_digest": "bytea NOT NULL",
+      "status": "text NOT NULL",
+      "completed_at": "timestamptz",
+      "expires_at": "timestamptz NOT NULL",
+      "created_at": "timestamptz NOT NULL DEFAULT now()"
+    },
+    "cons": [
+      "CHECK (status IN ('pending', 'running', 'completed', 'failed'))",
+      "CHECK (expires_at > created_at)"
+    ],
+    "idx": [
+      "(status, created_at)",
+      "(expires_at)",
+      "(user_id)"
+    ]
+  }
+}

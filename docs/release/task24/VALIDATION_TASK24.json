@@ -1,0 +1,315 @@
+{
+  "stage": "TASK-24",
+  "status": "PARTIAL",
+  "release_decision": "NO_GO",
+  "input_archive": "SkyLibrary_New_TASK23.zip",
+  "input_sha256": "01bbf784effc56d8df83600926dc5e048f15256089eae1c09780c33a70edb69d",
+  "files": {
+    "input": 634,
+    "unchanged": 623,
+    "modified": 11,
+    "added": 53,
+    "total": 687
+  },
+  "modified_files": [
+    "README.md",
+    "backend/app/agent/runtime.py",
+    "backend/app/api/admin_router.py",
+    "backend/app/repositories/learning.py",
+    "backend/app/services/admin_content.py",
+    "backend/app/services/learning.py",
+    "backend/tests/test_task08_learning.py",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/REQUIREMENTS_MATRIX.csv",
+    "scripts/task08_fixture.py",
+    "scripts/verify_task08_db.py"
+  ],
+  "added_files": [
+    "backend/tests/test_task24_read_rights.py",
+    "docs/TASK24_REPORT.md",
+    "docs/release/task24/RELEASE_GATE_TASK24.csv",
+    "docs/release/task24/RELEASE_GATE_TASK24.md",
+    "docs/release/task24/REMAINING_TASK24.md",
+    "docs/release/task24/TASK24_INSTALL_OPERATIONS.md",
+    "docs/release/task24/TASK24_RUNTIME_ROUTES.csv",
+    "docs/release/task24/VALIDATION_TASK24.json",
+    "docs/release/task24/logs/android_build.exit",
+    "docs/release/task24/logs/android_build.log",
+    "docs/release/task24/logs/backup.exit",
+    "docs/release/task24/logs/backup.log",
+    "docs/release/task24/logs/candidate_install.exit",
+    "docs/release/task24/logs/candidate_install.log",
+    "docs/release/task24/logs/clean_install.exit",
+    "docs/release/task24/logs/clean_install.log",
+    "docs/release/task24/logs/content.exit",
+    "docs/release/task24/logs/content.log",
+    "docs/release/task24/logs/contract.exit",
+    "docs/release/task24/logs/contract.log",
+    "docs/release/task24/logs/diagnostic_venv.log",
+    "docs/release/task24/logs/docker_version.exit",
+    "docs/release/task24/logs/docker_version.log",
+    "docs/release/task24/logs/environment.json",
+    "docs/release/task24/logs/jvm13.exit",
+    "docs/release/task24/logs/jvm13.log",
+    "docs/release/task24/logs/jvm15.exit",
+    "docs/release/task24/logs/jvm15.log",
+    "docs/release/task24/logs/jvm17.exit",
+    "docs/release/task24/logs/jvm17.log",
+    "docs/release/task24/logs/jvm20.exit",
+    "docs/release/task24/logs/jvm20.log",
+    "docs/release/task24/logs/load.exit",
+    "docs/release/task24/logs/load.log",
+    "docs/release/task24/logs/migration.exit",
+    "docs/release/task24/logs/migration.log",
+    "docs/release/task24/logs/network_probes.json",
+    "docs/release/task24/logs/pip_check.exit",
+    "docs/release/task24/logs/pip_check.log",
+    "docs/release/task24/logs/preflight.exit",
+    "docs/release/task24/logs/preflight.log",
+    "docs/release/task24/logs/pytest_baseline.exit",
+    "docs/release/task24/logs/pytest_baseline.log",
+    "docs/release/task24/logs/pytest_final.exit",
+    "docs/release/task24/logs/pytest_final.log",
+    "docs/release/task24/logs/pytest_first.log",
+    "docs/release/task24/logs/python312.exit",
+    "docs/release/task24/logs/python312.log",
+    "docs/release/task24/logs/static_checks.json",
+    "docs/release/task24/logs/syntax.exit",
+    "docs/release/task24/logs/syntax.log",
+    "docs/release/task24/logs/tls.exit",
+    "docs/release/task24/logs/tls.log"
+  ],
+  "requirements": {
+    "PARTIAL": 111,
+    "IMPLEMENTED": 4,
+    "MISSING": 4,
+    "VERIFIED": 0,
+    "total": 119,
+    "completion_conditions_verified": 0
+  },
+  "actual": {
+    "baseline_passed": 275,
+    "passed": 283,
+    "skipped": 1,
+    "failed": 0,
+    "new_passed": 8,
+    "api_contract_checks": 18,
+    "registered_operations": 135,
+    "function_tools": 12,
+    "jvm_checks": 67,
+    "kotlin_syntax_files": 21,
+    "tls_checks": 12,
+    "http_load": {
+      "requests": 120,
+      "concurrency": 8,
+      "health": 60,
+      "guest_fallback": 60,
+      "failures": 0,
+      "elapsed_s": 0.137,
+      "median_ms": 7.68,
+      "p95_ms_nearest_rank": 14.63,
+      "scope": "local loopback only; no DB, AI, TLS or target production capacity"
+    },
+    "backup": {
+      "gpg_encrypt_decrypt": true,
+      "archive_sha256_verified": true,
+      "safe_file_extraction": true,
+      "postgres_dump_restore_tested": false
+    },
+    "offline_migration_head": "0006_privacy_runtime",
+    "actual_postgresql": false,
+    "content_audit": {
+      "source_audit_rows": 43,
+      "new_video_candidates": 6,
+      "video_candidates": 18,
+      "embed_reference_count": 8,
+      "grade_area_listing_count": 35,
+      "grade_area_with_video": 18,
+      "grade_area_with_any_candidate": 18,
+      "content_review_rows": 13,
+      "emergency_review_rows": 15,
+      "approved": 0,
+      "publication": "UNPUBLISHED"
+    },
+    "dns_attempts": 12,
+    "dns_resolved": 0,
+    "static_checks": {
+      "py": {
+        "files": 148,
+        "errors": []
+      },
+      "json": {
+        "files": 68,
+        "errors": [
+          {
+            "path": "docs/integration/task23/logs/tls.json",
+            "type": "JSONDecodeError"
+          }
+        ]
+      },
+      "xml": {
+        "files": 3,
+        "errors": []
+      },
+      "yml": {
+        "files": 13,
+        "errors": []
+      },
+      "yaml": {
+        "files": 1,
+        "errors": []
+      },
+      "sh": {
+        "files": 12,
+        "errors": []
+      }
+    }
+  },
+  "environment": {
+    "scope": "local inventory only; present tools do not imply running services",
+    "platform": "Linux",
+    "python": "3.13.5",
+    "python312": false,
+    "venv": true,
+    "java": {
+      "status": "OK",
+      "exit_code": 0,
+      "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n"
+    },
+    "java17": false,
+    "gradle": {
+      "status": "MISSING"
+    },
+    "gradle89": false,
+    "android_sdk": [],
+    "tools": {
+      "docker": false,
+      "psql": false,
+      "postgres": false,
+      "redis-server": false,
+      "ollama": false,
+      "gradle": false,
+      "sdkmanager": false,
+      "adb": false,
+      "apksigner": false,
+      "aapt2": false,
+      "java": true,
+      "kotlinc": true,
+      "nginx": true,
+      "gpg": true,
+      "pip-audit": false,
+      "trivy": false,
+      "bandit": false,
+      "syft": false
+    },
+    "packages": {
+      "PyJWT": "2.13.0",
+      "cryptography": "46.0.4",
+      "pypdf": "5.9.0",
+      "fastapi": "0.128.2",
+      "sqlalchemy": "2.0.50",
+      "psycopg": null,
+      "pgvector": null,
+      "redis": null,
+      "celery": null,
+      "APScheduler": null,
+      "langgraph": null
+    },
+    "docker_compose": {
+      "status": "MISSING"
+    },
+    "release_decision": "NO_GO",
+    "production_authorized": false
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "requirement": "Python 3.12 및 고정 의존성 clean 설치",
+      "status": "BLOCKED",
+      "evidence": "python3.12 없음; 3.13 진단 venv 설치 실패"
+    },
+    {
+      "id": "G02",
+      "requirement": "CVE 및 컨테이너 SBOM·독립 보안 검증",
+      "status": "NOT_RUN",
+      "evidence": "pip-audit/Trivy/Syft/Bandit 없음; 전체 검증 미완료"
+    },
+    {
+      "id": "G03",
+      "requirement": "PG16·pgvector·권한·경쟁·복구",
+      "status": "BLOCKED",
+      "evidence": "Docker/PG 없음; 오프라인 SQL 및 합성 백업만"
+    },
+    {
+      "id": "G04",
+      "requirement": "Redis·Celery·APScheduler·Ollama·LangGraph",
+      "status": "BLOCKED",
+      "evidence": "실행 환경 없음; LangGraph 검사 1 skip"
+    },
+    {
+      "id": "G05",
+      "requirement": "중앙 HTTPS·실제 외부 API·SMTP",
+      "status": "BLOCKED",
+      "evidence": "서버/도메인/실제 인증키 미확보; 로컬 TLS만"
+    },
+    {
+      "id": "G06",
+      "requirement": "Android JDK17/Gradle8.9/SDK35 전체 컴파일·lint",
+      "status": "BLOCKED",
+      "evidence": "Java21만; gradle 명령 없음; JVM 검사만"
+    },
+    {
+      "id": "G07",
+      "requirement": "Debug APK 설치·갤럭시 Wi-Fi/LTE/5G",
+      "status": "BLOCKED",
+      "evidence": "APK/ADB/실기기/중앙 서버 없음"
+    },
+    {
+      "id": "G08",
+      "requirement": "공식 원본·학년분류·재생 및 실제 이용권",
+      "status": "BLOCKED",
+      "evidence": "실제 확보 및 승인 0; 후보 목록만"
+    },
+    {
+      "id": "G09",
+      "requirement": "독립 전문가 검수 및 교육 Hit@5≥90%",
+      "status": "NOT_RUN",
+      "evidence": "검수 평가셋/실제 임베딩 없음; 수치 null"
+    },
+    {
+      "id": "G10",
+      "requirement": "긴급 위험 행동 및 필수 신고 누락 각각 0건",
+      "status": "NOT_RUN",
+      "evidence": "실제 평가 사례 0; 수치 null"
+    },
+    {
+      "id": "G11",
+      "requirement": "미성년자 개인정보 법적 조건 및 운영 승인",
+      "status": "BLOCKED",
+      "evidence": "증빙 없음; 공개 제한 유지"
+    },
+    {
+      "id": "G12",
+      "requirement": "잔여 기능·접근성·전체 통합·운영 부하",
+      "status": "INCOMPLETE",
+      "evidence": "추가 코드 및 실환경 검증 필요"
+    },
+    {
+      "id": "G13",
+      "requirement": "Release APK·실제 서명·HTTPS 배포·업데이트·회수",
+      "status": "BLOCKED",
+      "evidence": "선행 조건 미충족; Release 비활성; APK 0"
+    }
+  ],
+  "production_authorized": false,
+  "release_variant_enabled": false,
+  "apk_files_created": 0,
+  "official_original_files": 0,
+  "official_rights_verified": 0,
+  "approved_content": 0,
+  "actual_embeddings": 0,
+  "official_evaluation_cases": 0,
+  "education_hit_at_5": null,
+  "emergency_dangerous_actions": null,
+  "emergency_missing_required_call": null
+}

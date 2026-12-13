@@ -1,0 +1,154 @@
+{
+  "task": "TASK-13",
+  "status": "PARTIAL",
+  "python": "3.13.5",
+  "backend_pytest": {
+    "passed": 160,
+    "skipped": 1,
+    "failed": 0,
+    "new": 32,
+    "scope": "local unit, synthetic/mocked, TestClient; no real PostgreSQL/Redis"
+  },
+  "api_contract": {
+    "passed": 18,
+    "total": 18,
+    "registered": 72,
+    "designed": 135,
+    "tools": 12
+  },
+  "jvm": {
+    "passed": 20,
+    "actual_result": "20 JVM checks passed (real ECDSA verification of Python signature; synthetic protocol)",
+    "scope": "pure JVM crypto and synthetic state machine, not Android build"
+  },
+  "http": [
+    {
+      "method": "GET",
+      "path": "health",
+      "actual_status": 200,
+      "expected_status": 200,
+      "data": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "ready",
+      "actual_status": 503,
+      "expected_status": 503,
+      "data": null
+    },
+    {
+      "method": "GET",
+      "path": "emergency/scenarios",
+      "actual_status": 200,
+      "expected_status": 200,
+      "data": {
+        "items": [],
+        "next_cursor": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "emergency/scenarios/da98ff93-b32b-4d4e-8a31-6bc04948a832",
+      "actual_status": 404,
+      "expected_status": 404,
+      "data": null
+    },
+    {
+      "method": "GET",
+      "path": "emergency/offline-version",
+      "actual_status": 200,
+      "expected_status": 200,
+      "data": {
+        "manifest": null,
+        "revoked_bundle_nos": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "emergency/offline-bundle",
+      "actual_status": 404,
+      "expected_status": 404,
+      "data": null
+    },
+    {
+      "method": "POST",
+      "path": "emergency/analyze",
+      "actual_status": 200,
+      "expected_status": 200,
+      "data": {
+        "mode": "fallback",
+        "session_token": null,
+        "scenario_id": null,
+        "protocol_version_id": null,
+        "step_id": null,
+        "approved_text": null,
+        "question": null,
+        "actions": [
+          "dial_119",
+          "dial_112",
+          "seek_adult"
+        ],
+        "sources": [],
+        "revision": 0,
+        "terminal": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "emergency/respond",
+      "actual_status": 200,
+      "expected_status": 200,
+      "data": {
+        "mode": "fallback",
+        "session_token": null,
+        "scenario_id": null,
+        "protocol_version_id": null,
+        "step_id": null,
+        "approved_text": null,
+        "question": null,
+        "actions": [
+          "dial_119",
+          "dial_112",
+          "seek_adult"
+        ],
+        "sources": [],
+        "revision": 0,
+        "terminal": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "locations/aed?region_code=11",
+      "actual_status": 403,
+      "expected_status": 403,
+      "data": null
+    },
+    {
+      "method": "GET",
+      "path": "disasters?region_code=11",
+      "actual_status": 403,
+      "expected_status": 403,
+      "data": null
+    }
+  ],
+  "approved_protocols_in_package": 0,
+  "bundles_in_package": 0,
+  "public_content": 0,
+  "not_tested": [
+    "PostgreSQL issuance, locks, real approval and Redis concurrency",
+    "actual Android Gradle/SDK build, Room, WorkManager, JSON parser, device UI/Intent",
+    "Docker and Nginx actual runtime",
+    "official original documents, rights and expert review",
+    "provider live data, region mapping and map SDK",
+    "offline revocation lag/operational key rotation and restoration",
+    "real emergency recall/safety/latency and accessibility",
+    "operational privacy and security"
+  ],
+  "requirements": {
+    "PARTIAL": 89,
+    "IMPLEMENTED": 4,
+    "MISSING": 26
+  }
+}

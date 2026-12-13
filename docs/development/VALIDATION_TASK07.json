@@ -1,0 +1,73 @@
+{
+  "scope": "Executed local Python 3.13 tests and static checks. SQLite/test doubles are not PostgreSQL or real SMTP.",
+  "pytest": {
+    "passed": 24,
+    "failed": 0,
+    "task07_new": 9
+  },
+  "api_contract": {
+    "passed": 18,
+    "failed": 0
+  },
+  "route_parity": 28,
+  "auth_aux_tables": 4,
+  "business_tables": 79,
+  "offline_alembic": "PASS",
+  "postgresql_ddl_compile": "PASS",
+  "python_ast_yaml": "PASS",
+  "requirements_preserved": 119,
+  "status_counts": {
+    "PARTIAL": 29,
+    "IMPLEMENTED": 4,
+    "MISSING": 86
+  },
+  "not_tested": [
+    "actual PostgreSQL migration and locks/concurrency",
+    "psycopg and pgvector integration",
+    "real SMTP and mail delivery",
+    "Docker Compose execution",
+    "Windows script execution",
+    "remote GitHub Actions",
+    "production legal privacy approval and security audit",
+    "full deletion/export and backup handling"
+  ],
+  "baseline_files": 158,
+  "baseline_changed": [
+    ".env.example",
+    ".github/workflows/ci.yml",
+    "README.md",
+    "backend/Dockerfile",
+    "backend/alembic/env.py",
+    "backend/app/core/access.py",
+    "backend/app/core/config.py",
+    "backend/app/core/db.py",
+    "backend/app/core/errors.py",
+    "backend/app/main.py",
+    "backend/requirements.txt",
+    "backend/tests/test_foundation.py",
+    "backend/tests/test_task06.py",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/REQUIREMENTS_MATRIX.csv",
+    "scripts/init_env.py"
+  ],
+  "baseline_unchanged": 142,
+  "new_files": [
+    "backend/alembic/versions/0003_auth_runtime.py",
+    "backend/app/api/auth_router.py",
+    "backend/app/core/auth_crypto.py",
+    "backend/app/models/auth_runtime.py",
+    "backend/app/services/auth.py",
+    "backend/app/services/auth_mail.py",
+    "backend/tests/test_task07_auth.py",
+    "docker-compose.auth-test.yml",
+    "docs/TASK07_REPORT.md",
+    "docs/development/AUTH_SCHEMA_TASK07.md",
+    "docs/development/TASK07_AUTH.md",
+    "docs/development/TASK07_OFFLINE_MIGRATION.sql",
+    "docs/development/TASK07_RUNTIME_ROUTES.csv",
+    "docs/development/VALIDATION_TASK07.json",
+    "scripts/auth_test_admin.py",
+    "scripts/verify_task07_db.py"
+  ],
+  "archive_integrity": "PASS after zip test"
+}

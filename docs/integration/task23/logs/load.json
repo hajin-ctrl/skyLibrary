@@ -1,0 +1,1 @@
+{"requests": 120, "concurrency": 8, "health": 60, "guest_fallback": 60, "failures": 0, "elapsed_s": 0.286, "median_ms": 13.02, "p95_ms_nearest_rank": 52.75, "scope": "local loopback only; no DB, AI, TLS or target production capacity"}

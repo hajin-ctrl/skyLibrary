@@ -1,0 +1,56 @@
+{
+  "scope": "local inventory only; present tools do not imply running services",
+  "platform": "Linux",
+  "python": "3.13.5",
+  "python312": false,
+  "venv": true,
+  "java": {
+    "status": "OK",
+    "exit_code": 0,
+    "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n"
+  },
+  "java17": false,
+  "gradle": {
+    "status": "MISSING"
+  },
+  "gradle89": false,
+  "android_sdk": [],
+  "tools": {
+    "docker": false,
+    "psql": false,
+    "postgres": false,
+    "redis-server": false,
+    "ollama": false,
+    "gradle": false,
+    "sdkmanager": false,
+    "adb": false,
+    "apksigner": false,
+    "aapt2": false,
+    "java": true,
+    "kotlinc": true,
+    "nginx": true,
+    "gpg": true,
+    "pip-audit": false,
+    "trivy": false,
+    "bandit": false,
+    "syft": false
+  },
+  "packages": {
+    "PyJWT": "2.13.0",
+    "cryptography": "46.0.4",
+    "pypdf": "5.9.0",
+    "fastapi": "0.128.2",
+    "sqlalchemy": "2.0.50",
+    "psycopg": null,
+    "pgvector": null,
+    "redis": null,
+    "celery": null,
+    "APScheduler": null,
+    "langgraph": null
+  },
+  "docker_compose": {
+    "status": "MISSING"
+  },
+  "release_decision": "NO_GO",
+  "production_authorized": false
+}

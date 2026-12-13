@@ -1,0 +1,56 @@
+{
+  "decision": "NO_GO",
+  "scope": "inventory only; no signed operational authorization, no network, no secret values",
+  "python": "3.13.5",
+  "tools": {
+    "docker": false,
+    "psql": false,
+    "postgres": false,
+    "redis-server": false,
+    "ollama": false,
+    "gradle": false,
+    "sdkmanager": false,
+    "adb": false,
+    "apksigner": false,
+    "aapt2": false,
+    "java": true,
+    "kotlinc": true,
+    "nginx": true,
+    "gpg": true,
+    "pip-audit": false,
+    "trivy": false,
+    "bandit": false,
+    "syft": false
+  },
+  "modules": {
+    "psycopg": false,
+    "pgvector": false,
+    "redis": false,
+    "celery": false,
+    "apscheduler": false,
+    "langgraph": false
+  },
+  "sdk": [],
+  "candidate_pins": {
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1",
+    "pypdf": "7.3.1"
+  },
+  "installed": {
+    "PyJWT": "2.13.0",
+    "cryptography": "46.0.4",
+    "pypdf": "5.9.0"
+  },
+  "pin_match": false,
+  "requirement_count": 119,
+  "status_counts": {
+    "MISSING": 4,
+    "PARTIAL": 111,
+    "IMPLEMENTED": 4,
+    "VERIFIED": 0
+  },
+  "full_requirements_verified": 0,
+  "apk_files": 0,
+  "production_authorized": false,
+  "release_variant_authorized": false
+}

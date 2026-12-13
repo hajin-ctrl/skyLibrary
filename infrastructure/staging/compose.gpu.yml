@@ -1,0 +1,10 @@
+# Optional NVIDIA runtime; requires verified driver + container toolkit.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -1,0 +1,301 @@
+{
+  "warning": "합성 계약 예제이며 실제 사용자, API 응답, 승인 콘텐츠가 아님.",
+  "examples": [
+    {
+      "operation_id": "register",
+      "request_model": "RegisterIn",
+      "request": {
+        "username": "sample_student",
+        "display_name": "테스트 사용자",
+        "email": "student@example.invalid",
+        "password": "Sample!Pass9",
+        "password_confirmation": "Sample!Pass9",
+        "verification_grant": "example-only",
+        "consents": [
+          {
+            "policy_version_id": "00000000-0000-4000-8000-000000000002",
+            "decision": "accepted"
+          }
+        ]
+      },
+      "response_model": "SuccessUser",
+      "response": {
+        "success": true,
+        "data": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "username": "sample_student",
+          "display_name": "테스트 사용자",
+          "email": "student@example.invalid",
+          "roles": [
+            "USER"
+          ],
+          "status": "active",
+          "created_at": "2026-12-12T00:00:00Z"
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 201
+    },
+    {
+      "operation_id": "login",
+      "request_model": "LoginIn",
+      "request": {
+        "username": "sample_student",
+        "password": "Sample!Pass9"
+      },
+      "response_model": "SuccessLoginResult",
+      "response": {
+        "success": true,
+        "data": {
+          "tokens": {
+            "access_token": "example-only",
+            "refresh_token": "example-only",
+            "expires_in": 900
+          }
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "operation_id": "progress_write",
+      "request_model": "ProgressIn",
+      "request": {
+        "video_version_id": "00000000-0000-4000-8000-000000000002",
+        "position_seconds": 60,
+        "watched_delta_seconds": 10,
+        "revision": 2,
+        "event_type": "heartbeat"
+      },
+      "response_model": "SuccessProgress",
+      "response": {
+        "success": true,
+        "data": {
+          "video_version_id": "00000000-0000-4000-8000-000000000002",
+          "position_seconds": 60,
+          "verified_watch_seconds": 50,
+          "progress_percent": 25,
+          "status": "in_progress",
+          "revision": 3,
+          "completed_at": null,
+          "updated_at": "2026-12-12T00:00:00Z"
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "operation_id": "quiz_start",
+      "request_model": "QuizStartIn",
+      "request": {
+        "quiz_version_id": "00000000-0000-4000-8000-000000000002"
+      },
+      "response_model": "SuccessQuizAttempt",
+      "response": {
+        "success": true,
+        "data": {
+          "result_id": "00000000-0000-4000-8000-000000000001",
+          "quiz_version_id": "00000000-0000-4000-8000-000000000002",
+          "revision": 0,
+          "status": "started"
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 201
+    },
+    {
+      "operation_id": "ai_chat",
+      "request_model": "ChatIn",
+      "request": {
+        "message": "안전교육 자료를 알려줘",
+        "grade_code": "E56"
+      },
+      "response_model": "SuccessAIJob",
+      "response": {
+        "success": true,
+        "data": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "kind": "ai_chat",
+          "status": "queued",
+          "deadline": "2026-12-12T00:00:30Z"
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 202
+    },
+    {
+      "operation_id": "ai_chat",
+      "request_model": "ChatIn",
+      "request": {
+        "message": "긴급 상황이에요"
+      },
+      "response_model": "SuccessChatResult",
+      "response": {
+        "success": true,
+        "data": {
+          "mode": "emergency_redirect",
+          "answer": null,
+          "actions": [
+            "dial_119",
+            "seek_adult"
+          ],
+          "revision": 0
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "operation_id": "emergency_analyze",
+      "request_model": "EmergencyAnalyzeIn",
+      "request": {
+        "message": "도움이 필요해요"
+      },
+      "response_model": "SuccessEmergencyResult",
+      "response": {
+        "success": true,
+        "data": {
+          "mode": "fallback",
+          "actions": [
+            "dial_119",
+            "seek_adult"
+          ],
+          "terminal": true
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "operation_id": "aed_search",
+      "request_model": "LocationSearch",
+      "request": {
+        "region_code": "SAMPLE",
+        "radius_m": 3000,
+        "limit": 10
+      },
+      "response_model": "SuccessLiveAED",
+      "response": {
+        "success": true,
+        "data": {
+          "items": null,
+          "status": {
+            "freshness": "unavailable",
+            "fetched_at": null,
+            "expires_at": null,
+            "observed_at": null,
+            "source": null
+          }
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "operation_id": "air_quality",
+      "request_model": null,
+      "request": null,
+      "response_model": "SuccessAirQuality",
+      "response": {
+        "success": true,
+        "data": {
+          "measurement": null,
+          "alerts": null,
+          "measurement_status": {
+            "freshness": "unavailable",
+            "fetched_at": null,
+            "expires_at": null,
+            "observed_at": null,
+            "source": null
+          },
+          "alert_status": {
+            "freshness": "unavailable",
+            "fetched_at": null,
+            "expires_at": null,
+            "observed_at": null,
+            "source": null
+          }
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "operation_id": "content_review",
+      "request_model": "ReviewIn",
+      "request": {
+        "version_id": "00000000-0000-4000-8000-000000000002",
+        "reviewed_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "rejected",
+        "review_note": "합성 예시: 검수 미완료"
+      },
+      "response_model": "SuccessReview",
+      "response": {
+        "success": true,
+        "data": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "version_id": "00000000-0000-4000-8000-000000000002",
+          "decision": "rejected",
+          "reviewed_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "created_at": "2026-12-12T00:00:00Z"
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "updated_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "status": 201
+    },
+    {
+      "operation_id": "progress_write",
+      "request_model": "ProgressIn",
+      "request": {
+        "video_version_id": "00000000-0000-4000-8000-000000000002",
+        "position_seconds": 60,
+        "watched_delta_seconds": 10,
+        "revision": 1,
+        "event_type": "heartbeat"
+      },
+      "response_model": "ErrorResponse",
+      "response": {
+        "success": false,
+        "error": {
+          "code": "REVISION_CONFLICT",
+          "message": "최신 기록을 다시 조회하세요.",
+          "retryable": false
+        },
+        "meta": {
+          "request_id": "00000000-0000-4000-8000-000000000001"
+        }
+      },
+      "status": 409
+    }
+  ]
+}

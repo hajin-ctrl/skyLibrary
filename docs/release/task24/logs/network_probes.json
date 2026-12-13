@@ -1,0 +1,74 @@
+[
+  {
+    "host": "pypi.org",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "files.pythonhosted.org",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "services.gradle.org",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "dl.google.com",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "developer.android.com",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "download.docker.com",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "apt.postgresql.org",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "ollama.com",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "www.schoolsafe24.or.kr",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "rltdbvdau.toastcdn.net",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "www.data.go.kr",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  },
+  {
+    "host": "www.youtube.com",
+    "dns_resolved": false,
+    "status": "timeout",
+    "scope": "DNS only"
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "stage": "TASK-06",
+  "python": "3.13.5",
+  "installed_versions": {
+    "SQLAlchemy": "2.0.50",
+    "alembic": "1.18.4",
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "pytest": "9.0.2",
+    "httpx": "0.28.1"
+  },
+  "requirements": {
+    "total": 119,
+    "code_status": {
+      "MISSING": 98,
+      "PARTIAL": 20,
+      "IMPLEMENTED": 1
+    },
+    "whole_feature_verified": 0,
+    "public": 0,
+    "changes": {
+      "DB-04": {
+        "before": "MISSING",
+        "after": "IMPLEMENTED"
+      },
+      "DB-05": {
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      "AUTH-02": {
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      "EDU-01": {
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      "RAG-06": {
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      "RAG-08": {
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      "SEC-04": {
+        "before": "MISSING",
+        "after": "PARTIAL"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "pytest backend/tests",
+      "status": "PASS",
+      "count": 15,
+      "scope": "static ORM/DDL, SQLite transaction unit, HTTP TestClient and dependency doubles; not PostgreSQL"
+    },
+    {
+      "name": "API contract validator",
+      "status": "PASS",
+      "count": 18,
+      "scope": "existing API design, not implemented routes"
+    },
+    {
+      "name": "ORM metadata",
+      "status": "PASS",
+      "tables": 79,
+      "columns": 576,
+      "foreign_keys": 111,
+      "indexes": 134,
+      "mappers": 79
+    },
+    {
+      "name": "Alembic offline upgrade SQL",
+      "status": "PASS",
+      "head": "0002_business_schema",
+      "scope": "compiled SQL only"
+    },
+    {
+      "name": "Live local Uvicorn HTTP",
+      "status": "PASS",
+      "responses": {
+        "health": 200,
+        "ready_without_db": 503,
+        "grades_without_db": 503,
+        "unimplemented_videos": 404
+      }
+    },
+    {
+      "name": "Python AST / compose and CI YAML parse",
+      "status": "PASS"
+    },
+    {
+      "name": "PostgreSQL/pgvector actual migration and probe",
+      "status": "NOT_TESTED",
+      "reason": "docker, psql, postgres, initdb, psycopg and pgvector not available; pip install attempt could not resolve pgvector"
+    },
+    {
+      "name": "Windows, Docker, CI remote, actual AI/Android/public service",
+      "status": "NOT_TESTED"
+    }
+  ],
+  "notes": [
+    "No official content or users seeded.",
+    "DB-ready is not full service-ready.",
+    "Fallback vector type is offline DDL only; bind/result rejected.",
+    "No actual JWT or DB role separation yet.",
+    "Prior contract check emits RefResolver deprecation warning."
+  ],
+  "package": {
+    "previous_files": 136,
+    "unchanged_files": 124,
+    "changed_files": [
+      ".github/workflows/ci.yml",
+      "README.md",
+      "backend/Dockerfile",
+      "backend/alembic/env.py",
+      "backend/app/core/config.py",
+      "backend/app/core/db.py",
+      "backend/app/main.py",
+      "backend/tests/test_foundation.py",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv",
+      "docs/development/SETUP.md",
+      "scripts/probe_dependencies.py"
+    ],
+    "new_files": 22,
+    "total_files": 158,
+    "design_and_contracts_preserved": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "400": [
+    "BAD_REQUEST",
+    "INVALID_TRANSITION"
+  ],
+  "401": [
+    "AUTH_REQUIRED",
+    "INVALID_CREDENTIALS",
+    "INVALID_TOKEN",
+    "TOKEN_EXPIRED",
+    "MFA_REQUIRED"
+  ],
+  "403": [
+    "FORBIDDEN",
+    "POLICY_BLOCKED",
+    "MFA_REQUIRED"
+  ],
+  "404": [
+    "NOT_FOUND",
+    "NOT_PUBLISHED"
+  ],
+  "409": [
+    "REVISION_CONFLICT",
+    "IDEMPOTENCY_CONFLICT",
+    "DUPLICATE_ACCOUNT",
+    "CONTENT_REVOKED",
+    "SESSION_EXPIRED",
+    "INVALID_STATE"
+  ],
+  "413": [
+    "PAYLOAD_TOO_LARGE"
+  ],
+  "422": [
+    "VALIDATION_ERROR"
+  ],
+  "429": [
+    "RATE_LIMITED",
+    "QUEUE_FULL"
+  ],
+  "500": [
+    "INTERNAL_ERROR"
+  ],
+  "503": [
+    "UPSTREAM_UNAVAILABLE",
+    "MODEL_UNAVAILABLE",
+    "SERVICE_UNAVAILABLE"
+  ]
+}

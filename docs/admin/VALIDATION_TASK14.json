@@ -1,0 +1,46 @@
+{
+  "scope": "local pytest, static API registry/contract validation, PostgreSQL offline migration SQL generation, local Uvicorn default gate probe; no production verification",
+  "pytest": {
+    "passed": 170,
+    "failed": 0,
+    "skipped": 1,
+    "task14_new_passed": 10,
+    "fixture": "SQLite synthetic records, dependency test doubles; not actual PostgreSQL concurrency or medical review"
+  },
+  "contract_checks_passed": 18,
+  "route_registry_matched": 126,
+  "contract_operations": 135,
+  "offline_migration_sql": "PASS (not executed against PostgreSQL)",
+  "migration_head": "0005_admin_runtime",
+  "http_default_gate": {
+    "/health": 200,
+    "/ready": 503,
+    "/admin/videos": 403,
+    "/admin/system/status": 403,
+    "/card-news": 403,
+    "/emergency/scenarios": 200,
+    "/emergency/offline-version": 200,
+    "/emergency/offline-bundle": 404
+  },
+  "requirements": {
+    "PARTIAL": 94,
+    "IMPLEMENTED": 4,
+    "MISSING": 21
+  },
+  "verified_requirements": 0,
+  "real_approved_content": 0,
+  "real_signed_bundle": 0,
+  "real_public_cards": 0,
+  "real_active_rag_index": 0,
+  "not_tested": [
+    "PostgreSQL migration and strengthened publication view execution",
+    "PostgreSQL simultaneous writes and advisory locks",
+    "Redis/Celery/APScheduler actual execution",
+    "Ollama/BGE-M3 and RAG index activation end-to-end",
+    "real original, rights, expert review and publication",
+    "offline signing job end-to-end with live DB",
+    "Android and offline device revocation",
+    "public API and real SMTP",
+    "production policy, privacy and security assessment"
+  ]
+}

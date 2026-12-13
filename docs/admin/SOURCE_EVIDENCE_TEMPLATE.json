@@ -1,0 +1,33 @@
+{
+  "source_id": "",
+  "source_url": "",
+  "source_identity": "PENDING",
+  "freshness": "PENDING",
+  "usage_permission": "PENDING",
+  "original_path": "",
+  "original_sha256": "",
+  "fetched_at": "",
+  "permission_ref": "",
+  "review_ref": "",
+  "expires_at": "",
+  "scope_record": {
+    "source_id": "",
+    "source_url": "",
+    "sha256": "",
+    "evidence": "",
+    "reviewed_by": "",
+    "prepared_by": "",
+    "evidence_file": "",
+    "evidence_sha256": "",
+    "reviewed_on": "",
+    "expires_on": "",
+    "scope_permissions": {
+      "private_extraction": "UNKNOWN",
+      "online_display": "UNKNOWN",
+      "offline_distribution": "UNKNOWN",
+      "rag_use": "UNKNOWN",
+      "adaptation": "UNKNOWN",
+      "video_embed": "UNKNOWN"
+    }
+  }
+}

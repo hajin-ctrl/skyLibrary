@@ -1,0 +1,26 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_simulation { label="simulation"; color="#B9C8D7";
+simulation_scenarios [label="simulation_scenarios\nPK: id"];
+simulation_steps [label="simulation_steps\nPK: id"];
+simulation_choices [label="simulation_choices\nPK: id"];
+simulation_sessions [label="simulation_sessions\nPK: id"];
+simulation_answers [label="simulation_answers\nPK: id"];
+simulation_results [label="simulation_results\nPK: session_id"];
+}
+content_versions [fillcolor="#F3F3F3",label="content_versions (external)"];
+users [fillcolor="#F3F3F3",label="users (external)"];
+simulation_scenarios -> content_versions [label="id, kind"];
+simulation_steps -> simulation_scenarios [label="scenario_version_id"];
+simulation_choices -> simulation_scenarios [label="scenario_version_id"];
+simulation_choices -> simulation_steps [label="step_id, scenario_version_id"];
+simulation_choices -> simulation_steps [label="next_step_id, scenario_version_id"];
+simulation_sessions -> users [label="user_id"];
+simulation_sessions -> simulation_scenarios [label="scenario_version_id"];
+simulation_sessions -> simulation_steps [label="current_step_id, scenario_version_id"];
+simulation_answers -> simulation_sessions [label="session_id, scenario_version_id"];
+simulation_answers -> simulation_choices [label="choice_id, step_id, scenario_version_id"];
+simulation_results -> simulation_sessions [label="session_id"];
+}

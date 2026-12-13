@@ -1,0 +1,152 @@
+{
+  "task": "TASK-09",
+  "date": "2026-12-12",
+  "status": "PARTIAL",
+  "verified": {
+    "backend_pytest": {
+      "passed": 46,
+      "failed": 0,
+      "new_tests": 14,
+      "previous_tests": 32,
+      "environment": "SQLite fixture and synthetic documents; new candidate registration and visibility checks"
+    },
+    "api_contract": {
+      "passed": 18,
+      "failed": 0,
+      "warning": "existing jsonschema.RefResolver deprecation"
+    },
+    "candidate_cli": {
+      "source_metadata": 26,
+      "draft_items": 22,
+      "emergency_candidates": 15,
+      "publications": 0,
+      "database_written": false
+    },
+    "python_ast_and_yaml_parse": "PASS",
+    "baseline_preservation": "PASS",
+    "requirement_identity_and_other_columns_preserved": "PASS"
+  },
+  "content": {
+    "source_metadata_rows": 26,
+    "unique_agency_url": 22,
+    "grade_attachment_links": 5,
+    "original_files_acquired": 0,
+    "taxonomy_major_candidate_rows": 35,
+    "partial_subcategory_hints": 16,
+    "video_candidates": 12,
+    "video_grade_candidate_mappings": 16,
+    "video_playback_verified": 0,
+    "quiz_sets": 5,
+    "quiz_questions": 10,
+    "simulation_candidates": 5,
+    "simulation_nodes": 15,
+    "emergency_research_candidates": 15,
+    "emergency_runtime_eligible": 0,
+    "grade_area_coverage_any": 16,
+    "grade_area_coverage_video": 15,
+    "grade_area_empty": 19,
+    "kogl_type4_metadata_rows": 3,
+    "individual_permission_unconfirmed_rows": 23,
+    "expert_approvals": 0,
+    "publications": 0,
+    "rag_chunks": 0,
+    "embeddings": 0
+  },
+  "not_verified_or_incomplete": [
+    "official attachments PDF and five grade files unavailable; no original bytes",
+    "complete official grade-specific taxonomy and exhaustive current-version verification",
+    "video playback and age/category alignment",
+    "per-item reuse and RAG permissions and independent expert review",
+    "production PostgreSQL migration and registration, pgvector and locking",
+    "Docker and remote CI, Windows",
+    "real HWP extraction, complex official document extraction",
+    "RAG indexing and retrieval evaluation",
+    "Android and operational privacy gates and release review"
+  ],
+  "requirements": {
+    "count": 119,
+    "code_status": {
+      "PARTIAL": 52,
+      "IMPLEMENTED": 4,
+      "MISSING": 63
+    },
+    "verification_status": {
+      "NOT_TESTED": 119
+    },
+    "changes": [
+      {
+        "id": "RAG-01",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      {
+        "id": "RAG-02",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      {
+        "id": "RAG-03",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      {
+        "id": "EMG-01",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      {
+        "id": "ADM-01",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      {
+        "id": "ADM-02",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      },
+      {
+        "id": "ADM-03",
+        "before": "MISSING",
+        "after": "PARTIAL"
+      }
+    ]
+  },
+  "archive": {
+    "baseline_files": 187,
+    "unchanged_files": 180,
+    "modified_files": [
+      ".dockerignore",
+      ".github/workflows/ci.yml",
+      "README.md",
+      "backend/Dockerfile",
+      "backend/requirements-dev.txt",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_files": [
+      "backend/app/content/__init__.py",
+      "backend/app/content/pipeline.py",
+      "backend/requirements-content.txt",
+      "backend/tests/test_task09_content.py",
+      "data/candidates/contents.json",
+      "data/candidates/coverage.csv",
+      "data/candidates/emergency_candidates.json",
+      "data/candidates/sources.json",
+      "data/candidates/taxonomy_candidates.csv",
+      "docker-compose.content.yml",
+      "docs/TASK09_REPORT.md",
+      "docs/content/PERMISSION_TEMPLATE.json",
+      "docs/content/REVIEW_TEMPLATE_EMERGENCY.json",
+      "docs/content/REVIEW_TEMPLATE_GENERAL.json",
+      "docs/content/REVIEW_TEMPLATE_VIDEO.json",
+      "docs/content/SOURCE_AUDIT.csv",
+      "docs/content/TASK09_CONTENT_GUIDE.md",
+      "docs/content/VALIDATION_TASK09.json",
+      "scripts/task09_content.py",
+      "scripts/verify_task09_db.py"
+    ],
+    "total_files": 207,
+    "all_baseline_paths_preserved": true,
+    "frozen_designs_and_migrations_unchanged": true
+  }
+}

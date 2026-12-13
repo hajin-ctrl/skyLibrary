@@ -1,0 +1,20 @@
+{
+  "candidate_id": "emg-cardiac-arrest",
+  "candidate_sha256": "",
+  "reviewer": "",
+  "evidence": "",
+  "reviewed_on": "2026-12-12",
+  "checks": {
+    "source_identity": "UNKNOWN",
+    "freshness": "UNKNOWN",
+    "usage_permission": "UNKNOWN",
+    "grade_fit": "UNKNOWN",
+    "taxonomy_fit": "UNKNOWN",
+    "factual_accuracy": "UNKNOWN",
+    "safety": "UNKNOWN",
+    "accessibility": "UNKNOWN",
+    "expert_protocol": "UNKNOWN",
+    "branches": "UNKNOWN",
+    "prohibitions": "UNKNOWN"
+  }
+}

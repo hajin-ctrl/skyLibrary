@@ -1,0 +1,25 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", splines=polyline, nodesep=0.3, ranksep=0.85];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#547391", fontname="DejaVu Sans", fontsize=10];
+edge [color="#778899", arrowsize=0.5, fontname="DejaVu Sans", fontsize=7];
+subgraph cluster_rag { label="rag"; color="#B9C8D7";
+rag_documents [label="rag_documents\nPK: id"];
+rag_chunks [label="rag_chunks\nPK: id"];
+embedding_models [label="embedding_models\nPK: id"];
+rag_embeddings [label="rag_embeddings\nPK: id"];
+rag_index_versions [label="rag_index_versions\nPK: id"];
+rag_index_members [label="rag_index_members\nPK: index_id, chunk_id"];
+rag_evaluation_runs [label="rag_evaluation_runs\nPK: id"];
+}
+content_versions [fillcolor="#F3F3F3",label="content_versions (external)"];
+users [fillcolor="#F3F3F3",label="users (external)"];
+rag_documents -> content_versions [label="id, kind"];
+rag_chunks -> rag_documents [label="document_version_id"];
+rag_embeddings -> rag_chunks [label="chunk_id"];
+rag_embeddings -> embedding_models [label="model_id, dimension"];
+rag_index_versions -> embedding_models [label="model_id"];
+rag_index_versions -> users [label="approved_by"];
+rag_index_members -> rag_index_versions [label="index_id, model_id"];
+rag_index_members -> rag_embeddings [label="embedding_id, chunk_id, model_id"];
+rag_evaluation_runs -> rag_index_versions [label="index_id"];
+}

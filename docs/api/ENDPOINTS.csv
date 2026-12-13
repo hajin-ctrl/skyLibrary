@@ -1,0 +1,136 @@
+﻿method,path,operation_id,access,success_status,request,response,query,tables/views,rules,idempotency
+POST,/api/v1/admin/app/versions,app_release,S,201,AppVersionIn,AppVersion,,"app_versions,audit_logs","verified signed artifact, SHA256, release approval required",False
+GET,/api/v1/admin/audit-logs,audit_logs,A,200,,page:AuditItem,PageQuery,audit_logs,MFA; no secrets; audit read,False
+GET,/api/v1/admin/card-news,admin_card_list,ER,200,,page:DraftRef,AdminQuery,"contents,content_versions,content_version_sources,card_news",draft catalog; MFA; not public,False
+POST,/api/v1/admin/card-news,admin_card_create,E,201,CardDraft,DraftRef,,"contents,content_versions,content_version_sources,card_news",new draft only; source verification pending,True
+POST,/api/v1/admin/card-news/generate,card_generate,E,202,GenerateCardIn,Job,,"jobs,outbox_events,daily_card_slots",draft; date/slot dedupe; review required,True
+POST,/api/v1/admin/content/publish,content_publish,A,201,PublishIn,Publication,,"content_publications,content_reviews,content_versions,outbox_events",lock content; current approval/hash/source/validation; atomic replace and cache invalidation,True
+GET,/api/v1/admin/content/reports,admin_reports,ER,200,,page:ContentReportDetail,PageQuery,content_reports,redacted reports,False
+PATCH,/api/v1/admin/content/review,content_review,R,201,ReviewIn,Review,,"content_reviews,content_versions",append immutable review; reviewer != author; emergency professional verification; rejection triggers revocation,False
+POST,/api/v1/admin/content/revoke,content_revoke,RA,204,RevokeIn,,,"content_publications,offline_bundles,outbox_events",revoke immediately; invalidate cache/index/bundle,False
+GET,/api/v1/admin/content/versions,content_versions,ER,200,,page:DraftRef,ContentStatusQuery,"contents,content_versions","filter kinds, private",False
+POST,/api/v1/admin/emergency/bundles,bundle_create,A,202,BundleIn,Job,,"offline_bundles,offline_bundle_members,jobs,outbox_events",approved protocol versions only; sign with separate server key; expiry <= member expiry,True
+GET,/api/v1/admin/emergency/protocols,admin_protocol_list,ER,200,,page:DraftRef,AdminQuery,"contents,content_versions,content_version_sources,emergency_protocol_versions,emergency_steps,emergency_questions,emergency_question_options,emergency_branches,emergency_prohibitions",draft catalog; MFA; not public,False
+POST,/api/v1/admin/emergency/protocols,admin_protocol_create,E,201,EmergencyDraft,DraftRef,,"contents,content_versions,content_version_sources,emergency_protocol_versions,emergency_steps,emergency_questions,emergency_question_options,emergency_branches,emergency_prohibitions",new draft only; source verification pending,True
+GET,/api/v1/admin/integrations/status,integrations,A,200,,list:IntegrationItem,,integration_status,redacted status only,False
+POST,/api/v1/admin/invites,admin_invite,S,201,InviteIn,Invite,,"admin_invites,audit_logs",one-time secret shown once; cannot create superadmin via generic invite,False
+GET,/api/v1/admin/quizzes,admin_quiz_list,ER,200,,page:DraftRef,AdminQuery,"contents,content_versions,content_version_sources,quizzes,quiz_questions,quiz_choices",draft catalog; MFA; not public,False
+POST,/api/v1/admin/quizzes,admin_quiz_create,E,201,QuizDraft,DraftRef,,"contents,content_versions,content_version_sources,quizzes,quiz_questions,quiz_choices",new draft only; source verification pending,True
+POST,/api/v1/admin/quizzes/generate,quiz_generate,E,202,GenerateQuizIn,Job,,"jobs,outbox_events,quizzes",approved sources only; generated draft not public,True
+GET,/api/v1/admin/rag/documents,admin_rag_document_list,ER,200,,page:DraftRef,AdminQuery,"contents,content_versions,content_version_sources,rag_documents",draft catalog; MFA; not public,False
+POST,/api/v1/admin/rag/documents,admin_rag_document_create,E,201,RagDraft,DraftRef,,"contents,content_versions,content_version_sources,rag_documents",new draft only; source verification pending,True
+GET,/api/v1/admin/rag/indexes,rag_indexes,ER,200,,page:IndexInfo,PageQuery,rag_index_versions,private release catalog,False
+POST,/api/v1/admin/rag/reindex,rag_reindex,E,202,ReindexIn,Job,,"rag_index_versions,rag_index_members,jobs,outbox_events",new staging index only; build and evaluate,True
+POST,/api/v1/admin/rag/uploads,rag_upload,E,201,UploadIn,UploadReceipt,,rag_documents,quarantine base64 bytes; verify hash/MIME/size; isolated parser; transient upload token,False
+GET,/api/v1/admin/simulations,admin_simulation_list,ER,200,,page:DraftRef,AdminQuery,"contents,content_versions,content_version_sources,simulation_scenarios,simulation_steps,simulation_choices",draft catalog; MFA; not public,False
+POST,/api/v1/admin/simulations,admin_simulation_create,E,201,SimulationDraft,DraftRef,,"contents,content_versions,content_version_sources,simulation_scenarios,simulation_steps,simulation_choices",new draft only; source verification pending,True
+GET,/api/v1/admin/system/status,system_status,A,200,,SystemStatus,,"system_events,integration_status",no credentials/internal addresses,False
+GET,/api/v1/admin/users,admin_users,A,200,,page:User,AdminQuery,"users,user_roles",MFA; minimized list; audit access,False
+GET,/api/v1/admin/videos,admin_video_list,ER,200,,page:DraftRef,AdminQuery,"contents,content_versions,content_version_sources,education_videos",draft catalog; MFA; not public,False
+POST,/api/v1/admin/videos,admin_video_create,E,201,VideoDraft,DraftRef,,"contents,content_versions,content_version_sources,education_videos",new draft only; source verification pending,True
+POST,/api/v1/admin/videos/validate,video_validate,R,201,ValidateVideoIn,Ack,,video_validation_logs,record actual check evidence; not publication,False
+POST,/api/v1/ai/chat,ai_chat,U,202,ChatIn,AIJob,,"jobs,outbox_events,ai_conversations,ai_messages,ai_checkpoints","privacy gate; synchronous risk gate before queue; emergency_redirect immediate 200 response (no job created), no raw emergency persistence; transient protected payload ref",True
+GET,/api/v1/ai/conversations,conversations,U,200,,page:Conversation,PageQuery,ai_conversations,owner; unexpired,False
+POST,/api/v1/ai/conversations,conversation_create,U,201,ConversationCreate,Conversation,,ai_conversations,history consent and policy required,True
+GET,/api/v1/air-quality,air_quality,G,200,,AirQuality,AirQuery,"air_quality_records,air_quality_stations,air_quality_alerts",measurement and official alert independently fresh/stale/unavailable,False
+GET,/api/v1/app/config,app_config,G,200,,AppConfig,,,feature gates default false; emergency local always available,False
+GET,/api/v1/app/version,app_version,G,200,,AppVersion,,app_versions,latest released only; 404 if none,False
+POST,/api/v1/auth/admin-invites/accept,invite_accept,U,204,InviteAccept,,,"admin_invites,user_roles,users",single-use invite; MFA enrollment required before admin access; role revalidation,False
+POST,/api/v1/auth/check-email,check_email,G,200,EmailIn,Ack,,users,generic accepted regardless of existence; email owner verification required,False
+POST,/api/v1/auth/check-id,check_id,G,200,UsernameIn,Availability,,users,rate limit; normalized lowercase uniqueness; enumeration policy gate,False
+POST,/api/v1/auth/email/send,email_send,G,202,EmailSendIn,Challenge,,"email_verifications,jobs,outbox_events",generic response; 5 minute challenge; purpose and actor binding for change_email; no code in response,False
+POST,/api/v1/auth/email/verify,email_verify,G,200,EmailVerifyIn,VerificationGrant,,email_verifications,max 5 attempts; opaque grant bound to challenge/email/purpose; consume once at account write,False
+POST,/api/v1/auth/login,login,G,200,LoginIn,LoginResult,,"users,user_roles,refresh_tokens,admin_mfa_credentials",generic invalid credentials; admin MFA before issuing tokens,False
+POST,/api/v1/auth/logout,logout,U,204,RefreshIn,,,refresh_tokens,revoke matching own family; client wipes cache,False
+POST,/api/v1/auth/mfa/confirm,mfa_confirm,U,204,MFAIn,,,"admin_mfa_credentials,users",verify pending enrollment; recovery by controlled admin process,False
+POST,/api/v1/auth/mfa/setup,mfa_setup,U,200,,MFASetup,,admin_mfa_credentials,eligible invited admin only; reauth; provisional enrollment; never log secret,False
+POST,/api/v1/auth/mfa/verify,mfa_verify,G,200,MFAIn,TokenPair,,"admin_mfa_credentials,refresh_tokens",short-lived single-use login challenge; TOTP replay prevention,False
+POST,/api/v1/auth/password/change,password_change,U,204,PasswordChangeIn,,,"users,refresh_tokens",verify current password; revoke sessions,False
+POST,/api/v1/auth/password/forgot,password_forgot,G,202,EmailIn,Ack,,"password_reset_tokens,jobs,outbox_events",generic response; verified email only; no reset token returned,False
+POST,/api/v1/auth/password/reset,password_reset,G,204,PasswordResetIn,,,"password_reset_tokens,users,refresh_tokens",15 minute single-use token; revoke sessions,False
+POST,/api/v1/auth/reauth,reauth,U,200,ReauthIn,ReauthGrant,,users,short-lived single-use action-bound grant; admin MFA if required,False
+POST,/api/v1/auth/refresh,refresh,G,200,RefreshIn,TokenPair,,"refresh_tokens,users",token rotation; reuse revokes family; no public access token required,False
+POST,/api/v1/auth/register,register,G,201,RegisterIn,User,,"users,user_roles,user_consents,email_verifications",privacy gate; required current policy acceptance; server assigns USER only; transaction,False
+GET,/api/v1/card-news,cards,G,200,,page:CardNews,DateQuery,"published_content,card_news,daily_card_slots","KST date, max 3/day; no fake filler",False
+POST,/api/v1/content/reports,report,G,201,ReportIn,Report,,content_reports,redact note; rate limit; no personal data required,False
+GET,/api/v1/disasters,disasters,G,200,,LiveDisaster,LiveQuery,"disaster_alerts,api_cache",freshness; no data not equal no alerts,False
+GET,/api/v1/education/categories,categories,G,200,,page:Category,CategoryQuery,education_categories,grade-specific hierarchy,False
+GET,/api/v1/education/grades,grades,G,200,,list:GradeItem,,education_grades,reference data only,False
+GET,/api/v1/education/history,history,U,200,,page:History,PageQuery,learning_history,subject only,False
+GET,/api/v1/education/progress,progress_read,U,200,,page:Progress,PageQuery,learning_progress,subject only; withdrawn content metadata restricted,False
+POST,/api/v1/education/progress,progress_write,U,200,ProgressIn,Progress,,"learning_progress,learning_history,idempotency_keys",own version/revision; server bounded watch credit; untrackable never auto complete,True
+GET,/api/v1/education/videos,videos,G,200,,page:Video,CatalogQuery,"published_content,education_videos,content_grade_mappings,content_category_mappings",published and current only,False
+POST,/api/v1/emergency/analyze,emergency_analyze,G,200,EmergencyAnalyzeIn,EmergencyResult,,"public_emergency_protocols,emergency_steps,emergency_questions",never queue; bounded deterministic gate; fallback without DB/model; no permanent raw input,False
+GET,/api/v1/emergency/offline-bundle,offline_bundle,G,200,,OfflineBundle,,"offline_bundles,offline_bundle_members",current valid signed bundle only; otherwise 404 or 503,False
+GET,/api/v1/emergency/offline-version,offline_version,G,200,,OfflineVersion,,"offline_bundles,offline_bundle_members",signed manifest; no unpublished members,False
+POST,/api/v1/emergency/respond,emergency_respond,G,200,EmergencyRespondIn,EmergencyResult,,"public_emergency_protocols,emergency_branches,emergency_question_options",opaque short TTL session + revision; approved transitions only; fallback on expiry/revocation,False
+GET,/api/v1/emergency/scenarios,emergency_scenarios,G,200,,page:EmergencyScenario,PageQuery,public_emergency_protocols,approved unexpired only,False
+GET,/api/v1/health,health,G,200,,Health,,,minimal liveness; no dependency details,False
+GET,/api/v1/infections,infections,G,200,,LiveInfection,InfectionQuery,"infection_news,api_cache",official priority; news not diagnosis,False
+GET,/api/v1/locations/aed,aed_region,G,200,,LiveAED,RegionFacilityQuery,"aed_locations,regions",coarse region only; distance null without coordinates,False
+POST,/api/v1/locations/aed/search,aed_search,G,200,LocationSearch,LiveAED,,"aed_locations,regions,api_cache",coordinates only in body; no raw location persisted/logged; straight-line distance,False
+GET,/api/v1/locations/shelters,shelter_region,G,200,,LiveShelter,RegionShelterQuery,"shelter_locations,regions",coarse region only; distance null without coordinates,False
+POST,/api/v1/locations/shelters/search,shelter_search,G,200,ShelterSearch,LiveShelter,,"shelter_locations,regions,api_cache",filter disaster type; no raw location persisted,False
+GET,/api/v1/policies,policies,G,200,,list:Policy,,policy_versions,effective policies only,False
+GET,/api/v1/quizzes,quizzes,G,200,,page:QuizSummary,CatalogQuery,"published_content,quizzes",published only,False
+GET,/api/v1/quizzes/history,quiz_history,U,200,,page:QuizResult,PageQuery,"quiz_results,quiz_answers",owner; omit withdrawn text/answer keys,False
+POST,/api/v1/quizzes/start,quiz_start,U,201,QuizStartIn,QuizAttempt,,"quiz_results,quizzes",published version; pin attempt,True
+POST,/api/v1/quizzes/submit,quiz_submit,U,200,QuizSubmitIn,QuizResult,,"quiz_results,quiz_answers,quiz_questions,quiz_choices",owner; revision; all question IDs from pinned version; server scores atomically; revoked denied,True
+GET,/api/v1/quizzes/wrong-answers,wrong_answers,U,200,,page:GradedAnswer,PageQuery,"quiz_results,quiz_answers",owner; submitted only; revoked text omitted,False
+GET,/api/v1/ready,ready,I,200,,Health,,,internal ingress only; essential DB readiness; optional AI degradation does not block emergency UI,False
+GET,/api/v1/regions,regions,G,200,,page:Region,RegionQuery,regions,manual lookup,False
+POST,/api/v1/regions/resolve,region_resolve,G,200,Coordinates,Region,,regions,"transient reverse geocode, no raw coords logged",False
+GET,/api/v1/simulations,simulations,G,200,,page:SimulationSummary,CatalogQuery,"published_content,simulation_scenarios",approved public catalog,False
+POST,/api/v1/simulations/answer,simulation_answer,U,200,SimulationAnswerIn,SimulationSession,,"simulation_sessions,simulation_answers,simulation_choices",owner/current step/revision; free text maps to reviewed choice or ask again; no raw message stored,True
+POST,/api/v1/simulations/complete,simulation_complete,U,200,SimulationCompleteIn,SimulationResult,,"simulation_sessions,simulation_results",terminal only; server score; once,True
+GET,/api/v1/simulations/history,simulation_history,U,200,,page:SimulationResult,PageQuery,"simulation_sessions,simulation_results",owner; score only for revoked,False
+POST,/api/v1/simulations/start,simulation_start,U,201,SimulationStartIn,SimulationSession,,"simulation_sessions,simulation_steps",pin approved version and entry step,True
+POST,/api/v1/users/deletion-status,deletion_status,G,200,DeleteStatusIn,DeletionStatus,,deletion_requests,opaque receipt token only; expiry and rate limit,False
+DELETE,/api/v1/users/me,delete_me,U,202,DeleteIn,DeletionReceipt,,"users,deletion_requests,refresh_tokens,jobs,outbox_events",reauth; disable account immediately; revoke sessions; receipt for status only,True
+GET,/api/v1/users/me,me,U,200,,User,,"users,user_roles",subject only,False
+PATCH,/api/v1/users/me,patch_me,U,200,UserPatch,User,,"users,email_verifications","verified change grant, normalized uniqueness; no roles accepted",False
+POST,/api/v1/users/me/consents,consent,U,204,ConsentInput,,,"user_consents,policy_versions",append event; withdrawal disables affected processing and triggers deletion,False
+POST,/api/v1/users/me/export,export,U,202,DeleteIn,ExportStatus,,"jobs,outbox_events,users",reauth; own data only; encrypted short-lived artifact,True
+POST,/api/v1/users/me/export/download,export_download,U,200,ExportDownloadIn,ExportData,,jobs,owner; single-use token; redacted bounded export,False
+DELETE,/api/v1/users/me/notifications,notification_revoke,U,204,NotificationIn,,,notification_tokens,revoke own device token,False
+POST,/api/v1/users/me/notifications,notification_register,U,204,NotificationIn,,,notification_tokens,optional FCM; encryption and explicit opt-in,False
+GET,/api/v1/users/me/settings,settings,U,200,,Settings,,user_settings,subject only,False
+PATCH,/api/v1/users/me/settings,patch_settings,U,200,SettingsPatch,Settings,,user_settings,history and notifications gated by approved policy; absent fields unchanged,False
+DELETE,/api/v1/admin/card-news/{id},admin_card_archive,A,204,,,,"contents,content_versions,content_version_sources,card_news,content_publications,audit_logs",logical archive and revoke; preserve required history; audit,False
+GET,/api/v1/admin/card-news/{id},admin_card_detail,ER,200,,CardDraftDetail,,"contents,content_versions,content_version_sources,card_news",logical id; latest draft including full review material; read DTO includes version metadata; RAG upload token excluded,False
+PATCH,/api/v1/admin/card-news/{id},admin_card_update,E,201,CardDraft,DraftRef,,"contents,content_versions,content_version_sources,card_news",full replacement into new version; expected_version_id required; no mutate sealed version,True
+PATCH,/api/v1/admin/content/reports/{id},admin_report_resolve,R,200,ReportResolveIn,Report,,content_reports,review and resolve/dismiss; audit,False
+POST,/api/v1/admin/content/versions/{id}/seal,content_seal,E,200,,DraftRef,,"content_versions,content_version_sources",version id; canonical hash; all children immutable after sealing,False
+DELETE,/api/v1/admin/emergency/bundles/{id},bundle_revoke,RA,204,,,,offline_bundles,revoke bundle and publish revocation list; offline limitation,False
+DELETE,/api/v1/admin/emergency/protocols/{id},admin_protocol_archive,A,204,,,,"contents,content_versions,content_version_sources,emergency_protocol_versions,emergency_steps,emergency_questions,emergency_question_options,emergency_branches,emergency_prohibitions,content_publications,audit_logs",logical archive and revoke; preserve required history; audit,False
+GET,/api/v1/admin/emergency/protocols/{id},admin_protocol_detail,ER,200,,EmergencyDraftDetail,,"contents,content_versions,content_version_sources,emergency_protocol_versions,emergency_steps,emergency_questions,emergency_question_options,emergency_branches,emergency_prohibitions",logical id; latest draft including full review material; read DTO includes version metadata; RAG upload token excluded,False
+PATCH,/api/v1/admin/emergency/protocols/{id},admin_protocol_update,E,201,EmergencyDraft,DraftRef,,"contents,content_versions,content_version_sources,emergency_protocol_versions,emergency_steps,emergency_questions,emergency_question_options,emergency_branches,emergency_prohibitions",full replacement into new version; expected_version_id required; no mutate sealed version,True
+GET,/api/v1/admin/jobs/{id},admin_job,ER,200,,Job,,jobs,authorized job kind and scope; no payload,False
+DELETE,/api/v1/admin/quizzes/{id},admin_quiz_archive,A,204,,,,"contents,content_versions,content_version_sources,quizzes,quiz_questions,quiz_choices,content_publications,audit_logs",logical archive and revoke; preserve required history; audit,False
+GET,/api/v1/admin/quizzes/{id},admin_quiz_detail,ER,200,,QuizDraftDetail,,"contents,content_versions,content_version_sources,quizzes,quiz_questions,quiz_choices",logical id; latest draft including full review material; read DTO includes version metadata; RAG upload token excluded,False
+PATCH,/api/v1/admin/quizzes/{id},admin_quiz_update,E,201,QuizDraft,DraftRef,,"contents,content_versions,content_version_sources,quizzes,quiz_questions,quiz_choices",full replacement into new version; expected_version_id required; no mutate sealed version,True
+DELETE,/api/v1/admin/rag/documents/{id},admin_rag_document_archive,A,204,,,,"contents,content_versions,content_version_sources,rag_documents,content_publications,audit_logs",logical archive and revoke; preserve required history; audit,False
+GET,/api/v1/admin/rag/documents/{id},admin_rag_document_detail,ER,200,,RagDraftDetail,,"contents,content_versions,content_version_sources,rag_documents",logical id; latest draft including full review material; read DTO includes version metadata; RAG upload token excluded,False
+PATCH,/api/v1/admin/rag/documents/{id},admin_rag_document_update,E,201,RagDraft,DraftRef,,"contents,content_versions,content_version_sources,rag_documents",full replacement into new version; expected_version_id required; no mutate sealed version,True
+POST,/api/v1/admin/rag/indexes/{id}/activate,rag_activate,A,200,,IndexInfo,,"rag_index_versions,rag_index_members",approved release only; atomic active swap; no revoked members,False
+POST,/api/v1/admin/rag/indexes/{id}/approve,rag_approve,R,200,IndexReviewIn,IndexInfo,,"rag_index_versions,rag_evaluation_runs",evaluation verified; immutable release,False
+GET,/api/v1/admin/rag/jobs/{id},rag_job,ER,200,,Job,,jobs,RAG kind only; scoped admin,False
+DELETE,/api/v1/admin/simulations/{id},admin_simulation_archive,A,204,,,,"contents,content_versions,content_version_sources,simulation_scenarios,simulation_steps,simulation_choices,content_publications,audit_logs",logical archive and revoke; preserve required history; audit,False
+GET,/api/v1/admin/simulations/{id},admin_simulation_detail,ER,200,,SimulationDraftDetail,,"contents,content_versions,content_version_sources,simulation_scenarios,simulation_steps,simulation_choices",logical id; latest draft including full review material; read DTO includes version metadata; RAG upload token excluded,False
+PATCH,/api/v1/admin/simulations/{id},admin_simulation_update,E,201,SimulationDraft,DraftRef,,"contents,content_versions,content_version_sources,simulation_scenarios,simulation_steps,simulation_choices",full replacement into new version; expected_version_id required; no mutate sealed version,True
+PATCH,/api/v1/admin/users/{id},admin_user_patch,A,200,AdminUserPatch,User,,"users,refresh_tokens,audit_logs",disable/activate only; cannot modify peer/higher admins; audit,False
+PUT,/api/v1/admin/users/{id}/roles,admin_roles,S,200,RolesIn,User,,"user_roles,users,refresh_tokens,audit_logs",MFA+reauth; no self elevation or last superadmin removal,False
+DELETE,/api/v1/admin/videos/{id},admin_video_archive,A,204,,,,"contents,content_versions,content_version_sources,education_videos,content_publications,audit_logs",logical archive and revoke; preserve required history; audit,False
+GET,/api/v1/admin/videos/{id},admin_video_detail,ER,200,,VideoDraftDetail,,"contents,content_versions,content_version_sources,education_videos",logical id; latest draft including full review material; read DTO includes version metadata; RAG upload token excluded,False
+PATCH,/api/v1/admin/videos/{id},admin_video_update,E,201,VideoDraft,DraftRef,,"contents,content_versions,content_version_sources,education_videos",full replacement into new version; expected_version_id required; no mutate sealed version,True
+DELETE,/api/v1/ai/conversations/{id},conversation_delete,U,204,,,,"ai_conversations,ai_messages,ai_checkpoints,jobs",owner; cancel pending jobs; erase history,False
+GET,/api/v1/ai/conversations/{id},conversation,U,200,,ConversationDetail,PageQuery,"ai_conversations,ai_messages,ai_citations",owner; suppress revoked sources and content,False
+DELETE,/api/v1/ai/jobs/{id},ai_cancel,U,204,,,,jobs,owner; cancel queued/running; discard late result,False
+GET,/api/v1/ai/jobs/{id},ai_job,U,200,,AIJob,,jobs,owner; recheck citation publication before delivery,False
+GET,/api/v1/card-news/{id},card,G,200,,CardNews,,"published_content,card_news",logical id; approved current only,False
+GET,/api/v1/education/videos/{id},video,G,200,,Video,,"published_content,education_videos",id=logical content_id; resolve active version,False
+GET,/api/v1/emergency/scenarios/{id},emergency_scenario,G,200,,EmergencyScenarioDetail,,public_emergency_protocols,logical id; current approved version,False
+GET,/api/v1/quizzes/{id},quiz,G,200,,Quiz,,"published_content,quiz_questions,quiz_choices",logical id; omit correct flags and explanations,False
+GET,/api/v1/simulations/sessions/{id},simulation_session,U,200,,SimulationSession,,"simulation_sessions,simulation_steps",owner; no revoked procedure,False
+GET,/api/v1/simulations/{id},simulation,G,200,,SimulationSummary,,"published_content,simulation_scenarios",logical id; no future answers,False
+GET,/api/v1/users/me/export/{id},export_status,U,200,,ExportStatus,,jobs,owner; short-lived download token only on success,False

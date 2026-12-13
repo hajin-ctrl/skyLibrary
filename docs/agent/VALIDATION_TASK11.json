@@ -1,0 +1,116 @@
+{
+  "scope": "development code only; synthetic/mocked tests, no real model, LangGraph, Redis/Celery, PostgreSQL or public content execution",
+  "python": "3.13.5",
+  "actual": {
+    "backend_pytest": {
+      "passed": 106,
+      "failed": 0,
+      "skipped": 1,
+      "previous_passed": 69,
+      "new_passed": 37,
+      "new_skipped": 1,
+      "skip_reason": "LangGraph package not installed; pip install candidate failed"
+    },
+    "api_contract_static": {
+      "passed": 18,
+      "total": 18
+    },
+    "registered_routes": 59,
+    "new_routes": 9,
+    "http_uvicorn": {
+      "GET /api/v1/health": 200,
+      "GET /api/v1/ready": 503,
+      "POST /api/v1/ai/chat": 403,
+      "POST /api/v1/emergency/analyze": 200,
+      "POST /api/v1/emergency/respond": 200
+    },
+    "task09_candidate_validation": {
+      "source_metadata": 26,
+      "draft_items": 22,
+      "emergency_candidates": 15,
+      "publications": 0,
+      "database_written": false
+    },
+    "alembic_head": "0004_learning_runtime",
+    "python_compileall": "PASS",
+    "requirements_count": 119,
+    "original_files": 225,
+    "unchanged_files": 213,
+    "modified_files": 12,
+    "added_files": 15,
+    "total_files": 240,
+    "modified_paths": [
+      ".env.example",
+      ".github/workflows/ci.yml",
+      "README.md",
+      "backend/Dockerfile",
+      "backend/app/core/config.py",
+      "backend/app/main.py",
+      "backend/app/rag/service.py",
+      "backend/app/workers/celery_app.py",
+      "backend/requirements.txt",
+      "backend/tests/test_task08_learning.py",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/REQUIREMENTS_MATRIX.csv"
+    ],
+    "added_paths": [
+      "backend/app/agent/__init__.py",
+      "backend/app/agent/emergency.py",
+      "backend/app/agent/graph.py",
+      "backend/app/agent/ollama.py",
+      "backend/app/agent/runtime.py",
+      "backend/app/agent/state.py",
+      "backend/app/agent/tools.py",
+      "backend/app/api/agent_router.py",
+      "backend/tests/test_task11_agent.py",
+      "docs/NEXT_TASK12_PROMPT.md",
+      "docs/TASK11_REPORT.md",
+      "docs/agent/TASK11_AGENT_GUIDE.md",
+      "docs/agent/TASK11_RUNTIME_ROUTES.csv",
+      "docs/agent/VALIDATION_TASK11.json",
+      "scripts/task11_agent.py"
+    ]
+  },
+  "not_tested": [
+    "actual Ollama Qwen2.5:7b tool calling/structured output and BGE-M3",
+    "native LangGraph dependency/graph execution",
+    "actual Redis WATCH/CAS/TTL concurrency and Celery delivery/timeout/recovery",
+    "PostgreSQL real schema, approved protocol query and pgvector retrieval",
+    "official corpus approval, actual Hit@5 and evidence relevance",
+    "expert emergency safety evaluation, dynamic language understanding, correction and false-negative assessment",
+    "5 external provider adapters; unavailable only",
+    "Android actual UI, ACTION_DIAL and offline",
+    "real SMTP, Docker, Windows, GitHub Actions",
+    "dependency/security/operational privacy review and load"
+  ],
+  "implementation_gaps": [
+    "durable jobs/outbox/history and LangGraph checkpoint storage",
+    "global queue cap and atomic revoke/delivery",
+    "age-adapted free-form answer, native live rendering and broader natural-language understanding",
+    "expert reviewed emergency protocol publication canonical seal and offline package",
+    "legal permission and approval"
+  ],
+  "packaged_real_data": {
+    "official_raw_documents": 0,
+    "rag_chunks": 0,
+    "rag_embeddings": 0,
+    "public_index_members": 0,
+    "reviewed_emergency_protocols": 0
+  },
+  "requirements": {
+    "MISSING": 39,
+    "PARTIAL": 76,
+    "IMPLEMENTED": 4,
+    "VERIFIED": 0,
+    "NOT_TESTED": 119,
+    "published": 0
+  },
+  "decisions": [
+    "LangGraph 1.3.3 candidate pin; release existence checked, installation unverified",
+    "Redis transient only max 15 minutes instead of premature durable history",
+    "exact approved full excerpt, no model free-form response",
+    "correction invalidates previous emergency path, exact reviewed aliases only",
+    "default public flags remain false"
+  ],
+  "zip_integrity": "verified after packaging by reopening and CRC test; see packaging console result"
+}

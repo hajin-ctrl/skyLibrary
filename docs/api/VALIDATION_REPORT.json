@@ -1,0 +1,33 @@
+{
+  "scope": "static schema/registry/DTO validation only; no OpenAPI full-spec conformance validator or live HTTP tests",
+  "operations": 135,
+  "paths": 109,
+  "schemas": 279,
+  "tools": 12,
+  "checks_passed": 18,
+  "checks": [
+    "OpenAPI version 3.1",
+    "unique route method/path",
+    "unique operation IDs",
+    "all registry operations present",
+    "all OpenAPI schema references resolve",
+    "all component schemas pass JSON Schema 2020-12 meta-schema",
+    "12 distinct tool schemas",
+    "all route DB references exist",
+    "path parameters, role declarations, bodyless 204, emergency guest synchronous",
+    "GET precise coordinate prohibition",
+    "public quiz choice lacks answer flag and question lacks explanation",
+    "user response excludes password hash",
+    "tool args exclude raw coordinates",
+    "11 synthetic JSON request/response examples validate",
+    "13 negative Pydantic cases rejected",
+    "OpenAPI YAML/JSON parity",
+    "119 requirements traced exactly once",
+    "trace operation IDs resolve"
+  ],
+  "examples": 11,
+  "negative_cases": 13,
+  "runtime": "NOT_TESTED",
+  "db": "NOT_TESTED",
+  "content_approval": "NONE"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "content-review-v1",
+  "content_sha256": "",
+  "review_evidence_ref": "",
+  "checks": {
+    "accessibility": "PENDING",
+    "factual_accuracy": "PENDING",
+    "freshness": "PENDING",
+    "grade_fit": "PENDING",
+    "safety": "PENDING",
+    "source_identity": "PENDING",
+    "taxonomy_fit": "PENDING",
+    "usage_permission": "PENDING"
+  },
+  "source_rights": {
+    "SOURCE_UUID": {
+      "evidence_ref": "",
+      "online_display": false,
+      "public_rag": false,
+      "card_reuse": false,
+      "quiz_derivation": false
+    }
+  }
+}

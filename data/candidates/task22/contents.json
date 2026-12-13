@@ -1,0 +1,131 @@
+[
+  {
+    "id": "v-t22-stretch",
+    "kind": "video",
+    "title": "스트레칭으로 부상을 예방해요!",
+    "grades": [
+      "E56"
+    ],
+    "area": 0,
+    "category_hint": [
+      "체육 및 여가활동 안전"
+    ],
+    "source_ids": [
+      "t22-stretch"
+    ],
+    "locator": "공식 게시물 제목 및 분류; 본편 미재생",
+    "playback_url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4804&upperMenuSn=148",
+    "playback_type": "external",
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "tracking_supported": false
+  },
+  {
+    "id": "v-t22-m-facility",
+    "kind": "video",
+    "title": "다중이용시설 안전수칙 배우기",
+    "grades": [
+      "M"
+    ],
+    "area": 0,
+    "category_hint": [
+      "시설안전",
+      "다중이용시설의 안전수칙"
+    ],
+    "source_ids": [
+      "t22-m-facility"
+    ],
+    "locator": "공식 게시물 제목 및 분류; 본편 미재생",
+    "playback_url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4821&upperMenuSn=148",
+    "playback_type": "external",
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "tracking_supported": false
+  },
+  {
+    "id": "v-t22-m-fire",
+    "kind": "video",
+    "title": "화재 발생 시 안전하게 대처해요!",
+    "grades": [
+      "M"
+    ],
+    "area": 4,
+    "category_hint": [
+      "화재발생시 안전수칙"
+    ],
+    "source_ids": [
+      "t22-m-fire"
+    ],
+    "locator": "공식 게시물 제목 및 분류; 본편 미재생",
+    "playback_url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4835&upperMenuSn=148",
+    "playback_type": "external",
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "tracking_supported": false
+  },
+  {
+    "id": "v-t22-m-fracture",
+    "kind": "video",
+    "title": "골절 사고를 예방하고, 올바르게 응급처치해요",
+    "grades": [
+      "M"
+    ],
+    "area": 6,
+    "category_hint": [
+      "상황별응급처치",
+      "염좌 및 골절처치"
+    ],
+    "source_ids": [
+      "t22-m-fracture"
+    ],
+    "locator": "공식 게시물 제목 및 분류; 본편 미재생",
+    "playback_url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4839&upperMenuSn=148",
+    "playback_type": "external",
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "tracking_supported": false
+  },
+  {
+    "id": "v-t22-m-cpr",
+    "kind": "video",
+    "title": "심폐소생술의 의미와 방법을 이해해요",
+    "grades": [
+      "M"
+    ],
+    "area": 6,
+    "category_hint": [
+      "심폐소생술",
+      "심폐소생술"
+    ],
+    "source_ids": [
+      "t22-m-cpr"
+    ],
+    "locator": "공식 게시물 제목 및 분류; 본편 미재생",
+    "playback_url": "https://www.schoolsafe24.or.kr/front/rpstr/selectRpstrInfo.do?menuSn=185&rpstrPstSn=4838&upperMenuSn=148",
+    "playback_type": "external",
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "tracking_supported": false
+  },
+  {
+    "id": "v-t22-child-quake",
+    "kind": "video",
+    "title": "Your 지진안전 Idol : 쿵쿵! 흔들흔들~ 나는 너의 안전 아이돌",
+    "grades": [
+      "E12"
+    ],
+    "area": 4,
+    "category_hint": [
+      "지진"
+    ],
+    "source_ids": [
+      "t22-child-quake"
+    ],
+    "locator": "공식 게시물 제목 및 분류; 본편 미재생",
+    "playback_url": "https://www.safetv.go.kr/base/video/view?idx=2877&menuLevel=1&menuNo=9&playlistManagementIdx=",
+    "playback_type": "external",
+    "review": "PENDING_REVIEW",
+    "publication": "UNPUBLISHED",
+    "tracking_supported": false
+  }
+]

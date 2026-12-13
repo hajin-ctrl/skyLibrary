@@ -1,0 +1,1843 @@
+[
+  {
+    "method": "POST",
+    "path": "admin/app/versions",
+    "operation": "app_release",
+    "schema": "AppVersionIn",
+    "required": [
+      "version_code",
+      "version_name",
+      "min_supported_code",
+      "download_url",
+      "sha256"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "S"
+  },
+  {
+    "method": "GET",
+    "path": "admin/audit-logs",
+    "operation": "audit_logs",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/card-news",
+    "operation": "admin_card_list",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/card-news",
+    "operation": "admin_card_create",
+    "schema": "CardDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "publish_date",
+      "slot",
+      "body"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "POST",
+    "path": "admin/card-news/generate",
+    "operation": "card_generate",
+    "schema": "GenerateCardIn",
+    "required": [
+      "publish_date"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "POST",
+    "path": "admin/content/publish",
+    "operation": "content_publish",
+    "schema": "PublishIn",
+    "required": [
+      "version_id",
+      "review_id"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/content/reports",
+    "operation": "admin_reports",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/content/review",
+    "operation": "content_review",
+    "schema": "ReviewIn",
+    "required": [
+      "version_id",
+      "reviewed_hash",
+      "decision",
+      "review_note"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "R"
+  },
+  {
+    "method": "POST",
+    "path": "admin/content/revoke",
+    "operation": "content_revoke",
+    "schema": "RevokeIn",
+    "required": [
+      "publication_id",
+      "reason"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "RA"
+  },
+  {
+    "method": "GET",
+    "path": "admin/content/versions",
+    "operation": "content_versions",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "kind"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/emergency/bundles",
+    "operation": "bundle_create",
+    "schema": "BundleIn",
+    "required": [
+      "protocol_version_ids",
+      "min_app_version",
+      "expires_at"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/emergency/protocols",
+    "operation": "admin_protocol_list",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/emergency/protocols",
+    "operation": "admin_protocol_create",
+    "schema": "EmergencyDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "scenario_code",
+      "schema_version",
+      "required_facts",
+      "max_questions",
+      "steps"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "GET",
+    "path": "admin/integrations/status",
+    "operation": "integrations",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "POST",
+    "path": "admin/invites",
+    "operation": "admin_invite",
+    "schema": "InviteIn",
+    "required": [
+      "role",
+      "expires_in"
+    ],
+    "idem": false,
+    "reauth": true,
+    "query": [],
+    "access": "S"
+  },
+  {
+    "method": "GET",
+    "path": "admin/quizzes",
+    "operation": "admin_quiz_list",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/quizzes",
+    "operation": "admin_quiz_create",
+    "schema": "QuizDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "pass_percent",
+      "questions"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "POST",
+    "path": "admin/quizzes/generate",
+    "operation": "quiz_generate",
+    "schema": "GenerateQuizIn",
+    "required": [
+      "video_version_id",
+      "grade_code",
+      "count"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "GET",
+    "path": "admin/rag/documents",
+    "operation": "admin_rag_document_list",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/rag/documents",
+    "operation": "admin_rag_document_create",
+    "schema": "RagDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "upload_token"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "GET",
+    "path": "admin/rag/indexes",
+    "operation": "rag_indexes",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/rag/reindex",
+    "operation": "rag_reindex",
+    "schema": "ReindexIn",
+    "required": [
+      "model_id"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "POST",
+    "path": "admin/rag/uploads",
+    "operation": "rag_upload",
+    "schema": "UploadIn",
+    "required": [
+      "media_type",
+      "sha256",
+      "payload_base64"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "GET",
+    "path": "admin/simulations",
+    "operation": "admin_simulation_list",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/simulations",
+    "operation": "admin_simulation_create",
+    "schema": "SimulationDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "mode",
+      "difficulty",
+      "steps"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "GET",
+    "path": "admin/system/status",
+    "operation": "system_status",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/users",
+    "operation": "admin_users",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/videos",
+    "operation": "admin_video_list",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "access": "ER"
+  },
+  {
+    "method": "POST",
+    "path": "admin/videos",
+    "operation": "admin_video_create",
+    "schema": "VideoDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "playback_type",
+      "playback_url"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "POST",
+    "path": "admin/videos/validate",
+    "operation": "video_validate",
+    "schema": "ValidateVideoIn",
+    "required": [
+      "version_id",
+      "result",
+      "source_ok",
+      "playback_ok",
+      "mapping_ok",
+      "license_ok",
+      "note"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "R"
+  },
+  {
+    "method": "POST",
+    "path": "ai/chat",
+    "operation": "ai_chat",
+    "schema": "ChatIn",
+    "required": [
+      "message"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "ai/conversations",
+    "operation": "conversations",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "ai/conversations",
+    "operation": "conversation_create",
+    "schema": "ConversationCreate",
+    "required": [
+      "mode",
+      "title"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "air-quality",
+    "operation": "air_quality",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "region_code",
+      "station_id"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "app/config",
+    "operation": "app_config",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "app/version",
+    "operation": "app_version",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/admin-invites/accept",
+    "operation": "invite_accept",
+    "schema": "InviteAccept",
+    "required": [
+      "code"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "auth/check-email",
+    "operation": "check_email",
+    "schema": "EmailIn",
+    "required": [
+      "email"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/check-id",
+    "operation": "check_id",
+    "schema": "UsernameIn",
+    "required": [
+      "username"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/email/send",
+    "operation": "email_send",
+    "schema": "EmailSendIn",
+    "required": [
+      "email",
+      "purpose"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/email/verify",
+    "operation": "email_verify",
+    "schema": "EmailVerifyIn",
+    "required": [
+      "challenge_id",
+      "code"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "operation": "login",
+    "schema": "LoginIn",
+    "required": [
+      "username",
+      "password"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/logout",
+    "operation": "logout",
+    "schema": "RefreshIn",
+    "required": [
+      "refresh_token"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "auth/mfa/confirm",
+    "operation": "mfa_confirm",
+    "schema": "MFAIn",
+    "required": [
+      "challenge_id",
+      "code"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "auth/mfa/setup",
+    "operation": "mfa_setup",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": true,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "auth/mfa/verify",
+    "operation": "mfa_verify",
+    "schema": "MFAIn",
+    "required": [
+      "challenge_id",
+      "code"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/password/change",
+    "operation": "password_change",
+    "schema": "PasswordChangeIn",
+    "required": [
+      "current_password",
+      "new_password"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "auth/password/forgot",
+    "operation": "password_forgot",
+    "schema": "EmailIn",
+    "required": [
+      "email"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/password/reset",
+    "operation": "password_reset",
+    "schema": "PasswordResetIn",
+    "required": [
+      "reset_token",
+      "new_password"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/reauth",
+    "operation": "reauth",
+    "schema": "ReauthIn",
+    "required": [
+      "password",
+      "action"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "auth/refresh",
+    "operation": "refresh",
+    "schema": "RefreshIn",
+    "required": [
+      "refresh_token"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "auth/register",
+    "operation": "register",
+    "schema": "RegisterIn",
+    "required": [
+      "username",
+      "display_name",
+      "email",
+      "password",
+      "password_confirmation",
+      "verification_grant",
+      "consents"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "card-news",
+    "operation": "cards",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "publish_date"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "content/reports",
+    "operation": "report",
+    "schema": "ReportIn",
+    "required": [
+      "version_id",
+      "reason_code"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "disasters",
+    "operation": "disasters",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "region_code"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "education/categories",
+    "operation": "categories",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "grade_code",
+      "parent_id"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "education/grades",
+    "operation": "grades",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "education/history",
+    "operation": "history",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "education/progress",
+    "operation": "progress_read",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "education/progress",
+    "operation": "progress_write",
+    "schema": "ProgressIn",
+    "required": [
+      "video_version_id",
+      "position_seconds",
+      "watched_delta_seconds",
+      "revision",
+      "event_type"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "education/videos",
+    "operation": "videos",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "grade_code",
+      "category_id",
+      "q"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "emergency/analyze",
+    "operation": "emergency_analyze",
+    "schema": "EmergencyAnalyzeIn",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "emergency/offline-bundle",
+    "operation": "offline_bundle",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "emergency/offline-version",
+    "operation": "offline_version",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "emergency/respond",
+    "operation": "emergency_respond",
+    "schema": "EmergencyRespondIn",
+    "required": [
+      "session_token",
+      "revision",
+      "question_id"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "emergency/scenarios",
+    "operation": "emergency_scenarios",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "health",
+    "operation": "health",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "infections",
+    "operation": "infections",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "region_code",
+      "topic"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "locations/aed",
+    "operation": "aed_region",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "region_code",
+      "limit"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "locations/aed/search",
+    "operation": "aed_search",
+    "schema": "LocationSearch",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "locations/shelters",
+    "operation": "shelter_region",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "region_code",
+      "limit",
+      "disaster_type"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "locations/shelters/search",
+    "operation": "shelter_search",
+    "schema": "ShelterSearch",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "policies",
+    "operation": "policies",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "quizzes",
+    "operation": "quizzes",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "grade_code",
+      "category_id",
+      "q"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "quizzes/history",
+    "operation": "quiz_history",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "quizzes/start",
+    "operation": "quiz_start",
+    "schema": "QuizStartIn",
+    "required": [
+      "quiz_version_id"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "quizzes/submit",
+    "operation": "quiz_submit",
+    "schema": "QuizSubmitIn",
+    "required": [
+      "result_id",
+      "revision",
+      "answers"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "quizzes/wrong-answers",
+    "operation": "wrong_answers",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "ready",
+    "operation": "ready",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "I"
+  },
+  {
+    "method": "GET",
+    "path": "regions",
+    "operation": "regions",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "q",
+      "parent_code"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "regions/resolve",
+    "operation": "region_resolve",
+    "schema": "Coordinates",
+    "required": [
+      "latitude",
+      "longitude"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "simulations",
+    "operation": "simulations",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit",
+      "grade_code",
+      "category_id",
+      "q"
+    ],
+    "access": "G"
+  },
+  {
+    "method": "POST",
+    "path": "simulations/answer",
+    "operation": "simulation_answer",
+    "schema": "SimulationAnswerIn",
+    "required": [
+      "session_id",
+      "step_id",
+      "revision"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "simulations/complete",
+    "operation": "simulation_complete",
+    "schema": "SimulationCompleteIn",
+    "required": [
+      "session_id",
+      "revision"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "simulations/history",
+    "operation": "simulation_history",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "simulations/start",
+    "operation": "simulation_start",
+    "schema": "SimulationStartIn",
+    "required": [
+      "scenario_version_id"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "users/deletion-status",
+    "operation": "deletion_status",
+    "schema": "DeleteStatusIn",
+    "required": [
+      "receipt_token"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "DELETE",
+    "path": "users/me",
+    "operation": "delete_me",
+    "schema": "DeleteIn",
+    "required": [
+      "reauth_token"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "users/me",
+    "operation": "me",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "PATCH",
+    "path": "users/me",
+    "operation": "patch_me",
+    "schema": "UserPatch",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "users/me/consents",
+    "operation": "consent",
+    "schema": "ConsentInput",
+    "required": [
+      "policy_version_id",
+      "decision"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "users/me/export",
+    "operation": "export",
+    "schema": "DeleteIn",
+    "required": [
+      "reauth_token"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "users/me/export/download",
+    "operation": "export_download",
+    "schema": "ExportDownloadIn",
+    "required": [
+      "download_token"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "DELETE",
+    "path": "users/me/notifications",
+    "operation": "notification_revoke",
+    "schema": "NotificationIn",
+    "required": [
+      "token"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "POST",
+    "path": "users/me/notifications",
+    "operation": "notification_register",
+    "schema": "NotificationIn",
+    "required": [
+      "token"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "users/me/settings",
+    "operation": "settings",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "PATCH",
+    "path": "users/me/settings",
+    "operation": "patch_settings",
+    "schema": "SettingsPatch",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/card-news/{id}",
+    "operation": "admin_card_archive",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/card-news/{id}",
+    "operation": "admin_card_detail",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/card-news/{id}",
+    "operation": "admin_card_update",
+    "schema": "CardDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "publish_date",
+      "slot",
+      "body"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/content/reports/{id}",
+    "operation": "admin_report_resolve",
+    "schema": "ReportResolveIn",
+    "required": [
+      "status"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "R"
+  },
+  {
+    "method": "POST",
+    "path": "admin/content/versions/{id}/seal",
+    "operation": "content_seal",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/emergency/bundles/{id}",
+    "operation": "bundle_revoke",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "RA"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/emergency/protocols/{id}",
+    "operation": "admin_protocol_archive",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/emergency/protocols/{id}",
+    "operation": "admin_protocol_detail",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/emergency/protocols/{id}",
+    "operation": "admin_protocol_update",
+    "schema": "EmergencyDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "scenario_code",
+      "schema_version",
+      "required_facts",
+      "max_questions",
+      "steps"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "GET",
+    "path": "admin/jobs/{id}",
+    "operation": "admin_job",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/quizzes/{id}",
+    "operation": "admin_quiz_archive",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/quizzes/{id}",
+    "operation": "admin_quiz_detail",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/quizzes/{id}",
+    "operation": "admin_quiz_update",
+    "schema": "QuizDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "pass_percent",
+      "questions"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/rag/documents/{id}",
+    "operation": "admin_rag_document_archive",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/rag/documents/{id}",
+    "operation": "admin_rag_document_detail",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/rag/documents/{id}",
+    "operation": "admin_rag_document_update",
+    "schema": "RagDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "upload_token"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "POST",
+    "path": "admin/rag/indexes/{id}/activate",
+    "operation": "rag_activate",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "POST",
+    "path": "admin/rag/indexes/{id}/approve",
+    "operation": "rag_approve",
+    "schema": "IndexReviewIn",
+    "required": [
+      "evaluation_run_id",
+      "expected_status"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "R"
+  },
+  {
+    "method": "GET",
+    "path": "admin/rag/jobs/{id}",
+    "operation": "rag_job",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/simulations/{id}",
+    "operation": "admin_simulation_archive",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/simulations/{id}",
+    "operation": "admin_simulation_detail",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/simulations/{id}",
+    "operation": "admin_simulation_update",
+    "schema": "SimulationDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "mode",
+      "difficulty",
+      "steps"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/users/{id}",
+    "operation": "admin_user_patch",
+    "schema": "AdminUserPatch",
+    "required": [
+      "status"
+    ],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "PUT",
+    "path": "admin/users/{id}/roles",
+    "operation": "admin_roles",
+    "schema": "RolesIn",
+    "required": [
+      "roles"
+    ],
+    "idem": false,
+    "reauth": true,
+    "query": [],
+    "access": "S"
+  },
+  {
+    "method": "DELETE",
+    "path": "admin/videos/{id}",
+    "operation": "admin_video_archive",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "A"
+  },
+  {
+    "method": "GET",
+    "path": "admin/videos/{id}",
+    "operation": "admin_video_detail",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "ER"
+  },
+  {
+    "method": "PATCH",
+    "path": "admin/videos/{id}",
+    "operation": "admin_video_update",
+    "schema": "VideoDraft",
+    "required": [
+      "title",
+      "sources",
+      "grade_codes",
+      "category_ids",
+      "playback_type",
+      "playback_url"
+    ],
+    "idem": true,
+    "reauth": false,
+    "query": [],
+    "access": "E"
+  },
+  {
+    "method": "DELETE",
+    "path": "ai/conversations/{id}",
+    "operation": "conversation_delete",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "ai/conversations/{id}",
+    "operation": "conversation",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [
+      "cursor",
+      "limit"
+    ],
+    "access": "U"
+  },
+  {
+    "method": "DELETE",
+    "path": "ai/jobs/{id}",
+    "operation": "ai_cancel",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "ai/jobs/{id}",
+    "operation": "ai_job",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "card-news/{id}",
+    "operation": "card",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "education/videos/{id}",
+    "operation": "video",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "emergency/scenarios/{id}",
+    "operation": "emergency_scenario",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "quizzes/{id}",
+    "operation": "quiz",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "simulations/sessions/{id}",
+    "operation": "simulation_session",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  },
+  {
+    "method": "GET",
+    "path": "simulations/{id}",
+    "operation": "simulation",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "G"
+  },
+  {
+    "method": "GET",
+    "path": "users/me/export/{id}",
+    "operation": "export_status",
+    "schema": "",
+    "required": [],
+    "idem": false,
+    "reauth": false,
+    "query": [],
+    "access": "U"
+  }
+]
