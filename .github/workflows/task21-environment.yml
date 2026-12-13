@@ -50,7 +50,22 @@ jobs:
           command -v sdkmanager
           test -d "$ANDROID_HOME/platforms/android-35"
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      - run: gradle -p android --no-daemon assembleDebug lintDebug testDebugUnitTest
+      - name: Build and check Debug APK (full error log)
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle -p android --no-daemon --stacktrace --console=plain assembleDebug lintDebug testDebugUnitTest 2>&1 | tee android-build.log
+      - name: Upload build diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task24-android-diagnostics
+          path: |
+            android-build.log
+            android/app/build/reports/lint-results-debug.*
+            android/app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Inspect generated debug artifact only
         run: |
           apk=android/app/build/outputs/apk/debug/app-debug.apk
