@@ -1,7 +1,6 @@
 # 하늘빛 도서관 (SkyLibrary) — 신규 프로젝트
 
 ## 현재 단계
-TASK-17 (부분 완료): 135개 REST 작업 등록, 합성 계정 개인정보 시험/비공개 Debug 배포 검증 기반, RAG 검역 연결, Android 위치 checkpoint, Outbox 및 파일 방어 보완. 운영 공개 금지. 실제 Android APK·PG·AI·공공 API·전문가 승인 미확보.
 - [TASK-17 보고서](docs/TASK17_REPORT.md)
 - [통합 실행 가이드](docs/integration/TASK17_RUN_GUIDE.md)
 - [119개 전수 잔여 점검표](docs/integration/REQUIREMENT_AUDIT.csv)
