@@ -83,7 +83,7 @@ class ApiClient private constructor(context:Context){
     private val allowed=context.assets.open("task15_routes.json").bufferedReader().use{reader->
         val a=JSONArray(reader.readText());(0 until a.length()).map{a.getJSONObject(it)}
     }
-    private val base=BuildConfig.BASE_URL.toHttpUrl().also{require(it.isHttps || (BuildConfig.DEBUG && it.host=="10.0.2.2" && it.port==8000));require(it.encodedPath=="/api/v1/" && it.username.isEmpty() && it.password.isEmpty())}
+    private val base=BuildConfig.BASE_URL.toHttpUrl().also{require(it.isHttps || (BuildConfig.DEBUG && it.toString() in setOf("http://10.0.2.2:8000/api/v1/", "http://127.0.0.1:8001/api/v1/")));require(it.encodedPath=="/api/v1/" && it.username.isEmpty() && it.password.isEmpty())}
     private val transport=Retrofit.Builder().baseUrl(base).client(OkHttpClient.Builder().followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false).callTimeout(12,TimeUnit.SECONDS).build()).build().create(ContractHttp::class.java)
     private fun checkRoute(method:String,path:String){
         require(allowed.any{r->r.str("method")==method && pathMatches(r.str("path"),path)})

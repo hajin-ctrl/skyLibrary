@@ -11,7 +11,7 @@ val emergencyKeyId = providers.gradleProperty("emergencySigningKeyId").orElse(""
 require(emergencyPin.matches(Regex("[A-Za-z0-9+/=]{0,1024}")) && emergencyKeyId.matches(Regex("[A-Za-z0-9_-]{0,64}")))
 val debugEndpoint = providers.gradleProperty("skyDebugBaseUrl").orElse("http://10.0.2.2:8000/api/v1/").get()
 val parsedEndpoint = URI(debugEndpoint)
-require(debugEndpoint == "http://10.0.2.2:8000/api/v1/" || (parsedEndpoint.scheme == "https" && parsedEndpoint.host != null && parsedEndpoint.userInfo == null && parsedEndpoint.path == "/api/v1/" && parsedEndpoint.query == null && parsedEndpoint.fragment == null))
+require(debugEndpoint in setOf("http://10.0.2.2:8000/api/v1/", "http://127.0.0.1:8001/api/v1/") || (parsedEndpoint.scheme == "https" && parsedEndpoint.host != null && parsedEndpoint.userInfo == null && parsedEndpoint.path == "/api/v1/" && parsedEndpoint.query == null && parsedEndpoint.fragment == null))
 val embedTest = providers.gradleProperty("skyEmbedTestApproved").orElse("false").get() == "true"
 val kakaoEnabled = providers.gradleProperty("skyKakaoMapApproved").orElse("false").get() == "true"
 val kakaoNativeKey = providers.gradleProperty("skyKakaoNativeKey").orElse("").get()

@@ -51,7 +51,7 @@ object GuestHttp {
     suspend fun data(path:String,params:Map<String,String> = emptyMap()):JSONObject=withContext(Dispatchers.IO){
         require(path in setOf("emergency/offline-version","emergency/offline-bundle","regions","locations/aed","locations/shelters","disasters"))
         val base=BuildConfig.BASE_URL.toHttpUrlOrNull()?:error("no endpoint")
-        require(base.isHttps || (BuildConfig.DEBUG && base.host=="10.0.2.2"))
+        require(base.isHttps || (BuildConfig.DEBUG && base.toString() in setOf("http://10.0.2.2:8000/api/v1/", "http://127.0.0.1:8001/api/v1/")))
         val url=base.newBuilder().addPathSegments(path).apply{params.forEach{(k,v)->addQueryParameter(k,v)}}.build()
         client.newCall(Request.Builder().url(url).header("Cache-Control","no-store").get().build()).execute().use{r->
             if(r.code==403 || r.code==404)error("not published")
