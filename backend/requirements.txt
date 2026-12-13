@@ -1,8 +1,10 @@
 # Python 3.12 candidate direct pins; transitive lock after clean environment test.
-fastapi==0.128.2
+fastapi==0.136.3
+# Starlette security fixes reported by the first GitHub audit; verify with pip-audit.
+starlette==1.3.1
 uvicorn==0.48.0
 pydantic==2.13.5
-pydantic-settings==2.14.1
+pydantic-settings==2.14.2
 SQLAlchemy==2.0.50
 alembic==1.18.4
 psycopg[binary]==3.2.9

@@ -12,12 +12,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install --index-url https://pypi.org/simple --upgrade pip==26.2.2
       - run: .venv/bin/python -m pip install --index-url https://pypi.org/simple -r backend/requirements-dev.txt
       - run: .venv/bin/python -m pip check
       - run: .venv/bin/python -m pytest -q backend/tests
       - run: .venv/bin/python -m scripts.validate_api_contract
       - run: .venv/bin/python -m pip list --format=json > installed-project-packages.json
-      - run: python -m venv /tmp/sky-audit && /tmp/sky-audit/bin/python -m pip install --index-url https://pypi.org/simple pip-audit
+      - run: python -m venv /tmp/sky-audit && /tmp/sky-audit/bin/python -m pip install --index-url https://pypi.org/simple --upgrade pip==26.2.2 && /tmp/sky-audit/bin/python -m pip install --index-url https://pypi.org/simple pip-audit
       - run: /tmp/sky-audit/bin/pip-audit --path "$(.venv/bin/python -c 'import sysconfig;print(sysconfig.get_path("purelib"))')" --format json --output dependency-audit.json
       - if: always()
         uses: actions/upload-artifact@v4
@@ -39,7 +40,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Set up Android SDK 35
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Verify SDK installation
+        run: |
+          command -v sdkmanager
+          test -d "$ANDROID_HOME/platforms/android-35"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - run: gradle -p android --no-daemon assembleDebug lintDebug testDebugUnitTest
       - name: Inspect generated debug artifact only
         run: |
